@@ -12,6 +12,9 @@ A 4-key rhythm game that runs in the browser, where the board won't sit still.
 - Modifiers: hold notes, lane shuffle, echo notes, gravity flip, lane merge, radial mode, bounce notes.
 - Load your own music: the beat (including mid-song BPM changes) is analyzed in the browser and a chart is built automatically. You can edit the BPM by hand. Files never leave your device.
 - Autoplay: the game plays itself, judgments show AUTO and nothing is saved.
+- Mark sections while listening: climax (lane merge + a few more notes), rest sections (far fewer notes) and BPM changes.
+- Load a video file as a song: the chart comes from its audio and the video plays as the background. You can also add a background video to any song.
+- Hit sounds: 3 synthesized presets, 2 key sounds, or upload your own short sound.
 - Recent songs keep their charts and records. Customize note colors, shapes (including your own photo), hit sounds, background and the judgment line, with 3 save slots.
 
 ## Files
