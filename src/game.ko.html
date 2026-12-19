@@ -885,16 +885,17 @@ let ac,master,lead,nbuf,startAt=0,nextStep=0,frozen=0;
 function layout(now){
  const W=innerWidth,H=innerHeight,FW=Math.min(W,460),fx=(W-FW)/2,cw=FW/4;
  const p=interp(cur.tr.perm,now,.35),m=interp(cur.tr.merge,now,.4)[0],f=interp(cur.tr.flip,now,.5)[0],r=cur.tr.radial?interp(cur.tr.radial,now,.5)[0]:0;
- const lanes=[0,1,2,3].map(i=>{const gc=i<2?.5:2.5,c=p[i]+(gc-p[i])*m;return{x:fx+cw*(c+.5),w:cw*(1+m)}});
+ const lx=(i,mm,pp=p)=>fx+cw*(pp[i]+((i<2?.5:2.5)-pp[i])*mm+.5); // mm: 합체 정도 (0 = 4레인, 1 = 2레인), pp: 레인 순서
+ const lanes=[0,1,2,3].map(i=>({x:lx(i,m),w:cw*(1+m)}));
  const yN=H*LOOK.jl/100,yF=H-yN,travel=yN-H*.1,jy=yN+(yF-yN)*f,dir=-Math.cos(Math.PI*f),appr=SPEEDS[speed];
  // 원형 모드: 화면 가운데 원, D는 왼쪽 F는 아래 J는 위 K는 오른쪽에서 날아옴
  const R=clamp(Math.min(W,H)*.09,36,60),cx=W/2,cy=H*.5,TR=Math.max(W,H)/2*.92-R;
- const pt=(ls,s)=>{
-  const nx=ls.reduce((a,i)=>a+lanes[i].x,0)/ls.length,ny=jy+dir*(s/appr)*travel;if(r<=0)return{x:nx,y:ny,a:0};
+ const pt=(ls,s,mm)=>{
+  const nx=ls.reduce((a,i)=>a+(mm==null?lanes[i].x:lx(i,mm[1],mm[0])),0)/ls.length,ny=jy+dir*(s/appr)*travel;if(r<=0)return{x:nx,y:ny,a:0};
   const i=ls[0],d=Math.max(R*.3,R+(s/appr)*TR),rx=cx+RD[i][0]*d,ry=cy+RD[i][1]*d;
   if(r>=1)return{x:rx,y:ry,a:RA[i]};return{x:nx+(rx-nx)*r,y:ny+(ry-ny)*r,a:RA[i]*r};
  };
- return {W,H,FW,fx,cw,lanes,m,jy,dir,travel,r,R,cx,cy,TR,appr,pt};
+ return {W,H,FW,fx,cw,lanes,m,jy,dir,travel,r,R,cx,cy,TR,appr,pt,lx};
 }
 const RD=[[-1,0],[0,1],[0,-1],[1,0]],RA=[-Math.PI/2,Math.PI,0,Math.PI/2];
 
@@ -1064,7 +1065,7 @@ function rr(x,y,w,h,r){r=Math.min(r,w/2,h/2);g.beginPath();g.moveTo(x+r,y);g.arc
 function ln(x1,y1,x2,y2){g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke()}
 const FT="'Black Han Sans',sans-serif",FB="'Noto Sans KR',sans-serif";
 function draw(now,live){
- const L=layout(now),{W,H,FW,fx,cw,lanes,m,jy,dir,travel,r,R,cx,cy,TR,pt}=L,spb=spbAt(cur.tm,now),appr=SPEEDS[speed];
+ const L=layout(now),{W,H,FW,fx,cw,lanes,m,jy,dir,travel,r,R,cx,cy,TR,pt,lx}=L,spb=spbAt(cur.tm,now),appr=SPEEDS[speed];
  const yOf=t=>jy+dir*((t-now)/appr)*travel,mid=jy+dir*travel/2,fa=1-r;
  const beat=t2b(cur.tm,now),pulse=Math.max(0,1-(beat-Math.floor(beat))*2.5);
  g.textAlign='center';g.textBaseline='middle';
@@ -1135,10 +1136,13 @@ function draw(now,live){
  }
  // 노트 (원형 모드에선 날아오는 방향으로 돌려서 그림)
  const notes=cur.notes;
- const geoW=n=>{const a=n.lanes.map(i=>lanes[i]);return (a.length>1?(a[0].w+a[1].w)/2+Math.abs(a[0].x-a[1].x):a[0].w)-12};
+ // 노트는 '칠 때'의 레인 모양으로 내려옴: 합체 중이라도 분리된 뒤에 칠 노트는 4레인 자리·크기로,
+ // 레인 순서가 바뀌어도 내려오던 노트는 자리 그대로 (칠 때의 순서 기준)
+ const mOf=n=>{if(n._st&&n._st.t===n.t)return n._st.v;const v=[interp(cur.tr.perm,n.t,.35),interp(cur.tr.merge,n.t,.4)[0]];n._st={t:n.t,v};return v};
+ const geoW=n=>{const [pp,mm]=mOf(n),a=n.lanes.map(i=>({x:lx(i,mm,pp),w:cw*(1+mm)}));return (a.length>1?(a[0].w+a[1].w)/2+Math.abs(a[0].x-a[1].x):a[0].w)-12};
  const wOf=n=>{const w0=geoW(n);return w0+(R*1.5-w0)*r},dd=r>.5?1:(dir>0?-1:1);
- const place=(n,s)=>{const P=pt(n.lanes,s);g.save();g.translate(P.x,P.y);g.rotate(P.a);return P};
- const tail=(P,n,s2)=>{const T=pt(n.lanes,s2);return -(T.x-P.x)*Math.sin(P.a)+(T.y-P.y)*Math.cos(P.a)};
+ const place=(n,s)=>{const P=pt(n.lanes,s,mOf(n));g.save();g.translate(P.x,P.y);g.rotate(P.a);return P};
+ const tail=(P,n,s2)=>{const T=pt(n.lanes,s2,mOf(n));return -(T.x-P.x)*Math.sin(P.a)+(T.y-P.y)*Math.cos(P.a)};
  const shp=LOOK.shape;
  const path=(x,y,w)=>{
   if(shp==='round')rr(x-w/2,y-13,w,26,13);
@@ -1157,9 +1161,9 @@ function draw(now,live){
   const n=notes[k];if(n.t>now+appr+.2)break;if(live&&n.done)continue;
   let s=n.t-now,pa=0;
   if(n.air){pa=clamp((now-n.from)/Math.max(.05,n.t-n.from));s=4*pa*(1-pa)*.42*appr}
-  const P0=pt(n.lanes,s);if(P0.x<-70||P0.x>W+70||P0.y<-70||P0.y>H+70)continue;
+  const P0=pt(n.lanes,s,mOf(n));if(P0.x<-70||P0.x>W+70||P0.y<-70||P0.y>H+70)continue;
   const w=wOf(n),x=0,y=0;
-  if(n.air){const Q=pt(n.lanes,0);g.globalAlpha=.2+.6*pa;g.strokeStyle=COL[n.lanes[0]];g.lineWidth=3;g.setLineDash([6,5]);g.beginPath();g.arc(Q.x,Q.y,w*.3+40*(1-pa),0,7);g.stroke();g.setLineDash([]);g.globalAlpha=1}
+  if(n.air){const Q=pt(n.lanes,0,mOf(n));g.globalAlpha=.2+.6*pa;g.strokeStyle=COL[n.lanes[0]];g.lineWidth=3;g.setLineDash([6,5]);g.beginPath();g.arc(Q.x,Q.y,w*.3+40*(1-pa),0,7);g.stroke();g.setLineDash([]);g.globalAlpha=1}
   const P=place(n,s);
   if(n.dur>0)body(n,0,tail(P,n,s+n.dur),0,w,.45);
   if(n.air){g.shadowColor=COL[n.lanes[0]];g.shadowBlur=16}
