@@ -309,6 +309,7 @@ T = [
 ('// mm: 합체 정도 (0 = 4레인, 1 = 2레인), pp: 레인 순서', '// mm: how merged (0 = 4 lanes, 1 = 2 lanes), pp: lane order'),
 ("// 노트는 '칠 때'의 레인 모양으로 내려옴: 합체 중이라도 분리된 뒤에 칠 노트는 4레인 자리·크기로,", "// notes fall in the lane layout of the moment you hit them: during a merge, notes hit after the split already look like 4-lane notes,"),
 ('// 레인 순서가 바뀌어도 내려오던 노트는 자리 그대로 (칠 때의 순서 기준)', '// and falling notes keep their place when the lane order changes (they use the order at hit time)'),
+('// 칠 때의 최종 배치(애니메이션 중간값 말고)를 써서 노트가 레인 사이에 걸치지 않게', '// use the final layout at hit time (not a mid-animation value) so notes never sit between lanes'),
 # leftovers
 ('// 저장 공간 아끼려고 줄여서 JPG로 보관 (사진은 이 기기 밖으로 안 나감)', '// downscaled to JPG to save space (photos never leave this device)'),
 ('<b id="songname">데모 비트</b>', '<b id="songname">Demo beat</b>'),

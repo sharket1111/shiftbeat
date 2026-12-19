@@ -1138,7 +1138,9 @@ function draw(now,live){
  const notes=cur.notes;
  // 노트는 '칠 때'의 레인 모양으로 내려옴: 합체 중이라도 분리된 뒤에 칠 노트는 4레인 자리·크기로,
  // 레인 순서가 바뀌어도 내려오던 노트는 자리 그대로 (칠 때의 순서 기준)
- const mOf=n=>{if(n._st&&n._st.t===n.t)return n._st.v;const v=[interp(cur.tr.perm,n.t,.35),interp(cur.tr.merge,n.t,.4)[0]];n._st={t:n.t,v};return v};
+ // 칠 때의 최종 배치(애니메이션 중간값 말고)를 써서 노트가 레인 사이에 걸치지 않게
+ const stepV=(tr,t)=>{let i=0;while(i+1<tr.length&&tr[i+1].t<=t+1e-6)i++;return tr[i].v};
+ const mOf=n=>{if(n._st&&n._st.t===n.t)return n._st.v;const v=[stepV(cur.tr.perm,n.t),stepV(cur.tr.merge,n.t)[0]];n._st={t:n.t,v};return v};
  const geoW=n=>{const [pp,mm]=mOf(n),a=n.lanes.map(i=>({x:lx(i,mm,pp),w:cw*(1+mm)}));return (a.length>1?(a[0].w+a[1].w)/2+Math.abs(a[0].x-a[1].x):a[0].w)-12};
  const wOf=n=>{const w0=geoW(n);return w0+(R*1.5-w0)*r},dd=r>.5?1:(dir>0?-1:1);
  const place=(n,s)=>{const P=pt(n.lanes,s,mOf(n));g.save();g.translate(P.x,P.y);g.rotate(P.a);return P};
