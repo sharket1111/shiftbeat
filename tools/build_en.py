@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Build en.html (English) from index.html (Korean). Run after every change to index.html.
+"""Build en.html (English) from index.html (Korean). With a 3rd argument, also writes one combined
+file that switches language with the EN / 한국어 button (python3 build_en.py index.html en.html dist/index.html). Run after every change to index.html.
 Fails if any Korean text is left untranslated or if a table entry no longer matches."""
 import re, sys
 SRC = sys.argv[1] if len(sys.argv) > 1 else 'index.html'
@@ -7,7 +8,12 @@ DST = sys.argv[2] if len(sys.argv) > 2 else 'en.html'
 T = [
 # ---- head / language ----
 ('<html lang="ko">', '<html lang="en">'),
-('<a class="lang" href="en.html" hreflang="en" lang="en">EN</a>', '<a class="lang" href="index.html" hreflang="ko" lang="ko">한국어</a>'),
+('<button class="lang" id="langbtn" type="button" lang="en">EN</button>', '<button class="lang" id="langbtn" type="button" lang="ko">한국어</button>'),
+('🤖 오토 플레이 <b id="autov">꺼짐</b>', '🤖 Autoplay <b id="autov">off</b>'),
+('오토 플레이: 게임이 알아서 전부 쳐줌. 판정은 AUTO로 뜨고 기록은 저장 안 됨', 'Autoplay: the game hits every note for you. Judgments show AUTO and records are not saved'),
+("$('autov').textContent=AUTO?'켜짐':'꺼짐';", "$('autov').textContent=AUTO?'on':'off';"),
+(".concat(au?[['오토 플레이','기록 저장 안 됨']]:[])", ".concat(au?[['Autoplay','records not saved']]:[])"),
+('// 오토 플레이: 노트 시각이 되면 대신 눌러줌 (롱노트는 끝까지 누르고 있다가 뗌)', '// autoplay: presses each note on time for you (holds are held to the end)'),
 ('SHIFTBEAT: 브라우저에서 바로 하는 4키 리듬게임 프로토타입. D F J K 키나 화면 터치로 떨어지는 노트를 판정선에서 치고, 곡 중간에 레인 셔플, 메아리 노트, 레인 합체, 중력 반전 기믹이 나온다. 코발트 블루 바탕에 주황, 노랑, 하늘, 분홍 레인. 리듬게임, 노트 게임, 건반 게임.',
  'SHIFTBEAT: a 4-key rhythm game that runs in the browser. Hit falling notes at the judgment line with D F J K or by touch, while lane shuffles, echo notes, lane merges and gravity flips change the board mid-song. Cobalt blue background with orange, yellow, cyan and pink lanes. Rhythm game, note game.'),
 # ---- CSS comments ----
@@ -269,3 +275,25 @@ if left:
     print('UNTRANSLATED:'); [print('  ', n, l) for n, l in left]; sys.exit(1)
 open(DST, 'w', encoding='utf-8').write(s)
 print('wrote', DST, len(s), 'bytes')
+# ---- one-file build with a language switch (works inside the artifact viewer too) ----
+if len(sys.argv) > 3:
+    import json
+    src = open(SRC, encoding='utf-8').read()
+    b0 = src.index('<body>') + len('<body>'); b1 = src.index('</body>')
+    body = src[b0:b1]; si = body.rindex('<script>'); se = body.rindex('</script>')
+    ui, code = body[:si], body[si + len('<script>'):se]
+    assert '</script' not in ui.lower() and '</script' not in code.lower() and '<!--' not in ui + code
+    pairs = json.dumps(sorted(T, key=lambda kv: -len(kv[0])), ensure_ascii=False).replace('<', '\\u003c')
+    loader = ('<script>\n{\n const EN=' + pairs + ';\n'
+      " let lang='ko';const h=location.hash.slice(1),ko=/^ko/i.test(navigator.language||'');\n"
+      " if(h==='en'||h==='ko')lang=h;else{let v=null;try{v=localStorage.getItem('sb_lang')}catch(e){}lang=v==='en'||v==='ko'?v:ko?'ko':'en'}\n"
+      " const tr=t=>{if(lang!=='en')return t;for(const [k,v] of EN)t=t.split(k).join(v);return t};\n"
+      " document.documentElement.lang=lang;\n"
+      " document.body.insertAdjacentHTML('afterbegin',tr(document.getElementById('sb-ui').textContent));\n"
+      " const s=document.createElement('script');s.textContent=tr(document.getElementById('sb-game').textContent);document.body.appendChild(s);\n"
+      " document.getElementById('langbtn').addEventListener('click',()=>{const n=lang==='en'?'ko':'en';try{localStorage.setItem('sb_lang',n)}catch(e){}location.hash=n;location.reload()});\n"
+      '}\n</script>\n')
+    out = (src[:b0] + '\n<script type="text/x-shiftbeat-ui" id="sb-ui">' + ui + '</script>\n'
+           + '<script type="text/x-shiftbeat-game" id="sb-game">' + code + '</script>\n' + loader + src[b1:])
+    open(sys.argv[3], 'w', encoding='utf-8').write(out)
+    print('wrote', sys.argv[3], len(out), 'bytes')
