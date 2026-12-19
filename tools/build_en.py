@@ -284,16 +284,10 @@ if len(sys.argv) > 3:
     ui, code = body[:si], body[si + len('<script>'):se]
     assert '</script' not in ui.lower() and '</script' not in code.lower() and '<!--' not in ui + code
     pairs = json.dumps(sorted(T, key=lambda kv: -len(kv[0])), ensure_ascii=False).replace('<', '\\u003c')
-    loader = ('<script>\n{\n const EN=' + pairs + ';\n'
-      " let lang='ko';const h=location.hash.slice(1),ko=/^ko/i.test(navigator.language||'');\n"
-      " if(h==='en'||h==='ko')lang=h;else{let v=null;try{v=localStorage.getItem('sb_lang')}catch(e){}lang=v==='en'||v==='ko'?v:ko?'ko':'en'}\n"
-      " const tr=t=>{if(lang!=='en')return t;for(const [k,v] of EN)t=t.split(k).join(v);return t};\n"
-      " document.documentElement.lang=lang;\n"
-      " document.body.insertAdjacentHTML('afterbegin',tr(document.getElementById('sb-ui').textContent));\n"
-      " const s=document.createElement('script');s.textContent=tr(document.getElementById('sb-game').textContent);document.body.appendChild(s);\n"
-      " document.getElementById('langbtn').addEventListener('click',()=>{const n=lang==='en'?'ko':'en';try{localStorage.setItem('sb_lang',n)}catch(e){}location.hash=n;location.reload()});\n"
-      '}\n</script>\n')
-    out = (src[:b0] + '\n<script type="text/x-shiftbeat-ui" id="sb-ui">' + ui + '</script>\n'
-           + '<script type="text/x-shiftbeat-game" id="sb-game">' + code + '</script>\n' + loader + src[b1:])
+    import os
+    lj = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'loader.js'), encoding='utf-8').read()
+    loader = '<script data-sb>\n' + lj.replace('__EN__', pairs) + '</script>\n'
+    out = (src[:b0] + '\n<script type="text/x-shiftbeat-ui" id="sb-ui" data-sb>' + ui + '</script>\n'
+           + '<script type="text/x-shiftbeat-game" id="sb-game" data-sb>' + code + '</script>\n' + loader + src[b1:])
     open(sys.argv[3], 'w', encoding='utf-8').write(out)
     print('wrote', sys.argv[3], len(out), 'bytes')
