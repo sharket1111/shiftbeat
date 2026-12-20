@@ -160,12 +160,12 @@ input[type=number]{user-select:text;-webkit-user-select:text;width:100%;min-heig
 .bprow button:disabled{opacity:.3}
 .bpbtns{display:grid;gap:0}
 .bprow.sr{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr) 40px 40px}
-.sk{font:400 15px 'Black Han Sans',sans-serif;align-self:center}.sk.climax{color:#ff8a8a}.sk.rest{color:#7dffd8}.sk.bpm{color:#ffe14d}
+.sk{font:400 15px 'Black Han Sans',sans-serif;align-self:center}.sk.climax{color:#ff8a8a}.sk.rest{color:#7dffd8}.sk.bpm{color:#ffe14d}.sk.shuffle{color:#ffb070}.sk.echo{color:#ffe14d}.sk.flip{color:#5ff0ff}
 .secplay{display:grid;grid-template-columns:48px 1fr auto;gap:8px;align-items:center;margin:0 0 6px}
 .secplay button{min-height:44px;background:#ffe14d;color:#13208c;font-size:18px;padding:0}.secplay button.on{background:#ff5fa8;color:#fff}
 .secplay input{width:100%}.secplay b{font:400 18px 'Black Han Sans',sans-serif;min-width:64px;text-align:right}
 .sectl{position:relative;height:28px;border-radius:8px;background:rgba(0,0,0,.25);margin:0 0 10px;overflow:hidden;cursor:pointer}
-.sectl i{position:absolute;top:0;bottom:0;border-radius:4px}.sectl i.climax{background:rgba(255,90,90,.7)}.sectl i.rest{background:rgba(80,240,200,.55)}.sectl i.bpm{width:3px;background:#ffe14d}.sectl i.ph{width:2px;background:#fff}
+.sectl i{position:absolute;top:0;bottom:0;border-radius:4px}.sectl i.climax{background:rgba(255,90,90,.7)}.sectl i.rest{background:rgba(80,240,200,.55)}.sectl i.bpm{width:3px;background:#ffe14d}.sectl i.shuffle{background:rgba(255,138,31,.65)}.sectl i.echo{background:rgba(255,225,77,.55)}.sectl i.flip{background:rgba(95,240,255,.55)}.sectl i.ph{width:2px;background:#fff}
 .secmark{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 10px}
 .secmark button{min-height:48px;padding:4px;font-size:13px;line-height:1.2;background:rgba(255,255,255,.14);color:var(--ink)}
 .secmark button.open{background:#ff5fa8;color:#fff;font-weight:700}
@@ -294,11 +294,11 @@ input[type=number]{user-select:text;-webkit-user-select:text;width:100%;min-heig
 <div id="secpop" class="pop hide" role="dialog" aria-modal="true" aria-labelledby="sech">
  <div class="popcard">
   <div class="pophead"><h2 id="sech">구간 찍기</h2><button id="secclose" aria-label="구간 찍기 닫기">✕</button></div>
-  <p class="info" style="margin:0 0 8px">노래 틀어놓고 원하는 순간에 버튼 누르면 그 시각이 찍혀. 클라이맥스는 레인 합체가 들어가고 노트가 조금 많아짐. 쉬는 구간은 노트가 확 줄어듦. BPM 바뀜은 그 시각부터 새 BPM</p>
+  <p class="info" style="margin:0 0 8px">노래 틀어놓고 원하는 순간에 버튼 누르면 그 시각이 찍혀. 클라이맥스는 레인 합체가 들어가고 노트가 조금 많아짐. 쉬는 구간은 노트가 확 줄어듦. BPM 바뀜은 그 시각부터 새 BPM. 셔플·메아리·중력 반전을 찍으면 그 종류는 자동 위치 대신 찍은 자리에 나와 (합체는 클라이맥스 자리)</p>
   <div class="popbody">
    <div class="secplay"><button id="secplay" aria-label="재생">▶</button><input type="range" id="secseek" min="0" max="100" step="0.1" value="0" aria-label="재생 위치"><b id="sectime">0:00.0</b></div>
    <div class="sectl" id="sectl" aria-hidden="true"></div>
-   <div class="secmark"><button id="mkclimax" data-k="climax">🔥 클라이맥스 시작</button><button id="mkrest" data-k="rest">😮‍💨 쉬는 구간 시작</button><button id="mkbpm" data-k="bpm">⏩ 여기서 BPM 바뀜</button></div>
+   <div class="secmark"><button id="mkclimax" data-k="climax">🔥 클라이맥스 시작</button><button id="mkrest" data-k="rest">😮‍💨 쉬는 구간 시작</button><button id="mkbpm" data-k="bpm">⏩ 여기서 BPM 바뀜</button><button id="mkshuffle" data-k="shuffle">🔀 셔플 시작</button><button id="mkecho" data-k="echo">🔁 메아리 시작</button><button id="mkflip" data-k="flip">🙃 중력 반전 시작</button></div>
    <div id="secrows"></div>
    <p class="info" id="secmsg" style="min-height:20px;margin-top:8px"></p>
   </div>
@@ -825,7 +825,9 @@ function genRaw(S,dk=S.diff){
  let bm=-1,bv=-1;for(let b=sB+Math.floor((eB-sB)*.3/4)*4;b+W<=eB;b+=4){const v=mean(b,b+W);if(v>bv){bv=v;bm=b}}
  if(!(SEC.climax||[]).length&&bm>=0&&ok(bm))used.push({b:bm,type:'merge'});
  const nov=[];for(let b=sB;b<eB;b+=4)nov.push({b,v:Math.abs(mean(b,b+4)-mean(b-4,b))+.0001*(eB-b)});nov.sort((p,q)=>q.v-p.v);
- for(const type of ['shuffle','echo','flip']){const c=nov.find(n=>ok(n.b));if(c)used.push({b:c.b,type})}
+ // 직접 찍은 셔플·메아리·중력 반전 → 그 종류는 찍은 자리에만 (안 찍은 종류는 자동)
+ for(const type of ['shuffle','echo','flip'])for(const c of (SEC[type]||[]).slice(0,6)){const b0=Math.max(1,barOf(c.a)),n=Math.max(1,Math.min(16,barOf(c.b)-b0));if(b0+n<=nB&&used.every(u=>b0+n<=u.b||b0>=u.b+wn(u)))used.push({b:b0,type,n})}
+ for(const type of ['shuffle','echo','flip']){if((SEC[type]||[]).length)continue;const c=nov.find(n=>ok(n.b));if(c)used.push({b:c.b,type})}
  used.sort((p,q)=>p.b-q.b);
  const ev=[],B=b=>barT(b),inW=(n,w)=>n.t>=B(w.b)&&n.t<B(w.b+wn(w));
  for(const w of used){
@@ -1385,7 +1387,7 @@ async function refreshMine(){
  $('mul').classList.toggle('hide',!!my.man);$('manlbl').classList.toggle('hide',!my.man);
  for(const b of $('mul').children)b.classList.toggle('on',+b.dataset.v===my.mult);
  showRec();
- $('chinfo').textContent=`Lv ${lvFor(my.diff)} · 노트 ${n}개 · 길이 ${mm(my.buf.duration)}`+(preview.used.length?` · 기믹: ${preview.used.map(u=>GNAME[u.type]+' '+mm(u.t)).join(', ')}`:' · 곡이 짧아서 기믹 없음')+(S.sec?` · 직접 찍은 구간 ${(S.sec.climax||[]).length+(S.sec.rest||[]).length}개`:'');
+ $('chinfo').textContent=`Lv ${lvFor(my.diff)} · 노트 ${n}개 · 길이 ${mm(my.buf.duration)}`+(preview.used.length?` · 기믹: ${preview.used.map(u=>GNAME[u.type]+' '+mm(u.t)).join(', ')}`:' · 곡이 짧아서 기믹 없음')+(S.sec?` · 직접 찍은 구간 ${SECR.reduce((a,k)=>a+(S.sec[k]||[]).length,0)}개`:'');
  fillDiffs(S);
 }
 /* 분석이 끝난 곡은 나머지 난이도 채보도 뒤에서 만들어 둠 (Lv 숫자 보여주려고) */
@@ -1686,7 +1688,7 @@ $('bpauto').onclick=()=>{if(!my)return;if(!my.man){closeBpm();return}useTempo(nu
 /* 노래 들으면서 구간 찍기: 클라이맥스 / 쉬는 구간(시작~끝) / BPM 바뀌는 시각 */
 let secRows=[],ssrc=null,sFrom=0,sT0=0,sRAF=0,secBpm0='';
 const r1=x=>Math.round(x*10)/10,fmt=t=>`${Math.floor(t/60)}:${(t%60).toFixed(1).padStart(4,'0')}`;
-const SECN={climax:'🔥 클라이맥스',rest:'😮‍💨 쉬는 구간',bpm:'⏩ BPM 바뀜'};
+const SECN={climax:'🔥 클라이맥스',rest:'😮‍💨 쉬는 구간',bpm:'⏩ BPM 바뀜',shuffle:'🔀 셔플',echo:'🔁 메아리',flip:'🙃 중력 반전'},SECR=['climax','rest','shuffle','echo','flip'];
 const secTm=()=>my.man?manTempo(my.man).tm:preview.tm;
 const secNow=()=>ssrc?Math.min(my.buf.duration,sFrom+Math.max(0,ac.currentTime-sT0-(ac.outputLatency||ac.baseLatency||0))):+$('secseek').value;
 function paintTl(t){
@@ -1698,7 +1700,7 @@ function paintSec(){
  $('secrows').innerHTML=secRows.map((r,i)=>r.k==='bpm'
   ?`<div class="bprow sr"><span class="sk bpm">${SECN.bpm}</span><label>시각(초)<input type="number" class="st" data-i="${i}" step="0.1" min="0" inputmode="decimal" value="${r.t}"></label><label>새 BPM<input type="number" class="sbpm" data-i="${i}" step="0.01" min="40" max="300" inputmode="decimal" value="${r.bpm}"></label><button class="bpl" data-i="${i}" aria-label="${i+1}번 줄 들어보기">▶</button><button class="bpx" data-i="${i}" aria-label="${i+1}번 줄 지우기">✕</button></div>`
   :`<div class="bprow sr"><span class="sk ${r.k}">${SECN[r.k]}</span><label>시작(초)<input type="number" class="sa" data-i="${i}" step="0.1" min="0" inputmode="decimal" value="${r.a}"></label><label>끝(초)<input type="number" class="sb" data-i="${i}" step="0.1" min="0" inputmode="decimal" value="${r.b??''}" placeholder="끝 누르기"></label><button class="bpl" data-i="${i}" aria-label="${i+1}번 줄 들어보기">▶</button><button class="bpx" data-i="${i}" aria-label="${i+1}번 줄 지우기">✕</button></div>`).join('');
- for(const k of['climax','rest']){const b=$(k==='climax'?'mkclimax':'mkrest'),o=secRows.some(r=>r.k===k&&r.b==null);b.classList.toggle('open',o);b.textContent=k==='climax'?(o?'🔥 클라이맥스 끝':'🔥 클라이맥스 시작'):(o?'😮‍💨 쉬는 구간 끝':'😮‍💨 쉬는 구간 시작')}
+ for(const k of SECR){const b=$('mk'+k),o=secRows.some(r=>r.k===k&&r.b==null);b.classList.toggle('open',o);b.textContent=SECN[k]+(o?' 끝':' 시작')}
  paintSecTime();
 }
 function syncSec(){for(const el of $('secrows').querySelectorAll('input')){const r=secRows[+el.dataset.i];if(!r)continue;const v=el.value===''?null:parseFloat(el.value),c=el.classList;if(c.contains('st'))r.t=v;else if(c.contains('sbpm'))r.bpm=v;else if(c.contains('sa'))r.a=v;else r.b=v}}
@@ -1721,7 +1723,7 @@ function bpmPart(){return JSON.stringify(secRows.filter(r=>r.k==='bpm').map(r=>[
 function openSec(){
  if(!my||!my.buf||!preview.custom)return;const tm=preview.tm,S=my.sec||{};
  const bp=my.man?my.man.slice(1).map(r=>({k:'bpm',t:r1(r.t),bpm:r.bpm})):tm.slice(1).map(s=>({k:'bpm',t:r1(s.t),bpm:r2(60/s.spb)}));
- secRows=[...(S.climax||[]).map(r=>({k:'climax',...r})),...(S.rest||[]).map(r=>({k:'rest',...r})),...bp].sort((p,q)=>(p.a??p.t)-(q.a??q.t));
+ secRows=[...SECR.flatMap(k=>(S[k]||[]).map(r=>({k,...r}))),...bp].sort((p,q)=>(p.a??p.t)-(q.a??q.t));
  secBpm0=bpmPart();$('secseek').max=r1(my.buf.duration);$('secseek').value=0;$('secmsg').textContent=secRows.length?'':'▶ 눌러서 노래 틀고 버튼으로 찍어봐';
  paintSec();$('secpop').classList.remove('hide');setTimeout(()=>$('secplay').focus(),50);
 }
@@ -1733,7 +1735,7 @@ function secApply(){
   else{if(r.b==null){m.textContent=`${n} 끝을 아직 안 찍었어`;return}if(bad(r.a)||bad(r.b)||r.a<0||r.b>D+.5||r.b<r.a+4){m.textContent=`${n} 시작~끝은 곡 안에서 4초 이상이어야 해`;return}}
  }
  const pick=k=>secRows.filter(r=>r.k===k).map(r=>({a:r1(r.a),b:r1(r.b)})).sort((p,q)=>p.a-q.a);
- const sec={climax:pick('climax'),rest:pick('rest')},bps=secRows.filter(r=>r.k==='bpm').map(r=>({t:r3(r.t),bpm:r2(r.bpm)})).sort((p,q)=>p.t-q.t);
+ const sec=Object.fromEntries(SECR.map(k=>[k,pick(k)])),bps=secRows.filter(r=>r.k==='bpm').map(r=>({t:r3(r.t),bpm:r2(r.bpm)})).sort((p,q)=>p.t-q.t);
  let man=my.man;
  if(bpmPart()!==secBpm0){
   const tm=preview.tm,base=my.man?my.man[0]:{t:r3(b2t(tm,preview.barOff||0)),bpm:r2(60/tm[0].spb)},rows=[base,...bps];
@@ -1742,7 +1744,7 @@ function secApply(){
  }
  secStop();$('secpop').classList.add('hide');
  const manCh=JSON.stringify(man||null)!==JSON.stringify(my.man||null);
- my.sec=sec.climax.length||sec.rest.length?sec:null;my.charts={};if(manCh){my.man=man;my.mult=1;my.ph={}}
+ my.sec=SECR.some(k=>sec[k].length)?sec:null;my.charts={};if(manCh){my.man=man;my.mult=1;my.ph={}}
  $('anal').textContent='찍은 구간으로 채보 만드는 중';
  const S=my;return refreshMine().then(()=>{if(my===S&&S.charts[rawKey(S)])$('anal').textContent='찍은 구간으로 채보 완성! 저장도 됨'});
 }
@@ -1751,7 +1753,7 @@ $('secpop').addEventListener('click',e=>{if(e.target.id==='secpop')closeSec()});
 $('secplay').onclick=()=>ssrc?secStop():secPlay();
 $('secseek').addEventListener('input',()=>{if(ssrc)secPlay(+$('secseek').value);else paintSecTime()});
 $('sectl').addEventListener('click',e=>{const r=$('sectl').getBoundingClientRect(),t=clamp((e.clientX-r.left)/r.width)*my.buf.duration;if(ssrc)secPlay(t);else{$('secseek').value=t;paintSecTime()}});
-for(const id of['mkclimax','mkrest','mkbpm'])$(id).addEventListener('click',e=>secMark(e.currentTarget.dataset.k));
+for(const id of['mkclimax','mkrest','mkbpm','mkshuffle','mkecho','mkflip'])$(id).addEventListener('click',e=>secMark(e.currentTarget.dataset.k));
 $('secrows').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;syncSec();const r=secRows[i];if(!r)return;
  if(b.classList.contains('bpl'))secPlay((r.a??r.t)-2);else if(b.classList.contains('bpx')){secRows.splice(i,1);paintSec()}});
 $('secrows').addEventListener('change',()=>{syncSec();paintSecTime()});
