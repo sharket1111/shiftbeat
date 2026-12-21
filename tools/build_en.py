@@ -587,12 +587,13 @@ T = [
 ('/* 등급 아이콘: 직접 그린 SVG. 위 등급일수록 빛(후광)이 세짐 */', '/* grade icons: hand-drawn SVG, higher grades glow more */'),
 ('<summary>🌌 등급 안내</summary>', '<summary>🌌 Grades</summary>'),
 
-("GDESC={AP:'우주 · 올퍼펙트 (전부 PERFECT)',FC:'은하 · GOOD 이상으로 풀콤보',SS:'초신성 · 만점의 90% 이상',S:'신성 · 만점의 80% 이상',A:'별 · 만점의 65% 이상',B:'혜성 · 만점의 50% 이상',C:'유성 · 만점의 30% 이상',D:'우주 먼지 · 만점의 30% 미만'}", "GDESC={AP:'all PERFECT',FC:'full combo with GOOD or better',SS:'90% of the max score or more',S:'80% of the max score or more',A:'65% of the max score or more',B:'50% of the max score or more',C:'30% of the max score or more',D:'under 30% of the max score'}"),
+
 ('// 등급 기준: 이 판 만점 대비 점수 비율 (GALAXY는 풀콤)', "// grade thresholds: score as a share of this run's max score (GALAXY is a full combo)"),
 ('// 콤보 배율: 콤보가 이만큼 이상이면 점수 ×배율', '// combo multiplier: at this combo or more, points × multiplier'),
 ('/* 이 판 만점: 모든 노트·롱노트 틱·롱노트 끝을 PERFECT로 받고 콤보 배율까지 다 받았을 때 */', '/* max score for this run: every note, hold tick and hold end PERFECT with full combo multipliers */'),
 ("`${gName(r)} · ${gName(nx[0])}까지 ${Math.ceil(nx[1]*MAXS-score).toLocaleString()}점`:`${gName('SS')} 달성! 풀콤이면 ${gName('FC')}, 올퍼펙트면 ${gName('AP')}`", "`${gName(r)} · ${Math.ceil(nx[1]*MAXS-score).toLocaleString()} to ${gName(nx[0])}`:`${gName('SS')} reached! Full combo for ${gName('FC')}, all PERFECT for ${gName('AP')}`"),
 ('// 올퍼펙트 UNIVERSE, GOOD 이상 풀콤 GALAXY', '// all PERFECT is UNIVERSE, a full combo with GOOD or better is GALAXY'),
+("GDESC={AP:'우주 · 올퍼펙트 (전부 PERFECT)',FC:'은하 · GOOD 이상으로 풀콤보',SS:'초신성 · 만점의 95% 이상',S:'신성 · 만점의 90% 이상',A:'별 · 만점의 80% 이상',B:'혜성 · 만점의 65% 이상',C:'유성 · 만점의 45% 이상',D:'우주 먼지 · 만점의 45% 미만'}", "GDESC={AP:'all PERFECT',FC:'full combo with GOOD or better',SS:'95% of the max score or more',S:'90% of the max score or more',A:'80% of the max score or more',B:'65% of the max score or more',C:'45% of the max score or more',D:'under 45% of the max score'}"),
 # leftovers
 ('// 저장 공간 아끼려고 줄여서 JPG로 보관 (사진은 이 기기 밖으로 안 나감)', '// downscaled to JPG to save space (photos never leave this device)'),
 

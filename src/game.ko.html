@@ -1111,9 +1111,9 @@ let flash=[-9,-9,-9,-9],held=[0,0,0,0],speed='mid',off=0,bestD={},rankD={},demoL
 let PR={on:false,a:0,b:0,r:.75,loop:true,key:''},PRA=null,PRN=1,SEG0=0,RATE=1,SYNC={p:'spk',v:{spk:0,bt:null}};
 const RO={D:1,C:2,B:3,A:4,S:5,SS:6,FC:7,AP:8},
  GN={AP:'UNIVERSE',FC:'GALAXY',SS:'SUPERNOVA',S:'NOVA',A:'STAR',B:'COMET',C:'METEOR',D:'DUST'}, // 등급 이름: 저장값(SS~D)은 그대로, 화면에만 우주 이름
- GDESC={AP:'우주 · 올퍼펙트 (전부 PERFECT)',FC:'은하 · GOOD 이상으로 풀콤보',SS:'초신성 · 만점의 90% 이상',S:'신성 · 만점의 80% 이상',A:'별 · 만점의 65% 이상',B:'혜성 · 만점의 50% 이상',C:'유성 · 만점의 30% 이상',D:'우주 먼지 · 만점의 30% 미만'},
+ GDESC={AP:'우주 · 올퍼펙트 (전부 PERFECT)',FC:'은하 · GOOD 이상으로 풀콤보',SS:'초신성 · 만점의 95% 이상',S:'신성 · 만점의 90% 이상',A:'별 · 만점의 80% 이상',B:'혜성 · 만점의 65% 이상',C:'유성 · 만점의 45% 이상',D:'우주 먼지 · 만점의 45% 미만'},
  gName=r=>GN[r]||r||'',
- GT=[['SS',.9],['S',.8],['A',.65],['B',.5],['C',.3]], // 등급 기준: 이 판 만점 대비 점수 비율 (GALAXY는 풀콤)
+ GT=[['SS',.95],['S',.9],['A',.8],['B',.65],['C',.45]], // 등급 기준: 이 판 만점 대비 점수 비율 (GALAXY는 풀콤)
  CMT=[[200,1.5],[100,1.35],[50,1.2],[25,1.1]], // 콤보 배율: 콤보가 이만큼 이상이면 점수 ×배율
  cmOf=k=>{for(const [c,m] of CMT)if(k>=c)return m;return 1},
  rankOf=(sc,mx)=>{const r=sc/Math.max(1,mx);for(const [g,t] of GT)if(r>=t)return g;return 'D'},noPause=()=>!!(typeof RB!=='undefined'&&RB&&BT&&BT.kind==='room');
