@@ -614,8 +614,9 @@ T = [
 ('m.innerHTML=`받은 파일을 노래로 못 읽었어. 드라이브에서 직접 받아서 + 곡 추가로 넣어줘<br><a class="drvopen" href="${driveView(did)}" target="_blank" rel="noopener">🔗 드라이브에서 열기</a>`', 'm.innerHTML=`Couldn\'t read the downloaded file as a song. Download it from Drive yourself and add it with + Add song<br><a class="drvopen" href="${driveView(did)}" target="_blank" rel="noopener">🔗 Open in Drive</a>`'),
 ("warn=' 올린 사람 파일이랑 크기가 조금 달라서 싱크가 살짝 어긋날 수 있어'", "warn=' The file size differs a little from the uploader\\'s, so sync may be slightly off'"),
 ('// 곡 추가: 파일 읽고 박자 분석해서 최근 목록에 넣음. 성공하면 true', '// add song: read the file, analyze the beat and put it in recents. true on success'),
-('// 롱노트 누르는 중(끝나는 순간 포함)엔 다른 손가락 노트를 가운데(2·3번 레인) 말고 바깥 레인에', "// while a long note is held (and right as it ends) the other finger's notes go to an outer lane, not the middle (lanes 2 and 3)"),
+
 ('// 판정선 모양 = 노트 모양 (노트 그리는 함수를 여기서도 씀)', '// receptor shape = note shape (reuses the note drawing function)'),
+('// 롱노트 누르는 중(끝나는 순간 포함)엔 롱노트랑 같은 쪽 절반에 노트 안 둠 → 반대쪽 절반으로 옮김 (두 손가락용)', "// while a long note is held (and right as it ends) no other note goes on the long note's half; it moves to the other half (for two-finger play)"),
 # leftovers
 ('// 저장 공간 아끼려고 줄여서 JPG로 보관 (사진은 이 기기 밖으로 안 나감)', '// downscaled to JPG to save space (photos never leave this device)'),
 

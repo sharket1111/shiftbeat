@@ -756,10 +756,10 @@ function twoHand(notes,tm){
  items.sort((a,b)=>a.t-b.t||(b.v?1:0)-(a.v?1:0));
  const F=[{p:0,last:-9,busy:-9,hl:[]},{p:3,last:-9,busy:-9,hl:[]}];
  const gap=d=>d<.01?.1:.11+.035*d;
- const can=(fi,c,t)=>{const f=F[fi],o=F[1-fi];if(f.busy>t-.03||t-f.last<gap(Math.abs(f.p-c))-1e-6)return false;if(o.busy>t&&(fi===0?c>=o.p:c<=o.p))return false;if(o.busy>t-.06&&o.hl.length&&(c===1||c===2))return false;return true}; // 롱노트 누르는 중(끝나는 순간 포함)엔 다른 손가락 노트를 가운데(2·3번 레인) 말고 바깥 레인에
+ const can=(fi,c,t)=>{const f=F[fi],o=F[1-fi];if(f.busy>t-.03||t-f.last<gap(Math.abs(f.p-c))-1e-6)return false;if(o.busy>t&&(fi===0?c>=o.p:c<=o.p))return false;if(o.busy>t-.06&&o.hl.length&&(c<2)===(o.hl[0]<2))return false;return true}; // 롱노트 누르는 중(끝나는 순간 포함)엔 롱노트랑 같은 쪽 절반에 노트 안 둠 → 반대쪽 절반으로 옮김 (두 손가락용)
  const take=(fi,n,t)=>{const f=F[fi];f.p=lc(n);f.last=t;if(n.dur>0){f.busy=t+n.dur;f.hl=n.lanes.slice()}else{f.busy=t;f.hl=[]}};
  const heldL=t=>F.filter(f=>f.busy>t+1e-6).flatMap(f=>f.hl);
- const best1=(c,t,used)=>{let bi=-1,bc=1e9;for(const fi of[0,1]){if(used.has(fi)||!can(fi,c,t))continue;const o=F[1-fi],cost=Math.abs(F[fi].p-c)+((fi===0?c>o.p:c<o.p)?1.5:0);if(cost<bc){bc=cost;bi=fi}}return bi};
+ const best1=(c,t,used,h)=>{let bi=-1,bc=1e9;for(const fi of[0,1]){if(used.has(fi)||!can(fi,c,t))continue;const o=F[1-fi],cost=Math.abs(F[fi].p-c)+((fi===0?c>o.p:c<o.p)?1.5:0)+(h&&(fi===0)!==(c<2)?3:0);if(cost<bc){bc=cost;bi=fi}}return bi};
  for(let i=0;i<items.length;){
   let k=i;while(k<items.length&&items[k].t-items[i].t<.003)k++;
   const grp=items.slice(i,k),t=items[i].t;i=k;
@@ -774,8 +774,8 @@ function twoHand(notes,tm){
    kill.add(real.pop());
   }
   for(const n of real){
-   let fi=n.lanes.some(l=>taken.has(l))?-1:best1(lc(n),t,used);
-   if(fi<0&&n.lanes.length===1){const o=n.lanes[0];for(const l of[0,1,2,3].sort((p,q)=>Math.abs(p-o)-Math.abs(q-o))){if(l===o||taken.has(l))continue;const f2=best1(l,t,used);if(f2>=0){n.lanes=[l];fi=f2;break}}}
+   let fi=n.lanes.some(l=>taken.has(l))?-1:best1(lc(n),t,used,n.dur>0);
+   if(fi<0&&n.lanes.length===1){const o=n.lanes[0];for(const l of[0,1,2,3].sort((p,q)=>Math.abs(p-o)-Math.abs(q-o))){if(l===o||taken.has(l))continue;const f2=best1(l,t,used,n.dur>0);if(f2>=0){n.lanes=[l];fi=f2;break}}}
    if(fi<0){kill.add(n);continue}
    take(fi,n,t);used.add(fi);n.lanes.forEach(l=>taken.add(l));
   }
