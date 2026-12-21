@@ -756,7 +756,7 @@ function twoHand(notes,tm){
  items.sort((a,b)=>a.t-b.t||(b.v?1:0)-(a.v?1:0));
  const F=[{p:0,last:-9,busy:-9,hl:[]},{p:3,last:-9,busy:-9,hl:[]}];
  const gap=d=>d<.01?.1:.11+.035*d;
- const can=(fi,c,t)=>{const f=F[fi],o=F[1-fi];if(f.busy>t-.03||t-f.last<gap(Math.abs(f.p-c))-1e-6)return false;if(o.busy>t&&(fi===0?c>=o.p:c<=o.p))return false;return true};
+ const can=(fi,c,t)=>{const f=F[fi],o=F[1-fi];if(f.busy>t-.03||t-f.last<gap(Math.abs(f.p-c))-1e-6)return false;if(o.busy>t&&(fi===0?c>=o.p:c<=o.p))return false;if(o.busy>t-.06&&o.hl.length&&(c===1||c===2))return false;return true}; // 롱노트 누르는 중(끝나는 순간 포함)엔 다른 손가락 노트를 가운데(2·3번 레인) 말고 바깥 레인에
  const take=(fi,n,t)=>{const f=F[fi];f.p=lc(n);f.last=t;if(n.dur>0){f.busy=t+n.dur;f.hl=n.lanes.slice()}else{f.busy=t;f.hl=[]}};
  const heldL=t=>F.filter(f=>f.busy>t+1e-6).flatMap(f=>f.hl);
  const best1=(c,t,used)=>{let bi=-1,bc=1e9;for(const fi of[0,1]){if(used.has(fi)||!can(fi,c,t))continue;const o=F[1-fi],cost=Math.abs(F[fi].p-c)+((fi===0?c>o.p:c<o.p)?1.5:0);if(cost<bc){bc=cost;bi=fi}}return bi};
@@ -1363,6 +1363,15 @@ function draw(now,live){
   g.fillStyle=`rgba(0,0,0,${LOOK.dim/100})`;g.fillRect(0,0,W,H);
   g.globalAlpha=fa;g.fillStyle='rgba(0,0,0,.35)';g.fillRect(fx,0,FW,H);
  }else{g.fillStyle='#1f37d6';g.fillRect(0,0,W,H);g.globalAlpha=fa;g.fillStyle='#13208c';g.fillRect(fx,0,FW,H)}
+ // 판정선 모양 = 노트 모양 (노트 그리는 함수를 여기서도 씀)
+ const shp=LOOK.shape,dd=r>.5?1:(dir>0?-1:1);
+ const path=(x,y,w)=>{
+  if(shp==='round')rr(x-w/2,y-13,w,26,13);
+  else if(shp==='circle'){const r=Math.min(20,w*.32);g.beginPath();if(w>cw*1.3){const dx=w/2-r;g.arc(x-dx,y,r,0,7);g.moveTo(x+dx+r,y);g.arc(x+dx,y,r,0,7)}else g.arc(x,y,r,0,7)}
+  else if(shp==='diamond'){const hw=Math.min(w/2,30),hh=16;g.beginPath();g.moveTo(x,y-hh);g.lineTo(x+hw,y);g.lineTo(x,y+hh);g.lineTo(x-hw,y);g.closePath()}
+  else if(shp==='arrow'){const hw=Math.min(w/2,36),d=dd,h=12;g.beginPath();g.moveTo(x-hw,y-d*h);g.lineTo(x,y+d*(h-2));g.lineTo(x+hw,y-d*h);g.lineTo(x+hw,y-d*(h-12));g.lineTo(x,y+d*(h+10));g.lineTo(x-hw,y-d*(h-12));g.closePath()}
+  else rr(x-w/2,y-10,w,20,8);
+ };
  if(fa>0){
  g.globalAlpha=fa;
  g.fillStyle=`rgba(255,255,255,${.02+.035*pulse})`;g.fillRect(fx,0,FW,H);
@@ -1387,7 +1396,7 @@ function draw(now,live){
    ko=Math.max(36,ph/2+18);
   }else{
    g.lineWidth=3;g.strokeStyle=COL[i];g.fillStyle=hexA(COL[i],live&&held[i]?.45:.12);
-   rr(l.x-w/2,jy-12,w,24,8);g.fill();g.stroke();
+   path(l.x,jy,w);g.fill();g.stroke();
   }
   g.fillStyle=COL[i];g.font=`24px ${FT}`;
   g.fillText(KEYS[i],l.x+(i%2?1:-1)*m*cw*.32,jy+(dir<0?ko:-ko));
@@ -1420,20 +1429,12 @@ function draw(now,live){
  const stepV=(tr,t)=>{let i=0;while(i+1<tr.length&&tr[i+1].t<=t+1e-6)i++;return tr[i].v};
  const mOf=n=>{if(n._st&&n._st.t===n.t)return n._st.v;const v=[stepV(cur.tr.perm,n.t),stepV(cur.tr.merge,n.t)[0]];n._st={t:n.t,v};return v};
  const geoW=n=>{const [pp,mm]=mOf(n),a=n.lanes.map(i=>({x:lx(i,mm,pp),w:cw*(1+mm)}));return (a.length>1?(a[0].w+a[1].w)/2+Math.abs(a[0].x-a[1].x):a[0].w)-12};
- const wOf=n=>{const w0=geoW(n);return w0+(R*1.5-w0)*r},dd=r>.5?1:(dir>0?-1:1);
+ const wOf=n=>{const w0=geoW(n);return w0+(R*1.5-w0)*r};
  // 셔플 구간 노트: 화면 위쪽에선 원래 레인으로 내려오다가 가운데쯤에서 섞인 레인으로 미끄러져 들어감
  const SL0=.36,SL1=.6,ptN=(n,s)=>{const P=pt(n.lanes,s,mOf(n));if(!n.ol||r>=.5)return P;const k=clamp((s/appr-SL0)/(SL1-SL0));if(k<=0)return P;const Q=pt(n.ol,s,mOf(n)),e=k*k*(3-2*k);return{x:P.x+(Q.x-P.x)*e,y:P.y,a:P.a}};
  let shv=false;
  const place=(n,s)=>{const P=ptN(n,s);g.save();g.translate(P.x,P.y);g.rotate(P.a);return P};
  const tail=(P,n,s2)=>{const T=pt(n.lanes,s2,mOf(n));return -(T.x-P.x)*Math.sin(P.a)+(T.y-P.y)*Math.cos(P.a)};
- const shp=LOOK.shape;
- const path=(x,y,w)=>{
-  if(shp==='round')rr(x-w/2,y-13,w,26,13);
-  else if(shp==='circle'){const r=Math.min(20,w*.32);g.beginPath();if(w>cw*1.3){const dx=w/2-r;g.arc(x-dx,y,r,0,7);g.moveTo(x+dx+r,y);g.arc(x+dx,y,r,0,7)}else g.arc(x,y,r,0,7)}
-  else if(shp==='diamond'){const hw=Math.min(w/2,30),hh=16;g.beginPath();g.moveTo(x,y-hh);g.lineTo(x+hw,y);g.lineTo(x,y+hh);g.lineTo(x-hw,y);g.closePath()}
-  else if(shp==='arrow'){const hw=Math.min(w/2,36),d=dd,h=12;g.beginPath();g.moveTo(x-hw,y-d*h);g.lineTo(x,y+d*(h-2));g.lineTo(x+hw,y-d*h);g.lineTo(x+hw,y-d*(h-12));g.lineTo(x,y+d*(h+10));g.lineTo(x-hw,y-d*(h-12));g.closePath()}
-  else rr(x-w/2,y-10,w,20,8);
- };
  const photo=(x,y,w,al)=>{
   const im=tinted(COL[al.c]);if(!im)return false;const iw=w+8,ih=iw*im.height/im.width;
   g.globalAlpha=al.a;g.drawImage(im,x-iw/2,y-ih/2,iw,ih);g.globalAlpha=1;return true;
