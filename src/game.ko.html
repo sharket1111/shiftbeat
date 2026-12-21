@@ -212,6 +212,8 @@ input[type=number]{user-select:text;-webkit-user-select:text;width:100%;min-heig
 .bctext{width:100%;box-sizing:border-box;border:0;border-radius:12px;padding:8px 10px;font:12px/1.4 monospace;background:rgba(255,255,255,.92);color:#13208c;resize:vertical;margin:6px 0 0}
 .btres{margin:4px 0 10px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.1);text-align:left;font-size:14px;line-height:1.7}.btres b{color:#ffe14d}.btres .win{font:400 22px 'Black Han Sans',sans-serif;text-align:center;color:#ffe14d}
 #plpop,#acpop{z-index:21}
+.shrow{display:grid;grid-template-columns:1fr auto auto;gap:6px;align-items:center;padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.07);margin:0 0 6px}.shrow b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.shrow small{opacity:.75;font-size:12px}.shrow .mini{margin:0}
+#shbtn{margin:6px 0 0}
 .rbcode{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;margin:0 0 8px}.rbcode b{font:400 32px 'Black Han Sans',sans-serif;letter-spacing:4px;color:#ffe14d;text-align:center}.rbcode .mini{margin:0}
 #rbcode{text-transform:uppercase;letter-spacing:3px}
 .turnwho{font-size:44px!important;line-height:1.2;margin:10px 0}
@@ -245,6 +247,7 @@ input[type=number]{user-select:text;-webkit-user-select:text;width:100%;min-heig
     <div class="lhead">
      <input type="file" id="file" class="vh" accept="audio/*,video/*,.mp3,.m4a,.wav,.ogg,.flac,.aac,.mp4,.webm,.mov,.m4v,.zip,application/zip">
      <label class="filebtn add" for="file" id="filelbl">+ 곡 추가</label>
+     <button class="mini wide" id="shbtn">🌐 공유 채보 둘러보기</button>
      <p class="keys" id="anal">음악이나 영상 파일 고르면 박자 분석해서 채보 자동 생성. 친구가 보낸 곡 파일(.shiftbeat.zip)도 여기로 넣으면 됨</p>
     </div>
     <div class="recent" id="recent"><div id="rlist"></div></div>
@@ -267,6 +270,8 @@ input[type=number]{user-select:text;-webkit-user-select:text;width:100%;min-heig
       <p class="info" id="vidinfo"></p>
       <p class="info" id="chinfo"></p>
       <p class="info" id="myrec"></p>
+      <p class="info" id="shinfo"></p>
+      <button class="mini wide" id="sharebtn">🌐 온라인에 채보 공유</button>
       <button class="mini wide" id="packbtn">💾 곡 파일로 저장 (친구한테 보내기)</button>
       <button class="filebtn small regen" id="regen">채보 새로 만들기</button>
      </div>
@@ -309,6 +314,14 @@ input[type=number]{user-select:text;-webkit-user-select:text;width:100%;min-heig
   <div class="popbody"><div id="pllist"></div>
    <div class="pladd"><input id="plnew" maxlength="12" placeholder="새 플레이어 이름" aria-label="새 플레이어 이름"><button class="mini" id="pladd">추가</button></div>
    <p class="info" id="plmsg" style="min-height:18px"></p></div>
+ </div>
+</div>
+
+<div id="shpop" class="pop hide" role="dialog" aria-modal="true" aria-labelledby="shh">
+ <div class="popcard">
+  <div class="pophead"><h2 id="shh">🌐 공유 채보</h2><button id="shclose" aria-label="공유 채보 창 닫기">✕</button></div>
+  <p class="info" style="margin:0 0 8px">다른 사람이 올린 채보야. 노래 파일은 안 올라가서, 같은 곡 파일이 내 목록에 있어야 받을 수 있어. 공유된 채보만 온라인 랭킹이 있어</p>
+  <div class="popbody"><div id="shlist"></div><p class="info" id="shmsg" style="min-height:18px"></p></div>
  </div>
 </div>
 
@@ -1416,6 +1429,7 @@ addEventListener('keydown',e=>{
  if(!$('btpop').classList.contains('hide')){if(e.code==='Escape')closeBt();return}
  if(!$('rkpop').classList.contains('hide')){if(e.code==='Escape')closeRk();return}
  if(!$('acpop').classList.contains('hide')){if(e.code==='Escape')closeAc();return}
+ if(!$('shpop').classList.contains('hide')){if(e.code==='Escape')closeSh();return}
  if(!$('bpmpop').classList.contains('hide')){if(e.code==='Escape')closeBpm();return}
  if(!$('secpop').classList.contains('hide')){if(e.code==='Escape')closeSec();return}
  if(e.code==='Escape'){state==='play'?pause():state==='pause'&&resume();return}
@@ -1497,7 +1511,7 @@ async function refreshMine(){
   S.charts[rawKey(S)]=genRaw(S);S.lv={};persist(S);
  }
  if(my!==S)return;
- preview=fromRaw(S.charts[rawKey(S)],S.diff);if(state==='menu')cur=preview;paintLv();
+ preview=fromRaw(S.charts[rawKey(S)],S.diff);if(state==='menu')cur=preview;paintLv();paintShare();
  const n=preview.notes.length;
  $('bpmv').textContent=tmBpm(preview.tm).join('→');
  $('mul').classList.toggle('hide',!!my.man);$('manlbl').classList.toggle('hide',!my.man);
@@ -2098,6 +2112,7 @@ const FBU=m=>`https://www.gstatic.com/firebasejs/10.12.2/firebase-${m}.js`;
 let FBS=null,fbP=null,OL={user:null,name:'',err:''},curKey='';
 try{OL.name=localStorage.getItem('sb_olname')||''}catch(e){}
 function fbLoad(){
+ if(FBS)return Promise.resolve(FBS);
  if(!fbP)fbP=Promise.race([Promise.all(['app','auth','firestore'].map(m=>import(FBU(m)))),new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),15000))]).then(([A,U,F])=>{
   const app=A.initializeApp(FBC),auth=U.getAuth(app),db=F.getFirestore(app);
   FBS={U,F,auth,db};
@@ -2131,13 +2146,16 @@ $('olsave').onclick=async()=>{const v=$('olname').value.trim().slice(0,20);if(!v
  if(FBS&&OL.user){try{await FBS.F.setDoc(FBS.F.doc(FBS.db,'users',OL.user.uid),{name:v,at:FBS.F.serverTimestamp()});$('olmsg').textContent=`닉네임 ${v}(으)로 저장했어. 다음 기록부터 이 이름으로 올라감`}catch(e){$('olmsg').textContent='닉네임을 서버에 못 올렸어. 다시 해봐'}}};
 // 채보 이름표: 곡 + 난이도 + 노트 지문 (모디파이어·BPM이 다르면 노트가 달라서 다른 랭킹)
 const songFp=()=>mode==='custom'&&my&&my.rec?'s'+(my.rec.size||0).toString(36)+'-'+Math.round(my.rec.dur||0).toString(36):'demo';
-const chartKey=ch=>`${songFp()}_${ch.diff||diff}_${chartHash(ch)}`.replace(/[^A-Za-z0-9_-]/g,'').slice(0,100);
+// 랭킹은 데모 곡이랑 공유된 채보만. 개인 채보는 '' (랭킹 없음)
+const chartKey=ch=>{const sp=mode==='custom'&&my?(isShared(my)?'sh'+my.rec.shared.id:''):'demo';return sp?`${sp}_${ch.diff||diff}_${chartHash(ch)}`.replace(/[^A-Za-z0-9_-]/g,'').slice(0,100):''};
 const chartTitle=ch=>((mode==='custom'&&my?my.name:'데모 비트')+' · '+DN[ch.diff||diff]).slice(0,120);
 async function olTop(id,n){const F=FBS.F,s=await F.getDocs(F.query(F.collection(FBS.db,'charts',id,'runs'),F.orderBy('score','desc'),F.limit(n)));return s.docs.map(d=>({uid:d.id,...d.data()}))}
 const olRows=rs=>rs.length?rs.map((x,i)=>`<div class="olrow${OL.user&&x.uid===OL.user.uid?' me':''}"><span>${i+1}</span><b>${escH(x.name||'?')}</b><em>${(x.score||0).toLocaleString()}</em><small>${escH(x.rank||'')} · ${x.acc}%</small></div>`).join(''):'<p class="info">아직 기록이 없어. 첫 번째로 올려봐!</p>';
 async function olUpload(rk,acc){
  const box=$('olres');box.classList.remove('hide');
+ if(!curKey){box.innerHTML='<small>🏆 개인 채보라 온라인 랭킹은 없어. 🌐 온라인에 채보 공유를 하면 랭킹이 생겨</small>';return}
  if(!OL.user||!FBS){box.innerHTML='<small>🏆 오른쪽 위 🔑 로그인 버튼으로 구글 로그인하면 이 기록이 온라인 랭킹에 올라감</small>';return}
+ if(!curKey){box.innerHTML='<small>🏆 개인 채보라 온라인 랭킹은 없어. 🌐 온라인에 채보 공유를 하면 랭킹이 생겨</small>';return}
  const id=curKey,F=FBS.F,uid=OL.user.uid,sc=score;box.textContent='🏆 온라인 기록 올리는 중';
  try{
   await F.setDoc(F.doc(FBS.db,'charts',id),{title:chartTitle(cur),diff:cur.diff||diff,at:F.serverTimestamp()});
@@ -2152,7 +2170,9 @@ function closeRk(){if($('rkpop').classList.contains('hide'))return;$('rkpop').cl
 async function loadRk(){
  const L=$('rklist'),t=$('rktitle');
  if(mode==='custom'&&my&&!(my.charts&&my.charts[rawKey(my)])){L.innerHTML='<p class="info">아직 채보 만드는 중이야</p>';return}
- const ch=preview;t.textContent=chartTitle(ch);L.innerHTML='<p class="info">랭킹 불러오는 중</p>';
+ const ch=preview;t.textContent=chartTitle(ch);
+ if(!chartKey(ch)){L.innerHTML='<p class="info">개인 채보는 온라인 랭킹이 없어. 곡 설정에서 🌐 온라인에 채보 공유를 누르거나, 🌐 공유 채보 둘러보기에서 받은 채보로 하면 랭킹이 생겨</p>';return}
+ L.innerHTML='<p class="info">랭킹 불러오는 중</p>';
  try{await fbLoad();L.innerHTML=olRows(await olTop(chartKey(ch),20))}
  catch(e){L.innerHTML='<p class="info">온라인 랭킹을 못 불러왔어. 인터넷이 되는지 확인하거나 GitHub 페이지 버전(sharket1111.github.io/shiftbeat)에서 열어봐</p>'}
 }
@@ -2161,6 +2181,72 @@ function openAc(){paintOl();$('acpop').classList.remove('hide');setTimeout(()=>$
 function closeAc(){if($('acpop').classList.contains('hide'))return;$('acpop').classList.add('hide');if(state==='menu')$('acbtn').focus()}
 $('acbtn').onclick=openAc;$('acclose').onclick=closeAc;$('acpop').addEventListener('click',e=>{if(e.target.id==='acpop')closeAc()});$('rkclose').onclick=closeRk;
 $('rkpop').addEventListener('click',e=>{if(e.target.id==='rkpop')closeRk()});
+/* ===== 온라인 채보 공유 =====
+   노래 파일은 안 올림(저작권 + 무료 요금제). 채보 다섯 난이도·BPM·구간만 올리고, 받는 사람은 같은 곡 파일이 있어야 함.
+   공유된 채보(받은 그대로, 안 바꾼 것)만 온라인 랭킹이 있고, 내가 만든 개인 채보는 랭킹 없음 */
+function strHash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(36)}
+const isShared=S=>!!(S&&S.rec&&S.rec.shared&&S.charts&&S.charts[rawKey(S)]&&S.rec.shared.ks&&S.rec.shared.ks[rawKey(S)]===strHash(JSON.stringify(S.charts[rawKey(S)])));
+function markShared(r,charts,mult,id,own){const ks={};for(const d of DORD){const k=d+'|'+mult;if(charts[k])ks[k]=strHash(JSON.stringify(charts[k]))}r.shared={id,own:!!own,ks}}
+function paintShare(){
+ if(!my)return;const sh=isShared(my),own=sh&&my.rec.shared.own;
+ $('shinfo').textContent=sh?'🌐 공유된 채보 · 온라인 랭킹 있음':'개인 채보 · 온라인 랭킹 없음 (🌐 공유하면 랭킹이 생겨)';
+ const b=$('sharebtn');b.classList.toggle('hide',sh&&!own);b.textContent=own?'🌐 공유한 채보 업데이트':'🌐 온라인에 채보 공유';
+}
+async function shareSong(){
+ const st=$('anal'),S=my;if(!S||!S.rec)return;
+ if(!OL.user||!FBS){st.textContent='공유하려면 오른쪽 위 🔑 로그인 버튼으로 구글 로그인해줘';return}
+ const pk=d=>d+'|'+S.mult,F=FBS.F,clean=o=>JSON.parse(JSON.stringify(o));
+ try{
+  if(DORD.some(d=>!S.charts[pk(d)])){
+   if(!S.A){if(busy)return;busy=true;try{S.A=await analyze(S.buf,p=>{st.textContent=`공유 준비 중 ${Math.round(p*100)}%`})}finally{busy=false}}
+   for(const d of DORD)if(!S.charts[pk(d)])S.charts[pk(d)]=genRaw(S,d);
+  }
+  st.textContent='채보 올리는 중';
+  let id=S.rec.shared&&S.rec.shared.own?S.rec.shared.id:null;
+  const meta={title:S.name.slice(0,120),owner:OL.user.uid,ownerName:olName(),size:S.rec.size,dur:+(S.rec.dur||0).toFixed(2),mult:S.mult,man:clean(S.man||null),sec:clean(S.sec||null),at:F.serverTimestamp()};
+  if(id)await F.setDoc(F.doc(FBS.db,'songs',id),meta);else id=(await F.addDoc(F.collection(FBS.db,'songs'),meta)).id;
+  for(const d of DORD)await F.setDoc(F.doc(FBS.db,'songs',id,'charts',d),{raw:clean(S.charts[pk(d)])});
+  markShared(S.rec,S.charts,S.mult,id,true);await persist(S);paintShare();
+  st.textContent='🌐 온라인에 공유했어! 이제 이 채보로 랭킹이 생겨. 같은 곡 파일 있는 친구는 🌐 공유 채보에서 받으면 돼';
+ }catch(e){st.textContent='공유 못 했어. 파이어베이스 규칙을 새로 붙여넣었는지 확인해줘'}
+}
+$('sharebtn').onclick=shareSong;
+let shDocs=[];
+async function loadSh(){
+ const L=$('shlist'),m=$('shmsg');L.innerHTML='<p class="info">불러오는 중</p>';
+ try{await fbLoad();const F=FBS.F,s=await F.getDocs(F.query(F.collection(FBS.db,'songs'),F.orderBy('at','desc'),F.limit(40)));
+  shDocs=s.docs.map(d=>({id:d.id,...d.data()}));
+  L.innerHTML=shDocs.length?shDocs.map(d=>{const have=recents.some(r=>r.size===d.size),near=!have&&recents.some(r=>Math.abs((r.dur||0)-d.dur)<1),mine=OL.user&&d.owner===OL.user.uid;
+   return `<div class="shrow"><div><b>${escH(d.title||'?')}</b><small>${escH(d.ownerName||'?')} · ${mm(d.dur||0)} · ${have?'✓ 내 목록에 있음':near?'비슷한 곡 있음':'곡 파일 필요'}</small></div><button class="mini" data-get="${escH(d.id)}">받기</button>${mine?`<button class="mini" data-sdel="${escH(d.id)}" aria-label="${escH(d.title||'')} 공유 지우기">✕</button>`:''}</div>`}).join(''):'<p class="info">아직 공유된 채보가 없어. 내 곡 열고 🌐 온라인에 채보 공유를 눌러봐!</p>';
+ }catch(e){L.innerHTML='<p class="info">공유 채보를 못 불러왔어. 인터넷이 되는지 확인하거나 GitHub 페이지 버전(sharket1111.github.io/shiftbeat)에서 열어봐</p>'}
+}
+async function getShared(id){
+ const m=$('shmsg'),F=FBS.F;m.textContent='채보 받는 중';
+ try{
+  const s=await F.getDoc(F.doc(FBS.db,'songs',id));if(!s.exists()){m.textContent='지워진 채보야';return}
+  const d=s.data();let r=recents.find(x=>x.size===d.size),warn='';
+  if(!r){r=recents.find(x=>Math.abs((x.dur||0)-d.dur)<1);if(r)warn=' 파일이 조금 달라서 싱크가 살짝 어긋날 수 있어'}
+  if(!r){m.textContent=`"${d.title}" 곡 파일이 내 목록에 없어. 같은 노래 파일을 + 곡 추가로 넣고 다시 받아줘`;return}
+  const cs=await Promise.all(DORD.map(k=>F.getDoc(F.doc(FBS.db,'songs',id,'charts',k))));
+  const full=await tx('readonly',x=>x.get(r.id));if(!full)throw 0;full.charts=full.charts||{};
+  cs.forEach((c,i)=>{if(c.exists()&&c.data().raw)full.charts[DORD[i]+'|'+d.mult]=c.data().raw});
+  full.mult=d.mult||1;full.man=d.man||null;full.sec=d.sec||null;markShared(full,full.charts,full.mult,id,OL.user&&d.owner===OL.user.uid);
+  await tx('readwrite',x=>x.put(full));await loadRecents();await openRec(full);closeSh();
+  $('anal').textContent=`🌐 "${d.title}" 공유 채보 받았어! 이 채보는 온라인 랭킹이 있어.`+warn;
+ }catch(e){m.textContent='채보를 못 받았어. 다시 해봐'}
+}
+async function delShared(id){
+ const m=$('shmsg'),F=FBS.F;
+ try{for(const k of DORD)await F.deleteDoc(F.doc(FBS.db,'songs',id,'charts',k));await F.deleteDoc(F.doc(FBS.db,'songs',id));
+  for(const r of recents)if(r.shared&&r.shared.id===id){const full=await tx('readonly',x=>x.get(r.id));if(full){delete full.shared;await tx('readwrite',x=>x.put(full))}if(my&&my.rec&&my.rec.id===r.id)delete my.rec.shared}
+  await loadRecents();paintShare();m.textContent='공유를 지웠어';loadSh();
+ }catch(e){m.textContent='못 지웠어. 다시 해봐'}
+}
+function openSh(){$('shmsg').textContent='';$('shpop').classList.remove('hide');setTimeout(()=>$('shclose').focus(),50);loadSh()}
+function closeSh(){if($('shpop').classList.contains('hide'))return;$('shpop').classList.add('hide');if(state==='menu')$('shbtn').focus()}
+$('shbtn').onclick=openSh;$('shclose').onclick=closeSh;
+$('shpop').addEventListener('click',e=>{if(e.target.id==='shpop'){closeSh();return}const b=e.target.closest('button');if(!b)return;if(b.dataset.get)getShared(b.dataset.get);else if(b.dataset.sdel)delShared(b.dataset.sdel)});
+
 function boot(d){
  try{const s=JSON.parse(localStorage.getItem('nj4k')||'{}');if(s.speed in SPEEDS)speed=s.speed;if(typeof s.off==='number')off=s.off;if(s.bestD&&typeof s.bestD==='object')bestD=s.bestD;else if(typeof s.best==='number'&&s.best>0)bestD={hard:s.best};if(s.diff in DIFF)diff=s.diff;AUTO=s.auto===true;RADIAL=s.radial===true;if(Array.isArray(s.keys)&&s.keys.length===4&&new Set(s.keys).size===4&&s.keys.every(k=>typeof k==='string'))setKeys(s.keys);if(s.opt&&s.opt.sk)OPT={...OPT,...s.opt,sk:{...OPT.sk,...s.opt.sk}};if(s.look)LOOK={...LOOK,...s.look};COL=LOOK.col.slice()}catch(e){}
  try{const im=localStorage.getItem('nj4k_bg');if(im)loadBg(im)}catch(e){}

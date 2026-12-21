@@ -35,6 +35,33 @@ service cloud.firestore {
         allow delete: if request.auth != null && request.auth.uid == uid;
       }
     }
+    // 공유 채보: 누구나 읽기, 올린 사람만 고치기·지우기 (노래 파일은 안 올림)
+    match /songs/{id} {
+      allow read: if true;
+      allow create: if request.auth != null && request.resource.data.owner == request.auth.uid && okSong();
+      allow update: if request.auth != null && resource.data.owner == request.auth.uid
+        && request.resource.data.owner == resource.data.owner && okSong();
+      allow delete: if request.auth != null && resource.data.owner == request.auth.uid;
+      match /charts/{d} {
+        allow read: if true;
+        allow create, update: if request.auth != null
+          && get(/databases/$(database)/documents/songs/$(id)).data.owner == request.auth.uid
+          && d in ['easy', 'normal', 'hard', 'extreme', 'master']
+          && request.resource.data.keys().hasOnly(['raw']) && request.resource.data.raw is map;
+        allow delete: if request.auth != null
+          && get(/databases/$(database)/documents/songs/$(id)).data.owner == request.auth.uid;
+      }
+    }
+    function okSong() {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['title', 'owner', 'ownerName', 'size', 'dur', 'mult', 'man', 'sec', 'at'])
+        && d.title is string && d.title.size() > 0 && d.title.size() <= 120
+        && d.ownerName is string && d.ownerName.size() <= 20
+        && d.size is int && d.size > 0
+        && (d.dur is int || d.dur is float)
+        && (d.mult is int || d.mult is float)
+        && d.at == request.time;
+    }
     function okRun() {
       let d = request.resource.data;
       return d.keys().hasOnly(['name', 'score', 'acc', 'combo', 'rank', 'at'])
