@@ -17,6 +17,11 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 .hide{display:none}
 #cdn{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:40;font:400 min(40vw,220px)/1 'Black Han Sans',sans-serif;color:#ffe14d;text-shadow:0 6px 0 #13208c,0 0 40px rgba(0,0,0,.55)}
 #cdn.hide{display:none}
+.drvbox{background:rgba(0,0,0,.18);border-radius:12px;padding:8px 10px;margin:4px 0 6px}
+.drvbox input[type=url]{width:100%;min-height:40px;border-radius:10px;border:0;padding:0 10px;font-size:15px;background:rgba(255,255,255,.92);color:#13208c;box-sizing:border-box}
+.drvok{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:13px;min-height:32px;cursor:pointer}.drvok input{width:20px;height:20px;accent-color:#ffe14d}
+.drvbox.hide{display:none}
+.drvopen{display:inline-block;margin-top:6px;padding:8px 12px;border-radius:10px;background:#ffe14d;color:#13208c;font-weight:700;text-decoration:none}
 #gauge{flex:1;max-width:460px;margin:0 12px;display:flex;flex-direction:column;align-items:stretch;gap:3px}
 .gbar{position:relative;height:10px;border-radius:99px;background:rgba(0,0,0,.35);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);margin-top:16px}
 #gfill{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:99px;background:linear-gradient(90deg,#5ff0ff,#c9b8ff,#ffe14d);transition:width .12s linear}
@@ -352,6 +357,10 @@ input[type=number]{user-select:text;-webkit-user-select:text;width:100%;min-heig
       <p class="info" id="chinfo"></p>
       <p class="info" id="myrec"></p>
       <p class="info" id="shinfo"></p>
+      <div class="drvbox" id="drvbox"><p class="optlbl">🔗 구글 드라이브 노래 링크 <small>(선택) 넣으면 받는 사람이 노래까지 한 번에 받아</small></p>
+       <input id="drvlink" type="url" inputmode="url" placeholder="https://drive.google.com/file/d/..." aria-label="구글 드라이브 노래 링크">
+       <label class="drvok"><input type="checkbox" id="drvok"> 내가 만들었거나 공유해도 되는 곡이야</label>
+       <p class="info" style="margin:2px 0 0">드라이브에서 공유를 "링크가 있는 모든 사용자"로 바꾼 링크만 돼</p></div>
       <button class="mini wide" id="sharebtn">🌐 온라인에 채보 공유</button>
       <button class="mini wide" id="packbtn">💾 곡 파일로 저장 (친구한테 보내기)</button>
       <button class="filebtn small regen" id="regen">채보 새로 만들기</button>
@@ -413,7 +422,7 @@ input[type=number]{user-select:text;-webkit-user-select:text;width:100%;min-heig
 <div id="shpop" class="pop hide" role="dialog" aria-modal="true" aria-labelledby="shh">
  <div class="popcard">
   <div class="pophead"><h2 id="shh">🌐 공유 채보</h2><button id="shclose" aria-label="공유 채보 창 닫기">✕</button></div>
-  <p class="info" style="margin:0 0 8px">다른 사람이 올린 채보야. 노래 파일은 안 올라가서, 같은 곡 파일이 내 목록에 있어야 받을 수 있어. 공유된 채보만 온라인 랭킹이 있어</p>
+  <p class="info" style="margin:0 0 8px">다른 사람이 올린 채보야. 🔗 표시가 있으면 노래까지 드라이브에서 한 번에 받아져. 없으면 같은 곡 파일이 내 목록에 있어야 받을 수 있어. 공유된 채보만 온라인 랭킹이 있어</p>
   <div class="popbody"><div id="shlist"></div><p class="info" id="shmsg" style="min-height:18px"></p></div>
  </div>
 </div>
@@ -1714,7 +1723,10 @@ function setMode(m){
 $('file').addEventListener('change',async e=>{
  const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
  if(/\.(zip|sbeat)$/i.test(f.name)){importPack(f);return}
- const st=$('anal'),lbl=$('filelbl');
+ await addSongFile(f);
+});
+async function addSongFile(f){ // 곡 추가: 파일 읽고 박자 분석해서 최근 목록에 넣음. 성공하면 true
+ const st=$('anal'),lbl=$('filelbl');let ok=false;
  if(!ac)initAudio();
  lbl.textContent='분석 중...';st.textContent='파일 읽는 중';
  try{
@@ -1726,13 +1738,13 @@ $('file').addEventListener('change',async e=>{
   const name=f.name.replace(/\.[^.]+$/,''),old=recents.find(r=>r.name===name&&r.size===f.size),isV=/^video\//.test(f.type)||/\.(mp4|webm|mov|m4v)$/i.test(f.name);
   my={name,buf,A,mult:old?old.mult||1:1,diff,ph:{},man:old&&old.man||null,sec:old&&old.sec||null,charts:old&&old.charts?old.charts:{},rec:{id:old?old.id:Date.now()+'-'+Math.random().toString(36).slice(2,7),name,size:f.size,dur:buf.duration,added:Date.now(),data:copy}};
   if(isV){my.video=f;my.vself=true;my.rec.vid='self';my.rec.vtype=f.type||'video/mp4'}else if(old&&old.vblob){my.video=old.vblob;my.rec.vblob=old.vblob}
-  vidKey=null;setMode('custom');persist(my);
+  vidKey=null;setMode('custom');await persist(my);ok=true;
   st.textContent='분석 끝! 시작 누르면 이 곡으로 플레이함';
  }catch(err){
   st.textContent=err&&err.message==='short'?'20초보다 긴 곡을 골라줘':'이 파일은 못 읽었어. mp3, m4a, wav나 mp4 영상으로 다시 해봐';
  }
- lbl.textContent='+ 곡 추가';
-});
+ lbl.textContent='+ 곡 추가';return ok;
+}
 $('dif').addEventListener('click',e=>{const bt=e.target.closest?e.target.closest('button'):e.target,v=bt&&bt.dataset&&bt.dataset.v;if(v){if(FORCED(v)&&v!==diff){OPT={...ALLON,sk:{...ALLON.sk}};demoLv={};$('anal').textContent=`${DN[v]}는 모디파이어가 전부 켜진 채로 시작해. 끄면 점수 배율이 내려가`}diff=v;if(my)my.diff=v;save();paintSettings();if(mode==='custom'&&my){refreshMine();persist(my)}else{preview=buildChart(CHART);if(state==='menu')cur=preview}}});
 $('regen').addEventListener('click',()=>{if(!my||busy)return;delete my.charts[rawKey(my)];$('anal').textContent='채보 새로 만드는 중';refreshMine().then(()=>{if(my&&my.charts[rawKey(my)])$('anal').textContent='새 채보 완성! 이 난이도 기록은 그대로 남아 있어'})});
 $('mul').addEventListener('click',e=>{const v=e.target.dataset&&e.target.dataset.v;if(v&&my){my.mult=+v;refreshMine();persist(my)}});
@@ -2435,12 +2447,32 @@ function markShared(r,charts,mult,id,own){const ks={};for(const d of DORD){const
 function paintShare(){
  if(!my)return;const sh=isShared(my),own=sh&&my.rec.shared.own;
  $('shinfo').textContent=sh?'🌐 공유된 채보 · 온라인 랭킹 있음':'개인 채보 · 온라인 랭킹 없음 (🌐 공유하면 랭킹이 생겨)';
- const b=$('sharebtn');b.classList.toggle('hide',sh&&!own);b.textContent=own?'🌐 공유한 채보 업데이트':'🌐 온라인에 채보 공유';
+ const b=$('sharebtn');b.classList.toggle('hide',sh&&!own);paintDrv();b.textContent=own?'🌐 공유한 채보 업데이트':'🌐 온라인에 채보 공유';
 }
+/* 구글 드라이브 노래: 공유할 때 링크의 파일 ID만 저장, 받을 때 Drive API 키로 공개 파일을 받아옴 */
+const DRIVE_KEY=''; // 구글 클라우드에서 만든 API 키 (Drive API 전용 + sharket1111.github.io에서만 쓰게 제한)
+const DRV_RE=/^[A-Za-z0-9_-]{10,100}$/;
+function driveId(s){s=String(s||'').trim();if(!s)return '';let m=s.match(/\/file\/d\/([A-Za-z0-9_-]+)/)||s.match(/[?&]id=([A-Za-z0-9_-]+)/)||s.match(/\/d\/([A-Za-z0-9_-]+)/);const id=m?m[1]:s;return DRV_RE.test(id)?id:null}
+const driveView=id=>`https://drive.google.com/file/d/${id}/view`;
+async function driveFetch(id,onp){
+ if(!DRIVE_KEY)throw new Error('nokey');if(!DRV_RE.test(id))throw new Error('badid');
+ const r=await fetch(`https://www.googleapis.com/drive/v3/files/${id}?alt=media&key=${encodeURIComponent(DRIVE_KEY)}`);
+ if(!r.ok)throw new Error('http'+r.status);
+ const tot=+r.headers.get('content-length')||0,ty=r.headers.get('content-type')||'';
+ if(/text\/html/.test(ty))throw new Error('html');
+ if(!r.body||!r.body.getReader)return await r.blob();
+ const rd=r.body.getReader(),parts=[];let got=0;
+ for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;if(onp&&tot)onp(got/tot)}
+ return new Blob(parts,{type:ty});
+}
+function paintDrv(){try{const own=my&&my.rec&&my.rec.shared&&my.rec.shared.own,sh=my&&isShared(my);$('drvbox').classList.toggle('hide',!my||(sh&&!own));if(my&&my.rec&&$('drvlink')._for!==my.rec.id){$('drvlink')._for=my.rec.id;$('drvlink').value=my.rec.drive?driveView(my.rec.drive):'';$('drvok').checked=!!my.rec.drive}}catch(e){}}
 async function shareSong(){
  const st=$('anal'),S=my;if(!S||!S.rec)return;
  if(!OL.user||!FBS){st.textContent='공유하려면 오른쪽 위 🔑 로그인 버튼으로 구글 로그인해줘';return}
  const pk=d=>d+'|'+S.mult,F=FBS.F,clean=o=>JSON.parse(JSON.stringify(o));
+ const dv=$('drvlink').value.trim(),did=driveId(dv);
+ if(dv&&!did){st.textContent='드라이브 링크를 못 알아봤어. 드라이브에서 "링크 복사"한 주소를 그대로 붙여넣어줘';return}
+ if(did&&!$('drvok').checked){st.textContent='드라이브 노래를 같이 올리려면 "공유해도 되는 곡이야"에 체크해줘';return}
  try{
   if(DORD.some(d=>!S.charts[pk(d)])){
    if(!S.A){if(busy)return;busy=true;try{S.A=await analyze(S.buf,p=>{st.textContent=`공유 준비 중 ${Math.round(p*100)}%`})}finally{busy=false}}
@@ -2448,11 +2480,11 @@ async function shareSong(){
   }
   st.textContent='채보 올리는 중';
   let id=S.rec.shared&&S.rec.shared.own?S.rec.shared.id:null;
-  const meta={title:S.name.slice(0,120),owner:OL.user.uid,ownerName:olName(),size:S.rec.size,dur:+(S.rec.dur||0).toFixed(2),mult:S.mult,man:clean(S.man||null),sec:clean(S.sec||null),at:F.serverTimestamp()};
+  const meta={title:S.name.slice(0,120),owner:OL.user.uid,ownerName:olName(),size:S.rec.size,dur:+(S.rec.dur||0).toFixed(2),mult:S.mult,man:clean(S.man||null),sec:clean(S.sec||null),at:F.serverTimestamp()};if(did)meta.drive=did;
   if(id)await F.setDoc(F.doc(FBS.db,'songs',id),meta);else id=(await F.addDoc(F.collection(FBS.db,'songs'),meta)).id;
   for(const d of DORD)await F.setDoc(F.doc(FBS.db,'songs',id,'charts',d),{raw:clean(S.charts[pk(d)])});
-  markShared(S.rec,S.charts,S.mult,id,true);await persist(S);paintShare();
-  st.textContent='🌐 온라인에 공유했어! 이제 이 채보로 랭킹이 생겨. 같은 곡 파일 있는 친구는 🌐 공유 채보에서 받으면 돼';
+  markShared(S.rec,S.charts,S.mult,id,true);S.rec.drive=did||'';await persist(S);paintShare();
+  st.textContent=did?'🌐 온라인에 공유했어! 드라이브 노래도 같이 걸어놨어. 친구는 🌐 공유 채보에서 받기만 누르면 돼':'🌐 온라인에 공유했어! 이제 이 채보로 랭킹이 생겨. 같은 곡 파일 있는 친구는 🌐 공유 채보에서 받으면 돼';
  }catch(e){st.textContent='공유 못 했어. 파이어베이스 규칙을 새로 붙여넣었는지 확인해줘'}
 }
 $('sharebtn').onclick=shareSong;
@@ -2462,7 +2494,7 @@ async function loadSh(){
  try{await fbLoad();const F=FBS.F,s=await F.getDocs(F.query(F.collection(FBS.db,'songs'),F.orderBy('at','desc'),F.limit(40)));
   shDocs=s.docs.map(d=>({id:d.id,...d.data()}));
   L.innerHTML=shDocs.length?shDocs.map(d=>{const have=recents.some(r=>r.size===d.size),near=!have&&recents.some(r=>Math.abs((r.dur||0)-d.dur)<1),mine=OL.user&&d.owner===OL.user.uid;
-   return `<div class="shrow"><div style="min-width:0"><b class="mq">${escH(d.title||'?')}</b><small>${escH(d.ownerName||'?')} · ${mm(d.dur||0)} · ${have?'✓ 내 목록에 있음':near?'비슷한 곡 있음':'곡 파일 필요'}</small></div><button class="mini" data-get="${escH(d.id)}">받기</button>${mine?`<button class="mini" data-sdel="${escH(d.id)}" aria-label="${escH(d.title||'')} 공유 지우기">✕</button>`:''}</div>`}).join(''):'<p class="info">아직 공유된 채보가 없어. 내 곡 열고 🌐 온라인에 채보 공유를 눌러봐!</p>';setTimeout(marq,30);
+   return `<div class="shrow"><div style="min-width:0"><b class="mq">${escH(d.title||'?')}</b><small>${escH(d.ownerName||'?')} · ${mm(d.dur||0)} · ${have?'✓ 내 목록에 있음':d.drive?'🔗 드라이브에서 노래까지 받기':near?'비슷한 곡 있음':'곡 파일 필요'}</small></div><button class="mini" data-get="${escH(d.id)}">받기</button>${mine?`<button class="mini" data-sdel="${escH(d.id)}" aria-label="${escH(d.title||'')} 공유 지우기">✕</button>`:''}</div>`}).join(''):'<p class="info">아직 공유된 채보가 없어. 내 곡 열고 🌐 온라인에 채보 공유를 눌러봐!</p>';setTimeout(marq,30);
  }catch(e){L.innerHTML='<p class="info">공유 채보를 못 불러왔어. 인터넷이 되는지 확인하거나 GitHub 페이지 버전(sharket1111.github.io/shiftbeat)에서 열어봐</p>'}
 }
 async function getShared(id){
@@ -2470,12 +2502,23 @@ async function getShared(id){
  try{
   const s=await F.getDoc(F.doc(FBS.db,'songs',id));if(!s.exists()){m.textContent='지워진 채보야';return}
   const d=s.data();let r=recents.find(x=>x.size===d.size),warn='';
-  if(!r){r=recents.find(x=>Math.abs((x.dur||0)-d.dur)<1);if(r)warn=' 파일이 조금 달라서 싱크가 살짝 어긋날 수 있어'}
-  if(!r){m.textContent=`"${d.title}" 곡 파일이 내 목록에 없어. 같은 노래 파일을 + 곡 추가로 넣고 다시 받아줘`;return}
+  if(!r&&!d.drive){r=recents.find(x=>Math.abs((x.dur||0)-d.dur)<1);if(r)warn=' 파일이 조금 달라서 싱크가 살짝 어긋날 수 있어'}
+  const did=d.drive&&DRV_RE.test(d.drive)?d.drive:'';
+  if(!r&&did){ // 드라이브에서 노래 받아서 곡 추가처럼 넣기
+   let blob;
+   try{m.textContent='드라이브에서 노래 받는 중';blob=await driveFetch(did,p=>{m.textContent=`드라이브에서 노래 받는 중 ${Math.round(p*100)}%`})}
+   catch(err){m.innerHTML=`노래를 자동으로 못 받았어${err&&err.message==='nokey'?' (아직 드라이브 연결 설정 전이야)':''}. 아래 버튼으로 드라이브에서 받은 다음 + 곡 추가로 넣고, 다시 받기 누르면 채보가 붙어<br><a class="drvopen" href="${driveView(did)}" target="_blank" rel="noopener">🔗 드라이브에서 열기</a>`;return}
+   const ext=/video\/mp4/.test(blob.type)?'.mp4':/wav/.test(blob.type)?'.wav':/ogg/.test(blob.type)?'.ogg':/(m4a|mp4a|aac)/.test(blob.type)?'.m4a':'.mp3';
+   const f=new File([blob],String(d.title||'song').slice(0,100)+ext,{type:blob.type||'audio/mpeg'});
+   m.textContent='받은 노래 분석 중';const ok=await addSongFile(f);
+   if(!ok){m.innerHTML=`받은 파일을 노래로 못 읽었어. 드라이브에서 직접 받아서 + 곡 추가로 넣어줘<br><a class="drvopen" href="${driveView(did)}" target="_blank" rel="noopener">🔗 드라이브에서 열기</a>`;return}
+   r=recents.find(x=>x.id===my.rec.id);if(Math.abs(f.size-d.size)>0&&!warn)warn=' 올린 사람 파일이랑 크기가 조금 달라서 싱크가 살짝 어긋날 수 있어';
+  }
+  if(!r){m.innerHTML=`"${escH(d.title)}" 곡 파일이 내 목록에 없어. 같은 노래 파일을 + 곡 추가로 넣고 다시 받아줘`;return}
   const cs=await Promise.all(DORD.map(k=>F.getDoc(F.doc(FBS.db,'songs',id,'charts',k))));
   const full=await tx('readonly',x=>x.get(r.id));if(!full)throw 0;full.charts=full.charts||{};
   cs.forEach((c,i)=>{if(c.exists()&&c.data().raw)full.charts[DORD[i]+'|'+d.mult]=c.data().raw});
-  full.mult=d.mult||1;full.man=d.man||null;full.sec=d.sec||null;markShared(full,full.charts,full.mult,id,OL.user&&d.owner===OL.user.uid);
+  full.mult=d.mult||1;full.man=d.man||null;full.sec=d.sec||null;full.drive=did||'';markShared(full,full.charts,full.mult,id,OL.user&&d.owner===OL.user.uid);
   await tx('readwrite',x=>x.put(full));await loadRecents();await openRec(full);closeSh();
   $('anal').textContent=`🌐 "${d.title}" 공유 채보 받았어! 이 채보는 온라인 랭킹이 있어.`+warn;
  }catch(e){m.textContent='채보를 못 받았어. 다시 해봐'}
