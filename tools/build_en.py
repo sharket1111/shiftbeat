@@ -329,8 +329,8 @@ T = [
 ("$('keymsg').textContent='D F J K, 플릭은 스페이스로 돌려놨어';", "$('keymsg').textContent='Back to D F J K, with Space for flick';"),
 (" kWait=+b.dataset.i;$('keymsg').textContent=(kWait===4?'플릭 키로':`${kWait+1}번 레인에`)+` 쓸 키를 눌러 (Esc는 취소)`;", " kWait=+b.dataset.i;$('keymsg').textContent=`Press the key for `+(kWait===4?'flick':`lane ${kWait+1}`)+` (Esc cancels)`;"),
 ('음악이나 영상 파일 고르면 박자 분석해서 채보 자동 생성. 친구가 보낸 곡 파일(.shiftbeat.zip)도 여기로 넣으면 됨', 'Pick a music or video file and the beat is analyzed to build a chart. A song file (.shiftbeat.zip) from a friend goes in here too'),
-('aria-label="플레이어 바꾸기"', 'aria-label="Switch player"'),
-('<button class="mini" id="btbtn">⚔️ 대결</button>', '<button class="mini" id="btbtn">⚔️ Battle</button>'),
+
+
 ('💾 곡 파일로 저장 (친구한테 보내기)', '💾 Save as song file (send to a friend)'),
 ('<button data-i="4" class="kfl">플릭 ␣</button>', '<button data-i="4" class="kfl">Flick ␣</button>'),
 ('<h2 id="plh">👤 플레이어</h2>', '<h2 id="plh">👤 Players</h2>'),
@@ -338,19 +338,19 @@ T = [
 ('이 기기 안에서 이름별로 기록이 따로 저장돼. 서버 로그인은 아니라서 다른 기기랑은 안 이어지고, 비밀번호도 없음', 'Each name keeps its own records on this device. It is not a server login, so it does not carry over to other devices, and there is no password'),
 ('placeholder="새 플레이어 이름" aria-label="새 플레이어 이름"', 'placeholder="New player name" aria-label="New player name"'),
 ('<button class="mini" id="pladd">추가</button>', '<button class="mini" id="pladd">Add</button>'),
-('<h2 id="bth">⚔️ 대결</h2>', '<h2 id="bth">⚔️ Battle</h2>'),
+
 ('aria-label="대결 창 닫기"', 'aria-label="Close battle"'),
-('<p class="optlbl">같은 기기에서 돌아가며 <small>지금 곡·난이도·모디파이어 그대로, 다들 똑같은 노트</small></p>', '<p class="optlbl">Take turns on this device <small>current song, difficulty and modifiers, same notes for everyone</small></p>'),
-('<button class="big" id="btgo">대결 시작</button>', '<button class="big" id="btgo">Start battle</button>'),
-('다른 기기 친구랑 <small>대결 코드로 점수 비교</small>', 'With a friend on another device <small>compare scores with a battle code</small>'),
-('한 판 끝나면 결과 화면에서 대결 코드를 복사해서 친구한테 보내. 친구가 여기 붙여넣고 플레이하면 같은 곡·난이도·모디파이어로 맞춰지고 누가 이겼는지 나와. 내 노래로 할 땐 💾 곡 파일도 같이 보내야 똑같은 노트가 나옴', 'After a round, copy the battle code on the results screen and send it to a friend. When they paste it here and play, the song, difficulty and modifiers are matched and the winner is shown. For your own songs, also send the 💾 song file so the notes are identical'),
-('placeholder="친구가 보낸 대결 코드 붙여넣기" aria-label="친구가 보낸 대결 코드"', 'placeholder="Paste the battle code from your friend" aria-label="Battle code from your friend"'),
-('<button class="mini wide" id="btjoin">이 코드로 도전</button>', '<button class="mini wide" id="btjoin">Take on this code</button>'),
+
+
+
+
+
+
 ('<p class="sub" style="margin:0" id="turnsub">대결</p>', '<p class="sub" style="margin:0" id="turnsub">Battle</p>'),
 ('<button class="big" id="turngo">시작</button>', '<button class="big" id="turngo">Start</button>'),
-('<button class="ghost" id="turnquit">대결 그만하기</button>', '<button class="ghost" id="turnquit">Stop battle</button>'),
-('⚔️ 대결 코드 복사 (친구한테 보내기)', '⚔️ Copy battle code (send to a friend)'),
-('aria-label="대결 코드"', 'aria-label="Battle code"'),
+
+
+
 (' // 5번째 = 플릭 키', ' // 5th = flick key'),
 (' // FLW: 플릭 노트 쓸어올릴 시간', ' // FLW: time to swipe a flick note'),
 ('// 같은 곡·같은 시점이면 어느 기기에서든 똑같이 섞이도록 시각으로 시드', '// seeded by time so the same song shuffles the same way on every device'),
@@ -369,8 +369,8 @@ T = [
 ("// 곡 기록: '나'는 원래 자리(best), 다른 플레이어는 bp[플레이어]", '// song records: the default player uses best, others use bp[player]'),
 ('/* ===== 곡 파일 (.shiftbeat.zip): 음악 + 다섯 난이도 채보 + BPM·구간 설정을 한 파일로 ===== */', '/* ===== Song file (.shiftbeat.zip): music + charts for all five difficulties + BPM and section settings in one file ===== */'),
 ('// 폰은 공유창(카톡 등)으로, 안 되면 다운로드', '// phones use the share sheet, otherwise download'),
-('/* ===== 대결 모드 =====\n   같은 기기: 고른 플레이어가 돌아가며 똑같은 채보(한 번 만들어서 복사)로 플레이 → 마지막에 순위\n   다른 기기: 대결 코드(곡 정보·난이도·모디파이어·채보 지문·점수)를 주고받아서 같은 조건으로 도전 */', '/* ===== Battle mode =====\n   Same device: chosen players take turns on an identical chart (built once and copied), then a ranking\n   Other devices: trade a battle code (song info, difficulty, modifiers, chart fingerprint, score) and play under the same conditions */'),
-('// 대결 코드: SB1- + JSON(base64)', '// battle code: SB1- + JSON(base64)'),
+
+
 ("return p?p.name||'나':'?'}", "return p?p.name||'Me':'?'}"),
 ("${p.id===PL.cur?'<small>지금 플레이 중</small>':''}", "${p.id===PL.cur?'<small>playing now</small>':''}"),
 ('aria-label="${escH(plName(p.id))} 지우기"', 'aria-label="Delete ${escH(plName(p.id))}"'),
@@ -387,39 +387,39 @@ T = [
 ("st.textContent='곡 파일 읽는 중'", "st.textContent='Reading song file'"),
 ('st.textContent=`${r.name} 곡 파일 불러왔어. 보낸 사람이랑 똑같은 채보야`', 'st.textContent=`Loaded the song file for ${r.name}. Same chart as the sender`'),
 ("st.textContent='곡 파일(.shiftbeat.zip)을 못 읽었어. 다시 받아서 넣어줘'", "st.textContent='Could not read the song file (.shiftbeat.zip). Get it again and add it'"),
-("'<span>누가 할래?</span>'", "'<span>Who is playing?</span>'"),
-("$('btmsg').textContent='2명 이상 골라줘. 사람이 없으면 + 플레이어로 이름부터 만들어'", "$('btmsg').textContent='Pick 2 or more. No one else yet? Add names with + Player first'"),
-('\'<button data-add="1">+ 플레이어</button>\'', '\'<button data-add="1">+ Player</button>\''),
-("$('btmsg').textContent='아직 채보 만드는 중이야. 잠깐만!'", "$('btmsg').textContent='Still building the chart. One sec!'"),
-("$('turnsub').textContent=`⚔️ 대결 ${BT.i+1}/${BT.ids.length}번째`;$('turnwho').textContent=`${plName(BT.ids[BT.i])} 차례!`;$('turninfo').textContent=BT.i?`지금까지 최고: ${btLeader()}`:'다들 똑같은 노트로 플레이해. 끝나면 순위 나옴'", "$('turnsub').textContent=`⚔️ Battle ${BT.i+1}/${BT.ids.length}`;$('turnwho').textContent=`${plName(BT.ids[BT.i])}'s turn!`;$('turninfo').textContent=BT.i?`Best so far: ${btLeader()}`:'Everyone plays the same notes. Ranking at the end'"),
-("$('turnsub').textContent='⚔️ 대결 코드 도전'", "$('turnsub').textContent='⚔️ Battle code challenge'"),
-("$('turninfo').textContent=`${c.n}: ${c.s.toLocaleString()}점 (${DN[c.d]}, 정확도 ${c.a}%)`+(BT.same?' · 똑같은 채보 확인됨':' · 채보가 조금 달라서 점수 차이가 날 수 있어. 곡 파일로 받으면 똑같아져')", "$('turninfo').textContent=`${c.n}: ${c.s.toLocaleString()} pts (${DN[c.d]}, accuracy ${c.a}%)`+(BT.same?' · same chart confirmed':' · the chart is a bit different, so scores may not match up. Getting the song file (.shiftbeat.zip) makes it identical')"),
-("return b?`${plName(b.id)} ${b.score.toLocaleString()}점`:'-'", "return b?`${plName(b.id)} ${b.score.toLocaleString()} pts`:'-'"),
-("if(!BT){box.classList.add('hide');$('again').textContent='다시 하기';return}", "if(!BT){box.classList.add('hide');$('again').textContent='Play again';return}"),
-("box.innerHTML=`⚔️ ${escH(plName(BT.ids[BT.i]))} <b>${score.toLocaleString()}</b>점 · 지금까지 1등: ${escH(btLeader())}`;$('again').textContent=`다음: ${plName(BT.ids[BT.i+1])} 차례`", "box.innerHTML=`⚔️ ${escH(plName(BT.ids[BT.i]))} <b>${score.toLocaleString()}</b> pts · Leader so far: ${escH(btLeader())}`;$('again').textContent=`Next: ${plName(BT.ids[BT.i+1])}'s turn`"),
-("${tie?'🤝 무승부!':`👑 ${escH(plName(top.id))} 승리!`}", "${tie?'🤝 Draw!':`👑 ${escH(plName(top.id))} wins!`}"),
-('srt.map((x,i)=>`${i+1}등 ${escH(plName(x.id))} <b>${x.score.toLocaleString()}</b>점 · ${x.rk} · ${x.acc}% · 콤보 ${x.combo}`)', 'srt.map((x,i)=>`#${i+1} ${escH(plName(x.id))} <b>${x.score.toLocaleString()}</b> pts · ${x.rk} · ${x.acc}% · combo ${x.combo}`)'),
-("$('again').textContent='다시 대결'", "$('again').textContent='Battle again'"),
-("${dlt>0?'🏆 이겼다!':dlt<0?'😭 졌다…':'🤝 무승부!'}</div>${escH(plName())} <b>${score.toLocaleString()}</b>점 vs ${escH(c.n)} <b>${c.s.toLocaleString()}</b>점`+(dlt?` (${Math.abs(dlt).toLocaleString()}점 차이)`:'')+(BT.same?'':'<br><small>채보가 조금 달랐어</small>')+'<br><small>아래 대결 코드를 보내면 친구도 내 점수에 도전할 수 있어</small>'", "${dlt>0?'🏆 You win!':dlt<0?'😭 You lose…':'🤝 Draw!'}</div>${escH(plName())} <b>${score.toLocaleString()}</b> pts vs ${escH(c.n)} <b>${c.s.toLocaleString()}</b> pts`+(dlt?` (${Math.abs(dlt).toLocaleString()} pts apart)`:'')+(BT.same?'':'<br><small>The chart was a bit different</small>')+'<br><small>Send the battle code below so your friend can take on your score</small>'"),
-("$('again').textContent='한 번 더 도전'", "$('again').textContent='Try again'"),
-("$('again').textContent='다시 하기';$('btres').classList.add('hide');", "$('again').textContent='Play again';$('btres').classList.add('hide');"),
-('ta.value=`SHIFTBEAT 대결! ${BTL.n} ${BTL.s.toLocaleString()}점 이겨봐 → ${code}`', "ta.value=`SHIFTBEAT battle! Beat ${BTL.n}'s ${BTL.s.toLocaleString()} pts → ${code}`"),
-("$('bcode').textContent=ok?'✅ 복사했어! 친구한테 붙여넣어서 보내':'아래 글자를 길게 눌러서 복사해'", "$('bcode').textContent=ok?'✅ Copied! Paste it to your friend':'Long-press the text below to copy it'"),
-("msg.textContent='대결 코드를 못 읽었어. SB1- 로 시작하는 부분까지 통째로 붙여넣어줘'", "msg.textContent='Could not read the battle code. Paste the whole thing, including the part starting with SB1-'"),
-("c.n=String(c.n||'친구')", "c.n=String(c.n||'Friend')"),
-('msg.textContent=`"${c.song.name}" 곡이 내 목록에 없어. ${c.n}한테 💾 곡 파일 받아서 + 곡 추가로 넣고 다시 해줘`', 'msg.textContent=`"${c.song.name}" is not in your list. Get the 💾 song file from ${c.n}, add it with + Add song, then try again`'),
-("msg.textContent='곡 여는 중'", "msg.textContent='Opening the song'"),
-("msg.textContent='채보 맞추는 중'", "msg.textContent='Matching the chart'"),
-("msg.textContent='채보가 아직 안 만들어졌어. 조금 있다 다시 눌러줘'", "msg.textContent='The chart is not ready yet. Try again in a moment'"),
-("msg.textContent='이 코드로 대결을 못 열었어. 곡이 목록에 있는지 확인해줘'", "msg.textContent='Could not open a battle with this code. Check that the song is in your list'"),
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 ("i<4?KEYS[i]:'플릭 '+kLabel(KB[4])", "i<4?KEYS[i]:'Flick '+kLabel(KB[4])"),
 ("$('keyhint').textContent=KEYS.join(' ')+' · 플릭 '+kLabel(KB[4])", "$('keyhint').textContent=KEYS.join(' ')+' · flick '+kLabel(KB[4])"),
 ('레인 셔플: 판정선이랑 키 위치는 그대로고, 곡 중간에 노트가 원래 레인으로 내려오다가 주황 점선을 지나면서 다른 레인으로 미끄러져 들어감. 노트 색이 도착할 레인 색이라 미리 알 수 있음. 섞이기 전에 배너로 알려줌. 아래에서 섞는 종류를 고를 수 있음', 'Lane shuffle: the judgment line and keys stay put. Midway through the song, notes fall in their original lane, then slide into another lane as they cross the orange dashed line. Each note already has the color of the lane it lands in. A banner warns you before it starts, and you can pick the shuffle types below'),
-('👤 <b id="plname">나</b>', '👤 <b id="plname">Me</b>'),
+
 ("st.textContent=err&&err.code==='declined'?'저장 안 했어':'여기선 파일 저장이 안 돼. GitHub 페이지 버전이나 컴퓨터 브라우저에서 해봐'", "st.textContent=err&&err.code==='declined'?'Not saved':'Saving files does not work here. Try the GitHub Pages version or a computer browser'"),
 ('// 압축 안 한 zip(저장 방식)으로 묶음: shiftbeat.json + 음악 파일', '// packed as an uncompressed (stored) zip: shiftbeat.json + the music file'),
 ('// 아티팩트 안에서는 플랫폼 저장 기능으로, 밖(GitHub 페이지)에서는 폰 공유창이나 다운로드로', '// inside the artifact viewer use its save feature; outside (GitHub Pages) use the share sheet or a download'),
-('<button class="mini" id="rkbtn">🏆 랭킹</button>', '<button class="mini" id="rkbtn">🏆 Ranking</button>'),
+
 ('<h2 id="rkh">🏆 온라인 랭킹</h2>', '<h2 id="rkh">🏆 Online ranking</h2>'),
 ('aria-label="랭킹 창 닫기"', 'aria-label="Close ranking"'),
 ('지금 고른 곡·난이도·모디파이어 기준이야. 노트가 똑같은 사람끼리만 같은 랭킹에 들어가', 'For the song, difficulty and modifiers you picked. Only players with the exact same notes share a ranking'),
@@ -430,7 +430,7 @@ T = [
 ('<button class="mini wide" id="ollogout">로그아웃</button>', '<button class="mini wide" id="ollogout">Sign out</button>'),
 ('랭킹엔 구글 이름 말고 여기서 정한 닉네임만 보여', 'The ranking shows only the nickname you set here, not your Google name'),
 ('/* ===== 온라인 (파이어베이스): 구글 로그인 + 채보별 온라인 랭킹 =====\n   랭킹엔 구글 이름이 아니라 직접 정한 닉네임만 올라감. 외부 스크립트가 막힌 화면에선 안내만 띄움 */', '/* ===== Online (Firebase): Google sign-in + an online ranking per chart =====\n   Only the nickname you set goes on the ranking, never the Google name. Where outside scripts are blocked, it just shows a note */'),
-("$('rkbtn').textContent=on?'🏆 '+olName():'🏆 랭킹';", "$('rkbtn').textContent=on?'🏆 '+olName():'🏆 Ranking';"),
+
 ("m.textContent='로그인 창 여는 중'", "m.textContent='Opening the sign-in window'"),
 ("m.textContent='로그인했어! 랭킹에 보일 닉네임을 정해줘'", "m.textContent='Signed in! Pick a nickname for the ranking'"),
 ("?'로그인 창을 닫았어':c==='auth/unauthorized-domain'?'이 주소는 파이어베이스 승인된 도메인에 없어서 로그인이 안 돼':!FBS?'온라인 기능을 못 불러왔어. GitHub 페이지 버전(sharket1111.github.io/shiftbeat)에서 해봐':'로그인 못 했어. 다시 해봐'", "?'You closed the sign-in window':c==='auth/unauthorized-domain'?'This address is not an authorized domain in Firebase, so sign-in does not work here':!FBS?'Could not load the online features. Try the GitHub Pages version (sharket1111.github.io/shiftbeat)':'Could not sign in. Try again'"),
@@ -441,7 +441,7 @@ T = [
 ('// 채보 이름표: 곡 + 난이도 + 노트 지문 (모디파이어·BPM이 다르면 노트가 달라서 다른 랭킹)', '// chart id: song + difficulty + note fingerprint (other modifiers or BPM mean other notes, so another ranking)'),
 ("(mode==='custom'&&my?my.name:'데모 비트')", "(mode==='custom'&&my?my.name:'Demo beat')"),
 ('\'<p class="info">아직 기록이 없어. 첫 번째로 올려봐!</p>\'', '\'<p class="info">No records yet. Be the first!</p>\''),
-("box.innerHTML='<small>🏆 위쪽 🏆 랭킹 버튼에서 구글 로그인하면 이 기록이 온라인 랭킹에 올라감</small>'", "box.innerHTML='<small>🏆 Sign in with Google from the 🏆 Ranking button up top and records like this go on the online ranking</small>'"),
+
 ("box.textContent='🏆 온라인 기록 올리는 중'", "box.textContent='🏆 Uploading to the online ranking'"),
 ('`<p class="olhead">🏆 온라인 랭킹 ${sc>os?(os<0?\'· 첫 기록 올렸어!\':\'· 내 최고 기록 갱신!\'):\'· 내 최고 기록은 그대로\'}${me>=0?` · 지금 ${me+1}등`:\'\'}</p>`', '`<p class="olhead">🏆 Online ranking ${sc>os?(os<0?\'· first record uploaded!\':\'· new personal best!\'):\'· your best stays the same\'}${me>=0?` · you are #${me+1}`:\'\'}</p>`'),
 ("box.textContent='🏆 온라인 기록을 못 올렸어. 인터넷이 되는지 확인해줘'", "box.textContent='🏆 Could not upload the record. Check your internet connection'"),
@@ -449,6 +449,55 @@ T = [
 ('\'<p class="info">랭킹 불러오는 중</p>\'', '\'<p class="info">Loading the ranking</p>\''),
 ('\'<p class="info">온라인 랭킹을 못 불러왔어. 인터넷이 되는지 확인하거나 GitHub 페이지 버전(sharket1111.github.io/shiftbeat)에서 열어봐</p>\'', '\'<p class="info">Could not load the online ranking. Check your internet connection or open the GitHub Pages version (sharket1111.github.io/shiftbeat)</p>\''),
 (' // 전에 로그인했으면 세션 복구', ' // restore the session if signed in before'),
+('<button class="acct" id="acbtn" type="button">🔑 로그인</button>', '<button class="acct" id="acbtn" type="button">🔑 Sign in</button>'),
+('<button class="mini" id="rkbtn">🏆 온라인 랭킹</button><button class="mini" id="btbtn">⚔️ 실시간 대결</button>', '<button class="mini" id="rkbtn">🏆 Online ranking</button><button class="mini" id="btbtn">⚔️ Live battle</button>'),
+('<h2 id="ach">🔑 온라인 계정</h2><button id="acclose" aria-label="계정 창 닫기">', '<h2 id="ach">🔑 Online account</h2><button id="acclose" aria-label="Close account">'),
+('랭킹에 기록을 올리려면 오른쪽 위 🔑 로그인 버튼으로 구글 로그인해줘', 'To put your records on the ranking, sign in with Google using the 🔑 Sign in button at the top right'),
+('<h2 id="bth">⚔️ 실시간 대결</h2>', '<h2 id="bth">⚔️ Live battle</h2>'),
+('방장이 방을 만들고 코드를 알려주면 친구가 들어와. 방장이 시작을 누르면 다 같이 3초 뒤에 같은 노트로 시작하고, 치는 동안 서로 점수가 실시간으로 보여', "The host makes a room and shares the code so friends can join. When the host presses Start, everyone starts the same notes 3 seconds later and sees each other's scores live"),
+('실시간 대결은 구글 로그인해야 할 수 있어', 'Live battles need a Google sign-in'),
+('🔑 로그인하러 가기', '🔑 Go sign in'),
+('방 만들기 (지금 곡·난이도·모디파이어로)', 'Make a room (current song, difficulty and modifiers)'),
+('placeholder="방 코드 6자리" aria-label="방 코드"', 'placeholder="6-character room code" aria-label="Room code"'),
+('<button class="mini" id="rbjoin">들어가기</button>', '<button class="mini" id="rbjoin">Join</button>'),
+('<span>방 코드</span>', '<span>Room code</span>'),
+('<button class="mini" id="rbcopy">복사</button>', '<button class="mini" id="rbcopy">Copy</button>'),
+('<button class="big hide" id="rbgo">시작!</button>', '<button class="big hide" id="rbgo">Start!</button>'),
+('방장이 시작하면 3초 뒤 같이 시작해. 이 창은 열어두든 닫든 상관없어', 'When the host starts, everyone starts 3 seconds later. This window can stay open or closed'),
+('<button class="ghost" id="rbleave">방 나가기</button>', '<button class="ghost" id="rbleave">Leave room</button>'),
+('<button class="ghost" id="turnquit">대결 방 나가기</button>', '<button class="ghost" id="turnquit">Leave the battle room</button>'),
+(' // 실시간 대결: 2초마다 내 점수 올림', ' // live battle: send my score every 2 seconds'),
+(' // 이 기기 플레이어 버튼은 없어짐: 원래 기록(나)으로', " // the local player button is gone: use the default player's records"),
+('/* ===== 실시간 대결 (파이어베이스) =====\n   방장이 방을 만들면 6자리 코드가 나오고, 친구가 그 코드로 들어옴. 방장이 시작을 누르면 다들 3초 뒤 같은 채보로 시작.\n   치는 동안 내 점수가 2초마다 올라가서, 화면 왼쪽 위에 다른 사람 점수가 실시간으로 보임 */', "/* ===== Live battle (Firebase) =====\n   The host makes a room with a 6-character code and friends join with it. When the host starts, everyone starts the same chart 3 seconds later.\n   Your score is sent every 2 seconds, and everyone's scores show live at the top left */"),
+('// 방 설정(곡·난이도·모디파이어)을 내 화면에 맞춤. 문제가 있으면 안내 문구를 돌려줌', '// match my settings to the room (song, difficulty, modifiers); returns a message if something is off'),
+('if(!r)return `"${c.song.name}" 곡이 내 목록에 없어. 방장한테 💾 곡 파일 받아서 + 곡 추가로 넣고 다시 들어와줘`;', 'if(!r)return `"${c.song.name}" is not in your list. Get the 💾 song file from the host, add it with + Add song, then join again`;'),
+("say('곡 여는 중')", "say('Opening the song')"),
+("say('채보 맞추는 중')", "say('Matching the chart')"),
+("return '채보가 아직 안 만들어졌어. 조금 있다 다시 들어와줘'", "return 'The chart is not ready yet. Join again in a moment'"),
+("$('again').textContent='다시 하기';$('again').disabled=false;return r}", "$('again').textContent='Play again';$('again').disabled=false;return r}"),
+("$('btmsg').textContent='방장이 방을 닫았어'", "$('btmsg').textContent='The host closed the room'"),
+("$('turnsub').textContent=`⚔️ 실시간 대결 · 방 ${RB.code}`", "$('turnsub').textContent=`⚔️ Live battle · room ${RB.code}`"),
+('(all?`<div class="win">${tie?\'🤝 무승부!\':`👑 ${escH(top.name)} 승리!`}</div>`:\'<div class="olhead">⏳ 다른 사람 끝나길 기다리는 중</div>\')+rs.map((p,i)=>`${i+1}등 ${escH(p.name)} <b>${(p.score||0).toLocaleString()}</b>점`+(p.done?` · ${escH(p.rank||\'\')} · ${p.acc}%`:\' · 플레이 중\'))', '(all?`<div class="win">${tie?\'🤝 Draw!\':`👑 ${escH(top.name)} wins!`}</div>`:\'<div class="olhead">⏳ Waiting for the others to finish</div>\')+rs.map((p,i)=>`#${i+1} ${escH(p.name)} <b>${(p.score||0).toLocaleString()}</b> pts`+(p.done?` · ${escH(p.rank||\'\')} · ${p.acc}%`:\' · playing\'))'),
+("ag.textContent='다시 대결 (다 같이 시작)'", "ag.textContent='Battle again (everyone starts)'"),
+("ag.textContent='방장이 다시 시작하면 같이 시작'", "ag.textContent='Starts when the host restarts'"),
+("$('btres').classList.add('hide');$('again').textContent='다시 하기';$('again').disabled=false;return}", "$('btres').classList.add('hide');$('again').textContent='Play again';$('again').disabled=false;return}"),
+("function btEnd(){if(RB){BT=null;$('btres').classList.add('hide');$('again').textContent='다시 하기';", "function btEnd(){if(RB){BT=null;$('btres').classList.add('hide');$('again').textContent='Play again';"),
+('// 플레이 중 왼쪽 위 실시간 점수판', '// live scoreboard at the top left during play'),
+("' · 지금 판 진행 중이야. 끝나면 같이 해'", "' · a round is in progress. You join the next one'"),
+("${p.hash===R.h?'같은 채보':'채보가 달라 (곡 파일 필요)'}", "${p.hash===R.h?'same chart':'different chart (song file needed)'}"),
+("m.textContent='먼저 오른쪽 위에서 구글 로그인해줘'", "m.textContent='Sign in with Google at the top right first'"),
+("m.textContent='방 만드는 중'", "m.textContent='Making the room'"),
+("m.textContent='방 만들었어! 코드를 친구한테 알려줘'", "m.textContent='Room ready! Send the code to your friends'"),
+("m.textContent='방을 못 만들었어. 파이어베이스 규칙을 새로 붙여넣었는지 확인해줘'", "m.textContent='Could not make the room. Check that the new Firebase rules are pasted in'"),
+("m.textContent='방 코드 6자리를 넣어줘'", "m.textContent='Enter the 6-character room code'"),
+("m.textContent='방 찾는 중'", "m.textContent='Looking for the room'"),
+("m.textContent='그 코드로 된 방이 없어'", "m.textContent='No room with that code'"),
+("m.textContent=chartHash(ch)===c.h?'들어왔어! 방장이 시작하면 3초 뒤 같이 시작해':'들어왔는데 채보가 조금 달라. 방장한테 💾 곡 파일 받으면 똑같아져'", "m.textContent=chartHash(ch)===c.h?'You are in! When the host starts, everyone starts 3 seconds later':'You are in, but your chart is a bit different. Get the 💾 song file from the host to match'"),
+("m.textContent='방에 못 들어갔어. 다시 해봐'", "m.textContent='Could not join the room. Try again'"),
+("$('btmsg').textContent=ok?'방 코드 복사했어':'방 코드: '+RB.code", "$('btmsg').textContent=ok?'Room code copied':'Room code: '+RB.code"),
+("$('btmsg').textContent='방에서 나왔어'", "$('btmsg').textContent='You left the room'"),
+("ab.textContent=on?'👤 '+olName():'🔑 로그인'", "ab.textContent=on?'👤 '+olName():'🔑 Sign in'"),
+("box.innerHTML='<small>🏆 오른쪽 위 🔑 로그인 버튼으로 구글 로그인하면 이 기록이 온라인 랭킹에 올라감</small>'", "box.innerHTML='<small>🏆 Sign in with Google using the 🔑 Sign in button at the top right and records like this go on the online ranking</small>'"),
 # leftovers
 ('// 저장 공간 아끼려고 줄여서 JPG로 보관 (사진은 이 기기 밖으로 안 나감)', '// downscaled to JPG to save space (photos never leave this device)'),
 ('<b id="songname">데모 비트</b>', '<b id="songname">Demo beat</b>'),

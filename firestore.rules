@@ -1,7 +1,6 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // 플레이어 이름: 본인만 고칠 수 있음
     match /users/{uid} {
       allow read: if true;
       allow write: if request.auth != null && request.auth.uid == uid
@@ -9,7 +8,6 @@ service cloud.firestore {
         && request.resource.data.name is string
         && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 20;
     }
-    // 채보(곡+난이도+모디파이어)별 랭킹
     match /charts/{chartId} {
       allow read: if true;
       allow create, update: if request.auth != null && chartId.size() <= 100
@@ -18,10 +16,22 @@ service cloud.firestore {
         && request.resource.data.diff is string && request.resource.data.diff.size() <= 10;
       match /runs/{uid} {
         allow read: if true;
-        // 내 기록만 올릴 수 있고, 고칠 땐 점수가 올라갈 때만
         allow create: if request.auth != null && request.auth.uid == uid && okRun();
         allow update: if request.auth != null && request.auth.uid == uid && okRun()
           && request.resource.data.score > resource.data.score;
+        allow delete: if request.auth != null && request.auth.uid == uid;
+      }
+    }
+    match /rooms/{code} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null && code.size() == 6
+        && request.resource.data.host == request.auth.uid && okRoom();
+      allow update: if request.auth != null && resource.data.host == request.auth.uid
+        && request.resource.data.host == resource.data.host && okRoom();
+      allow delete: if request.auth != null && resource.data.host == request.auth.uid;
+      match /players/{uid} {
+        allow read: if request.auth != null;
+        allow create, update: if request.auth != null && request.auth.uid == uid && okPlayer();
         allow delete: if request.auth != null && request.auth.uid == uid;
       }
     }
@@ -34,6 +44,27 @@ service cloud.firestore {
         && d.combo is int && d.combo >= 0 && d.combo <= 50000
         && d.rank is string && d.rank.size() <= 3
         && d.at == request.time;
+    }
+    function okRoom() {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['host', 'hostName', 'state', 'song', 'diff', 'mult', 'o', 'R', 'h', 'title', 'at', 'round'])
+        && d.hostName is string && d.hostName.size() <= 20
+        && d.state in ['wait', 'play']
+        && d.diff is string && d.diff.size() <= 10
+        && d.title is string && d.title.size() <= 120
+        && d.h is string && d.h.size() <= 20
+        && d.round is int && d.round >= 0;
+    }
+    function okPlayer() {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['name', 'score', 'combo', 'acc', 'rank', 'done', 'hash', 'round', 'at'])
+        && d.name is string && d.name.size() > 0 && d.name.size() <= 20
+        && d.score is int && d.score >= 0 && d.score <= 20000000
+        && d.combo is int && d.combo >= 0 && d.combo <= 50000
+        && (d.acc is int || d.acc is float) && d.acc >= 0 && d.acc <= 100
+        && d.rank is string && d.rank.size() <= 3
+        && d.done is bool && d.round is int
+        && d.hash is string && d.hash.size() <= 20;
     }
   }
 }
