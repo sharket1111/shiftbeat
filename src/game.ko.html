@@ -233,9 +233,9 @@ input[type=number]{user-select:text;-webkit-user-select:text;width:100%;min-heig
   <div class="mgrid">
    <section class="mleft" aria-label="곡 목록">
     <div class="lhead">
-     <input type="file" id="file" class="vh" accept="audio/*,video/*,.mp3,.m4a,.wav,.ogg,.flac,.aac,.mp4,.webm,.mov,.m4v,.sbeat,application/octet-stream">
+     <input type="file" id="file" class="vh" accept="audio/*,video/*,.mp3,.m4a,.wav,.ogg,.flac,.aac,.mp4,.webm,.mov,.m4v,.zip,application/zip">
      <label class="filebtn add" for="file" id="filelbl">+ 곡 추가</label>
-     <p class="keys" id="anal">음악이나 영상 파일 고르면 박자 분석해서 채보 자동 생성. 친구가 보낸 .sbeat 곡 파일도 여기로 넣으면 됨</p>
+     <p class="keys" id="anal">음악이나 영상 파일 고르면 박자 분석해서 채보 자동 생성. 친구가 보낸 곡 파일(.shiftbeat.zip)도 여기로 넣으면 됨</p>
     </div>
     <div class="recent" id="recent"><div id="rlist"></div></div>
     <p class="keys lnote">BPM이 중간에 바뀌는 곡도 따라감. 파일은 이 기기에서만 재생되고 어디에도 안 올라감. ★ 누르면 목록에 고정</p>
@@ -1505,7 +1505,7 @@ function setMode(m){
 }
 $('file').addEventListener('change',async e=>{
  const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
- if(/\.sbeat$/i.test(f.name)){importPack(f);return}
+ if(/\.(zip|sbeat)$/i.test(f.name)){importPack(f);return}
  const st=$('anal'),lbl=$('filelbl');
  if(!ac)initAudio();
  lbl.textContent='분석 중...';st.textContent='파일 읽는 중';
@@ -1877,8 +1877,26 @@ function plAdd(){
 }
 $('pladd').onclick=plAdd;$('plnew').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();plAdd()}});
 
-/* ===== 곡 파일 (.sbeat): 음악 + 다섯 난이도 채보 + BPM·구간 설정을 한 파일로 ===== */
-const PKM=[83,66,69,65,84,49]; // 'SBEAT1'
+/* ===== 곡 파일 (.shiftbeat.zip): 음악 + 다섯 난이도 채보 + BPM·구간 설정을 한 파일로 ===== */
+// 압축 안 한 zip(저장 방식)으로 묶음: shiftbeat.json + 음악 파일
+function crc32(u){let t=crc32.t,c;if(!t){t=crc32.t=new Uint32Array(256);for(let n=0;n<256;n++){c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}}c=0xFFFFFFFF;for(let i=0;i<u.length;i++)c=t[(c^u[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0}
+function zipStore(files){
+ const enc=new TextEncoder(),parts=[],cen=[];let off=0;
+ for(const f of files){const nm=enc.encode(f.name),d=f.data,crc=crc32(d),h=new DataView(new ArrayBuffer(30));
+  h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint32(14,crc,true);h.setUint32(18,d.length,true);h.setUint32(22,d.length,true);h.setUint16(26,nm.length,true);
+  parts.push(new Uint8Array(h.buffer),nm,d);
+  const c=new DataView(new ArrayBuffer(46));c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(8,0x0800,true);c.setUint32(16,crc,true);c.setUint32(20,d.length,true);c.setUint32(24,d.length,true);c.setUint16(28,nm.length,true);c.setUint32(42,off,true);
+  cen.push(new Uint8Array(c.buffer),nm);off+=30+nm.length+d.length}
+ const cs=cen.reduce((a,b)=>a+b.length,0),e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);
+ return new Blob([...parts,...cen,new Uint8Array(e.buffer)],{type:'application/zip'});
+}
+function unzipStore(ab){
+ const v=new DataView(ab),u=new Uint8Array(ab),out={},dec=new TextDecoder();let p=0;
+ while(p+30<=u.length&&v.getUint32(p,true)===0x04034b50){const fl=v.getUint16(p+6,true),m=v.getUint16(p+8,true),sz=v.getUint32(p+18,true),nl=v.getUint16(p+26,true),xl=v.getUint16(p+28,true);if(m!==0||(fl&8))throw 0;const st=p+30+nl+xl;out[dec.decode(u.subarray(p+30,p+30+nl))]=ab.slice(st,st+sz);p=st+sz}
+ return out;
+}
+// 아티팩트 안에서는 플랫폼 저장 기능으로, 밖(GitHub 페이지)에서는 폰 공유창이나 다운로드로
+const getDl=()=>window.claude&&window.claude.use?Promise.race([window.claude.use('downloads'),new Promise(r=>setTimeout(()=>r(null),4000))]).catch(()=>null):Promise.resolve(null);
 async function exportPack(){
  if(!my||!my.rec||!my.rec.data)return;const st=$('anal'),S=my,pk=d=>d+'|'+S.mult;
  try{
@@ -1888,8 +1906,10 @@ async function exportPack(){
   }
   const meta={sb:1,name:S.name,size:S.rec.size,dur:S.rec.dur,mult:S.mult,man:S.man||null,sec:S.sec||null,charts:S.charts,diff:S.diff};
   if(S.rec.vid==='self'){meta.vid='self';meta.vtype=S.rec.vtype||'video/mp4'}
-  const js=new TextEncoder().encode(JSON.stringify(meta)),hd=new Uint8Array(10);hd.set(PKM);new DataView(hd.buffer).setUint32(6,js.length,true);
-  const blob=new Blob([hd,js,S.rec.data],{type:'application/octet-stream'}),fn=S.name.replace(/[\\/:*?"<>|]/g,'_')+'.sbeat';
+  const ext=(S.rec.vid==='self'?'mp4':'audio');meta.file='song.'+ext;
+  const blob=zipStore([{name:'shiftbeat.json',data:new TextEncoder().encode(JSON.stringify(meta))},{name:meta.file,data:new Uint8Array(S.rec.data)}]),fn=S.name.replace(/[\\/:*?"<>|]/g,'_')+'.shiftbeat.zip';
+  const dl=await getDl();
+  if(dl){try{await dl.save({filename:fn,data:blob});st.textContent=`${fn} 저장했어. 친구가 + 곡 추가로 이 파일을 넣으면 똑같은 노트로 플레이함. 다운로드가 안 되면 GitHub 페이지 버전에서 해봐`}catch(err){st.textContent=err&&err.code==='declined'?'저장 안 했어':'여기선 파일 저장이 안 돼. GitHub 페이지 버전이나 컴퓨터 브라우저에서 해봐'}return}
   // 폰은 공유창(카톡 등)으로, 안 되면 다운로드
   try{const file=new File([blob],fn,{type:'application/octet-stream'});if(/Android|iPhone|iPad/i.test(navigator.userAgent)&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:S.name});st.textContent='곡 파일 보냈어. 친구가 + 곡 추가로 넣으면 똑같은 노트로 플레이함';return}}catch(err){if(err&&err.name==='AbortError')return}
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);
@@ -1900,8 +1920,8 @@ $('packbtn').onclick=exportPack;
 async function importPack(f){
  const st=$('anal');st.textContent='곡 파일 읽는 중';
  try{
-  const ab=await f.arrayBuffer(),u=new Uint8Array(ab);if(u.length<10||PKM.some((v,i)=>u[i]!==v))throw 0;
-  const n=new DataView(ab).getUint32(6,true),m=JSON.parse(new TextDecoder().decode(u.slice(10,10+n))),data=ab.slice(10+n);
+  const z=unzipStore(await f.arrayBuffer());if(!z['shiftbeat.json'])throw 0;
+  const m=JSON.parse(new TextDecoder().decode(z['shiftbeat.json'])),data=m&&z[m.file];if(!data)throw 0;
   if(!m||!m.charts||!data.byteLength)throw 0;
   const old=recents.find(r=>r.name===m.name&&r.size===m.size),o=old?await tx('readonly',s=>s.get(old.id)):null;
   const r={id:o?o.id:Date.now()+'-'+Math.random().toString(36).slice(2,7),name:String(m.name).slice(0,120),size:m.size||data.byteLength,dur:m.dur||0,added:Date.now(),last:Date.now(),data,charts:m.charts,mult:m.mult||1,man:m.man||null,sec:m.sec||null,diff:m.diff in DIFF?m.diff:diff};
@@ -1909,7 +1929,7 @@ async function importPack(f){
   if(m.vid==='self'){r.vid='self';r.vtype=m.vtype||'video/mp4'}
   await tx('readwrite',s=>s.put(r));await loadRecents();await openRec(r);
   st.textContent=`${r.name} 곡 파일 불러왔어. 보낸 사람이랑 똑같은 채보야`;
- }catch(err){st.textContent='곡 파일(.sbeat)을 못 읽었어. 다시 받아서 넣어줘'}
+ }catch(err){st.textContent='곡 파일(.shiftbeat.zip)을 못 읽었어. 다시 받아서 넣어줘'}
 }
 
 /* ===== 대결 모드 =====
@@ -1940,7 +1960,7 @@ $('btgo').onclick=()=>{
 function showTurn(){
  state='turn';stopSrc();show('turn');
  if(BT.kind==='local'){$('turnsub').textContent=`⚔️ 대결 ${BT.i+1}/${BT.ids.length}번째`;$('turnwho').textContent=`${plName(BT.ids[BT.i])} 차례!`;$('turninfo').textContent=BT.i?`지금까지 최고: ${btLeader()}`:'다들 똑같은 노트로 플레이해. 끝나면 순위 나옴'}
- else{const c=BT.c;$('turnsub').textContent='⚔️ 대결 코드 도전';$('turnwho').textContent=`${plName()} vs ${c.n}`;$('turninfo').textContent=`${c.n}: ${c.s.toLocaleString()}점 (${DN[c.d]}, 정확도 ${c.a}%)`+(BT.same?' · 똑같은 채보 확인됨':' · 채보가 조금 달라서 점수 차이가 날 수 있어. 곡 파일(.sbeat)로 받으면 똑같아져')}
+ else{const c=BT.c;$('turnsub').textContent='⚔️ 대결 코드 도전';$('turnwho').textContent=`${plName()} vs ${c.n}`;$('turninfo').textContent=`${c.n}: ${c.s.toLocaleString()}점 (${DN[c.d]}, 정확도 ${c.a}%)`+(BT.same?' · 똑같은 채보 확인됨':' · 채보가 조금 달라서 점수 차이가 날 수 있어. 곡 파일로 받으면 똑같아져')}
  setTimeout(()=>$('turngo').focus(),60);
 }
 function btLeader(){const b=BT.res.reduce((a,x)=>!a||x.score>a.score?x:a,null);return b?`${plName(b.id)} ${b.score.toLocaleString()}점`:'-'}
