@@ -2450,7 +2450,7 @@ function paintShare(){
  const b=$('sharebtn');b.classList.toggle('hide',sh&&!own);paintDrv();b.textContent=own?'🌐 공유한 채보 업데이트':'🌐 온라인에 채보 공유';
 }
 /* 구글 드라이브 노래: 공유할 때 링크의 파일 ID만 저장, 받을 때 Drive API 키로 공개 파일을 받아옴 */
-const DRIVE_KEY=''; // 구글 클라우드에서 만든 API 키 (Drive API 전용 + sharket1111.github.io에서만 쓰게 제한)
+const DRIVE_KEY='AIzaSyApTTqOVC2SwDm1MriG3DR7nvCgkPTK9Sg'; // 구글 클라우드에서 만든 API 키 (Drive API 전용 + sharket1111.github.io에서만 쓰게 제한)
 const DRV_RE=/^[A-Za-z0-9_-]{10,100}$/;
 function driveId(s){s=String(s||'').trim();if(!s)return '';let m=s.match(/\/file\/d\/([A-Za-z0-9_-]+)/)||s.match(/[?&]id=([A-Za-z0-9_-]+)/)||s.match(/\/d\/([A-Za-z0-9_-]+)/);const id=m?m[1]:s;return DRV_RE.test(id)?id:null}
 const driveView=id=>`https://drive.google.com/file/d/${id}/view`;
