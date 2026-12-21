@@ -35,7 +35,7 @@ T = [
 
 ('롱노트: 꼬리 달린 노트는 끝까지 꾹 누르고 있어야 함. 누르는 동안 반 박마다 콤보가 올라감. 끄면 전부 한 번만 치는 노트로 바뀜', 'Hold notes: notes with a tail must be held to the end. Combo goes up every half beat while you hold. Off turns them all into single taps'),
 
-('메아리 노트: 메아리 구간에서 내가 친 박자가 2박 뒤에 점선 노트로 돌아옴. 헛친 것도 돌아오니까 막 누르면 손해', 'Echo notes: in echo sections, whatever you hit comes back 2 beats later as a dotted note. Misses come back too, so don\'t mash'),
+
 ('중력 반전: 판정선이 위로 올라가고 노트가 아래에서 위로 올라옴', 'Gravity flip: the judgment line moves to the top and notes rise from the bottom'),
 ('레인 합체: 클라이맥스에 4키가 2키로 합쳐짐. D나 F는 왼쪽, J나 K는 오른쪽', 'Lane merge: at the climax 4 keys merge into 2. D or F is left, J or K is right'),
 
@@ -165,7 +165,7 @@ T = [
 ('// 마디 단위 에너지 → 기믹 자리', '// per-bar energy -> gimmick spots'),
 ('// BPM 바뀌는 곳 알림', '// banner where the BPM changes'),
 ('// 기믹 전환 순간 앞뒤 비우기', '// clear notes around gimmick switches'),
-('// 메아리 구간: 마디 앞 2박에만 노트 (뒤 2박은 메아리 자리), 마디당 최대 3개', '// echo section: notes only in the first 2 beats of a bar (the last 2 are for echoes), at most 3 per bar'),
+
 ('// 롱노트: 같은 손 쪽 다음 노트까지 여유가 있고 소리가 길게 이어지는 곳', '// holds: where the same hand has room before its next note and the sound sustains'),
 ('// 튕기는 노트: 같은 레인이 1.5박 비어 있고, 동시치기·롱노트·메아리 구간이 아닌 곳에서 드문드문', '// bounce notes: now and then, where the lane is empty for 1.5 beats, outside chords, holds and echo sections'),
 ('// 원형 모드: 화면 가운데 원, D는 왼쪽 F는 아래 J는 위 K는 오른쪽에서 날아옴', '// radial mode: a circle in the middle; D from the left, F from below, J from above, K from the right'),
@@ -617,6 +617,15 @@ T = [
 
 ('// 판정선 모양 = 노트 모양 (노트 그리는 함수를 여기서도 씀)', '// receptor shape = note shape (reuses the note drawing function)'),
 ('// 롱노트 누르는 중(끝나는 순간 포함)엔 롱노트랑 같은 쪽 절반에 노트 안 둠 → 반대쪽 절반으로 옮김 (두 손가락용)', "// while a long note is held (and right as it ends) no other note goes on the long note's half; it moves to the other half (for two-finger play)"),
+('// 메아리 구간: 어려움까진 마디 앞 2박에만 노트 (뒤 2박은 메아리 자리), 마디당 개수는 난이도별 (나머지는 echoTune이 채움)', '// echo section: up to Hard notes only in the first 2 beats of a bar (the last 2 are for echoes); count per bar depends on difficulty (echoTune fills the rest)'),
+('// 익스트림·마스터는 메아리 구간 하나 더', '// Extreme and Master get one more echo section'),
+('/* 메아리 구간 난이도: 마디당 노트 수를 난이도에 맞게 채움.\n   어려움까지는 앞 2박만 (뒤 2박은 메아리 자리라 두 손가락으로 칠 수 있음),\n   익스트림부터는 마디 전체에 노트가 와서 메아리랑 겹침, 마스터는 메아리가 반대쪽 레인으로 돌아옴 */', '/* Echo section difficulty: fills each bar with a note count that fits the difficulty.\n   Up to Hard only the first 2 beats (the last 2 are for echoes, so two fingers can play it),\n   from Extreme notes fill the whole bar and overlap the echoes, and on Master echoes come back in the opposite lane */'),
+('친 박자가 2박 뒤에 반대쪽 레인으로 돌아옴', 'What you hit comes back 2 beats later in the opposite lane'),
+('// 마지막 마디 뒤쪽은 메아리가 구간 밖이라 비워둠', '// the back half of the last bar stays empty since its echoes would fall outside the section'),
+
+('// 많으면 엇박부터 뺌', '// too many: drop off-beats first'),
+('// 레인 정하기: 2박 전에 친 노트의 메아리가 떨어지는 레인은 피하고, 바로 앞 노트랑 다른 레인 (어려움까진 좌우 번갈아)', '// pick lanes: avoid the lane where the echo of the note 2 beats earlier lands, differ from the previous note (alternate sides up to Hard)'),
+('메아리 노트: 메아리 구간에서 내가 친 박자가 2박 뒤에 점선 노트로 돌아옴 (마스터는 반대쪽 레인으로). 난이도가 높을수록 노트가 많아지고 익스트림부터는 메아리랑 겹쳐서 옴. 헛친 것도 돌아오니까 막 누르면 손해', "Echo notes: in echo sections, whatever you hit comes back 2 beats later as a dotted note (on Master, in the opposite lane). Higher difficulties have more notes, and from Extreme they overlap the echoes. Misses come back too, so don't mash"),
 # leftovers
 ('// 저장 공간 아끼려고 줄여서 JPG로 보관 (사진은 이 기기 밖으로 안 나감)', '// downscaled to JPG to save space (photos never leave this device)'),
 

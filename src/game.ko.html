@@ -370,7 +370,7 @@ input[type=number]{user-select:text;-webkit-user-select:text;width:100%;min-heig
     <div class="gim" id="gm">
      <button data-k="hold" style="--c:#9ad0ff" data-tip="롱노트: 꼬리 달린 노트는 끝까지 꾹 누르고 있어야 함. 누르는 동안 반 박마다 콤보가 올라감. 끄면 전부 한 번만 치는 노트로 바뀜"><b>롱노트 <i></i></b></button>
      <button data-k="shuffle" style="--c:#ff8a1f" data-tip="레인 셔플: 판정선이랑 키 위치는 그대로고, 곡 중간에 노트가 원래 레인으로 내려오다가 주황 점선을 지나면서 다른 레인으로 미끄러져 들어감. 노트 색이 도착할 레인 색이라 미리 알 수 있음. 섞이기 전에 배너로 알려줌. 아래에서 섞는 종류를 고를 수 있음"><b>레인 셔플 <i></i></b></button>
-     <button data-k="echo" style="--c:#ffe14d" data-tip="메아리 노트: 메아리 구간에서 내가 친 박자가 2박 뒤에 점선 노트로 돌아옴. 헛친 것도 돌아오니까 막 누르면 손해"><b>메아리 <i></i></b></button>
+     <button data-k="echo" style="--c:#ffe14d" data-tip="메아리 노트: 메아리 구간에서 내가 친 박자가 2박 뒤에 점선 노트로 돌아옴 (마스터는 반대쪽 레인으로). 난이도가 높을수록 노트가 많아지고 익스트림부터는 메아리랑 겹쳐서 옴. 헛친 것도 돌아오니까 막 누르면 손해"><b>메아리 <i></i></b></button>
      <button data-k="flip" style="--c:#5ff0ff" data-tip="중력 반전: 판정선이 위로 올라가고 노트가 아래에서 위로 올라옴"><b>중력 반전 <i></i></b></button>
      <button data-k="merge" style="--c:#ff5fa8" data-tip="레인 합체: 클라이맥스에 4키가 2키로 합쳐짐. D나 F는 왼쪽, J나 K는 오른쪽"><b>레인 합체 <i></i></b></button>
      <button data-k="bounce" style="--c:#7dffb0" data-tip="플릭 노트: 겹꺾쇠 붙은 노트는 친 다음 바로 꺾쇠 방향으로 쓸어올려야 판정이 들어감. 폰은 친 손가락 그대로 쓸기, PC는 레인 키 + 플릭 키(기본 스페이스). 0.3초 안에 안 하면 MISS"><b>플릭 노트 <i></i></b></button>
@@ -707,7 +707,7 @@ function buildChart0(c,d){
  for(const n of notes){n.dur=b2t(tm,n.eb)-n.t;delete n.sb;delete n.eb}
  unmerge(notes);
  const events=applyOpts(c.events.map(e=>relabel({...e,t:b2t(tm,e.bar*4+(e.beat||0))})));
- calm(notes,events,tm);shuffleNotes(notes,events);if(!FORCED(d))twoHand(notes,tm);
+ echoTune(notes,events,tm,d);calm(notes,events,tm);shuffleNotes(notes,events);if(!FORCED(d))twoHand(notes,tm);
  const ch=finalize(notes,events,tm,0,notes.length?Math.max(...notes.map(n=>n.t))+2.5:10);
  ch.demo=true;ch.diff=d;return ch;
 }
@@ -737,6 +737,46 @@ function demoDiff(notes,tm,d){
    if(d==='master'&&b%2===1&&!(b>=21&&b<29)&&!mg){const k=4*b+3.75;if(!at.has(k)){const L=pickL(k,false);if(L)add(k,L)}}
   }
  return out.sort((a,b)=>a.sb-b.sb);
+}
+/* 메아리 구간 난이도: 마디당 노트 수를 난이도에 맞게 채움.
+   어려움까지는 앞 2박만 (뒤 2박은 메아리 자리라 두 손가락으로 칠 수 있음),
+   익스트림부터는 마디 전체에 노트가 와서 메아리랑 겹침, 마스터는 메아리가 반대쪽 레인으로 돌아옴 */
+const ECH={easy:{n:2,g:1},normal:{n:3,g:.5},hard:{n:4,g:.5},extreme:{n:6,g:.5,full:1},master:{n:7,g:.5,full:1,mir:1}};
+function echoTune(notes,events,tm,d){
+ const P=ECH[d]||ECH.normal,ons=events.filter(e=>e.type==='echoOn').sort((a,b)=>a.t-b.t),offs=events.filter(e=>e.type==='echoOff');
+ for(const e of ons){
+  if(P.mir){e.mir=1;e.sub='친 박자가 2박 뒤에 반대쪽 레인으로 돌아옴'}
+  const f=offs.filter(x=>x.t>e.t).sort((a,b)=>a.t-b.t)[0];if(!f)continue;
+  const b0=Math.round(t2b(tm,e.t)),b1=Math.round(t2b(tm,f.t)),nb=Math.max(1,Math.round((b1-b0)/4)),rnd=srand(e.t+7);
+  const inW=n=>{const b=t2b(tm,n.t);return b>b0-.01&&b<b1-.01};
+  const lim=bar=>(P.full&&bar<nb-1)?4:2; // 마지막 마디 뒤쪽은 메아리가 구간 밖이라 비워둠
+  const slot=new Map(),out=[];
+  for(const n of notes){if(!inW(n)){out.push(n);continue}
+   const q=Math.round((t2b(tm,n.t)-b0)/P.g)*P.g,bar=Math.floor(q/4+1e-6);
+   if(n.echo||Math.abs(t2b(tm,n.t)-b0-q)>.03||slot.has(q)||bar>=nb||q-4*bar>=lim(bar)-1e-6)continue;
+   n.lanes=[n.lanes[0]];n.dur=0;n.bounce=false;slot.set(q,n)}
+  for(let bar=0;bar<nb;bar++){
+   const qs=[];for(let k=0;k*P.g<lim(bar)-1e-6;k++)qs.push(4*bar+k*P.g);
+   let have=qs.filter(q=>slot.has(q));
+   const off=q=>Math.abs(q-Math.round(q))>1e-6;
+   while(have.length>P.n){const x=have.filter(off).pop()??have.pop();slot.delete(x);have=have.filter(q=>q!==x)} // 많으면 엇박부터 뺌
+   const emp=qs.filter(q=>!slot.has(q)).sort((a,b)=>(off(a)-off(b))||(rnd()-.5));
+   while(have.length<P.n&&emp.length){const q=emp.shift();slot.set(q,mk(b2t(tm,b0+q),[0]));slot.get(q).fresh=1;have.push(q)}
+  }
+  // 레인 정하기: 2박 전에 친 노트의 메아리가 떨어지는 레인은 피하고, 바로 앞 노트랑 다른 레인 (어려움까진 좌우 번갈아)
+  const echoL=q=>{const p=slot.get(q-2);return p?(P.mir?3-p.lanes[0]:p.lanes[0]):-1};
+  let prev=null;
+  for(const q of [...slot.keys()].sort((a,b)=>a-b)){
+   const n=slot.get(q),bad=new Set([echoL(q)]),nx=slot.get(q+2);
+   if(!n.fresh&&!bad.has(n.lanes[0])){prev=n;continue}
+   let c=[0,1,2,3].filter(l=>!bad.has(l)&&!(prev&&l===prev.lanes[0]));
+   if(!P.full&&prev){const os=c.filter(l=>(l<2)!==(prev.lanes[0]<2));if(os.length)c=os}
+   if(nx){const ok=c.filter(l=>(P.mir?3-l:l)!==nx.lanes[0]);if(ok.length)c=ok}
+   n.lanes=[c.length?c[Math.floor(rnd()*c.length)]:[0,1,2,3].find(l=>!bad.has(l))];delete n.fresh;prev=n;
+  }
+  notes.length=0;notes.push(...out,...slot.values());notes.sort((a,b)=>a.t-b.t);
+ }
+ return notes;
 }
 /* 두 손가락 채보 (쉬움·보통·어려움): 동시에 최대 2개, 롱노트 누르는 중엔 다른 손가락 하나만,
    손가락이 옮겨갈 시간 확보, 플릭 노트는 혼자 나오고 쓸어올리는 동안 같은 레인엔 노트 없게 */
@@ -818,13 +858,13 @@ function finalize(notes,events,tm,barOff,end){
  const spb=tm[0].spb,t0=b2t(tm,0);
  notes.sort((a,b)=>a.t-b.t);events.sort((a,b)=>a.t-b.t);
  const tr={perm:[{t:-1e9,v:[0,1,2,3]}],merge:[{t:-1e9,v:[0]}],flip:[{t:-1e9,v:[0]}],radial:[{t:-1e9,v:[RADIAL?1:0]}]},wins=[];
- let on=null;
+ let on=null,mir=false;
  for(const e of events){
   if(e.type==='merge'||e.type==='split')tr.merge.push({t:e.t,v:[e.type==='merge'?1:0]});
   if(e.type==='flip'||e.type==='unflip')tr.flip.push({t:e.t,v:[e.type==='flip'?1:0]});
   if(e.type==='radial'||e.type==='unradial')tr.radial.push({t:e.t,v:[e.type==='radial'?1:0]});
-  if(e.type==='echoOn')on=e.t-.3*spbAt(tm,e.t);
-  if(e.type==='echoOff'&&on!=null){wins.push({a:on,b:e.t});on=null}
+  if(e.type==='echoOn'){on=e.t-.3*spbAt(tm,e.t);mir=!!e.mir}
+  if(e.type==='echoOff'&&on!=null){wins.push({a:on,b:e.t,mir});on=null}
  }
  const warn=new Set(events.filter(e=>e.label).map(e=>Math.round(t2b(tm,e.t)*4)-8));
  return {spb,t0,tm,barOff,notes,events,tr,wins,warn,end};
@@ -982,7 +1022,7 @@ function fromRaw(r,d=diff){return withDiff(d,()=>fromRaw0(r,d))}
 function fromRaw0(r,d){
  const notes=r.notes.map(o=>{const n=mk(o.t,o.l.slice());n.dur=o.d||0;n.bounce=!!o.b;return n});unmerge(notes);
  const tm=r.tm||[{t:r.t0,spb:r.spb,b:0}];
- const ev=applyOpts(r.ev.map(relabel));calm(notes,ev,tm);shuffleNotes(notes,ev);if(!FORCED(d))twoHand(notes,tm);
+ const ev=applyOpts(r.ev.map(relabel));echoTune(notes,ev,tm,d);calm(notes,ev,tm);shuffleNotes(notes,ev);if(!FORCED(d))twoHand(notes,tm);
  const ch=finalize(notes,ev,tm,r.off,r.end);ch.diff=d;
  const P=O(),on={merge:P.merge,echo:P.echo,flip:P.flip,radial:0,shuffle:P.shuffle&&SK.some(k=>P.sk[k])};
  ch.custom=true;ch.used=r.used.filter(u=>on[u.type]);return ch;
@@ -1049,6 +1089,7 @@ function genRaw(S,dk=S.diff){
  // 직접 찍은 셔플·메아리·중력 반전 → 그 종류는 찍은 자리에만 (안 찍은 종류는 자동)
  for(const type of ['shuffle','echo','flip'])for(const c of (SEC[type]||[]).slice(0,6)){const b0=Math.max(1,barOf(c.a)),n=Math.max(1,Math.min(16,barOf(c.b)-b0));if(b0+n<=nB&&used.every(u=>b0+n<=u.b||b0>=u.b+wn(u)))used.push({b:b0,type,n})}
  for(const type of ['shuffle','echo','flip']){if((SEC[type]||[]).length)continue;const c=nov.find(n=>ok(n.b));if(c)used.push({b:c.b,type})}
+ if(FORCED(dk)&&!(SEC.echo||[]).length){const c=nov.find(n=>ok(n.b));if(c)used.push({b:c.b,type:'echo'})} // 익스트림·마스터는 메아리 구간 하나 더
  used.sort((p,q)=>p.b-q.b);
  const ev=[],B=b=>barT(b),inW=(n,w)=>n.t>=B(w.b)&&n.t<B(w.b+wn(w));
  for(const w of used){
@@ -1067,8 +1108,8 @@ function genRaw(S,dk=S.diff){
  for(const w of used){
   const keepGap=(arr,g)=>{let lt=-9;return arr.filter(n=>{if(!inW(n,w))return true;if(n.t-lt<g-1e-6)return false;lt=n.t;return true})};
   if(w.type==='echo'){
-   // 메아리 구간: 마디 앞 2박에만 노트 (뒤 2박은 메아리 자리), 마디당 최대 3개
-   const cnt={};notes=keepGap(notes,.5*sp(B(w.b))).filter(n=>{if(!inW(n,w))return true;const bb=t2b(tm,n.t)-(off+4*w.b),bar=Math.floor(bb/4+1e-6),inb=bb-bar*4;if(inb>1.76)return false;cnt[bar]=(cnt[bar]||0)+1;return cnt[bar]<=3});
+   // 메아리 구간: 어려움까진 마디 앞 2박에만 노트 (뒤 2박은 메아리 자리), 마디당 개수는 난이도별 (나머지는 echoTune이 채움)
+   const EP=ECH[dk]||ECH.normal,cnt={};notes=keepGap(notes,EP.g*sp(B(w.b))).filter(n=>{if(!inW(n,w))return true;const bb=t2b(tm,n.t)-(off+4*w.b),bar=Math.floor(bb/4+1e-6),inb=bb-bar*4;if(inb>(EP.full?3.76:1.76))return false;cnt[bar]=(cnt[bar]||0)+1;return cnt[bar]<=EP.n});
   }
   if((w.type==='shuffle'||w.type==='radial')&&dk!=='easy'&&D.kg)notes=keepGap(notes,D.kg*sp(B(w.b)));
   if(w.type==='merge'){const seen=new Set();notes=notes.filter(n=>{if(!inW(n,w))return true;n.lanes=n.lanes[0]<2?[0,1]:[2,3];const k=n.t.toFixed(3)+n.lanes[0];if(seen.has(k))return false;seen.add(k);return true})}
@@ -1314,7 +1355,7 @@ function press(lane,fa){
  }
  // 메아리: 메아리 구간에서 누른 건 (헛친 것까지) 2박 뒤에 같은 타이밍으로 돌아옴
  const w=cur.wins.find(w=>now>=w.a&&now<w.b);
- if(w&&!(best&&best.echo)){const t=b2t(cur.tm,t2b(cur.tm,now)+2);if(t<=w.b+.3*spbAt(cur.tm,w.b)){const e=mk(t,[lane],true);e.born=now;addNote(e)}}
+ if(w&&!(best&&best.echo)){const t=b2t(cur.tm,t2b(cur.tm,now)+2);if(t<=w.b+.3*spbAt(cur.tm,w.b)){const e=mk(t,[w.mir?3-lane:lane],true);e.born=now;addNote(e)}}
 }
 function endHold(h,ok,now){holds=holds.filter(x=>x!==h);apply(ok?'PERFECT':'MISS',{},0,now)}
 function release(lane,fa){
