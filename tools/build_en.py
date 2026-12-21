@@ -32,7 +32,7 @@ T = [
 ('<small>박자가 안 맞으면 바꿔봐</small>', '<small>change it if the beat feels off</small>'),
 ('<button data-v="0.5">절반</button><button data-v="1">자동</button><button data-v="2">두 배</button>', '<button data-v="0.5">Half</button><button data-v="1">Auto</button><button data-v="2">Double</button>'),
 ('직접 고친 BPM 쓰는 중', 'Using your edited BPM'),
-('<p class="optlbl">모디파이어 <small id="gmhint">(눌러서 켜기/끄기)</small></p>', '<p class="optlbl">Modifiers <small id="gmhint">(tap to turn on/off)</small></p>'),
+
 ('롱노트: 꼬리 달린 노트는 끝까지 꾹 누르고 있어야 함. 누르는 동안 반 박마다 콤보가 올라감. 끄면 전부 한 번만 치는 노트로 바뀜', 'Hold notes: notes with a tail must be held to the end. Combo goes up every half beat while you hold. Off turns them all into single taps'),
 
 ('메아리 노트: 메아리 구간에서 내가 친 박자가 2박 뒤에 점선 노트로 돌아옴. 헛친 것도 돌아오니까 막 누르면 손해', 'Echo notes: in echo sections, whatever you hit comes back 2 beats later as a dotted note. Misses come back too, so don\'t mash'),
@@ -120,7 +120,7 @@ T = [
 ('/* ===== 엔진 ===== */', '/* ===== Engine ===== */'),
 ('// VIS: 화면 표시 지연(1프레임 정도) 보정', '// VIS: compensates display delay (about 1 frame)'),
 ('/* 기믹 옵션 + 셔플 종류 */', '/* Gimmick options + shuffle types */'),
-('/* 익스트림·마스터는 모디파이어 전부 강제로 켜짐 (내 설정은 그대로 두고 채보 만들 때만 바꿔 씀) */', '/* Extreme and Master force every modifier on (your own settings stay; only chart building uses this) */'),
+
 ("const SKL={pair:['짝 바꾸기 셔플!','옆 레인 노트끼리 자리 바꿈'],mirror:['좌우 반전!','노트 좌우가 거꾸로'],side:['양쪽 교체!','왼쪽 노트랑 오른쪽 노트가 바뀜'],random:['랜덤 셔플!','노트 레인이 랜덤으로 섞임']};",
  "const SKL={pair:['Pair swap!','Neighbor lane notes swap'],mirror:['Mirror!','Notes flip left to right'],side:['Side swap!','Left and right notes trade places'],random:['Random shuffle!','Note lanes are randomized']};"),
 ('// 같은 배치면 한 번 더 섞기', '// same layout as now: shuffle once more'),
@@ -188,10 +188,9 @@ T = [
 ('/* ===== 게임 흐름 ===== */', '/* ===== Game flow ===== */'),
 ("'아직 채보 만드는 중이야. 잠깐만!'", "'Still building the chart. One sec!'"),
 ("'  신기록!'", "'  New best!'"),
-("[['정확도',acc.toFixed(1)+'%'],['최대 콤보',stats.mc],['PERFECT',stats.p],['GOOD',stats.g],['MISS',stats.m],[cur.custom?'이 곡 최고 기록':'최고 기록',shown.toLocaleString()]].concat(plays?[['이 곡 플레이',plays+'판']]:[])",
- "[['Accuracy',acc.toFixed(1)+'%'],['Max combo',stats.mc],['PERFECT',stats.p],['GOOD',stats.g],['MISS',stats.m],[cur.custom?'Best on this song':'Best',shown.toLocaleString()]].concat(plays?[['Plays on this song',plays]]:[])"),
+
 ('/* ===== 입력 ===== */', '/* ===== Input ===== */'),('/* ===== 설정 ===== */', '/* ===== Settings ===== */'),
-("gh.textContent=FZ?`🔒 ${DN[diff]}는 전부 강제로 켜짐`:'(눌러서 켜기/끄기)'", "gh.textContent=FZ?`🔒 all forced on in ${DN[diff]}`:'(tap to turn on/off)'"),
+
 ('/* 내 노래 불러오기 */', '/* Load your own song */'),
 ('`이 설정은 처음이라 채보 만드는 중 ${Math.round(p*100)}%`', '`First time with this setting, building chart ${Math.round(p*100)}%`'),
 ("st.textContent='채보 완성! 시작 누르면 이 곡으로 플레이함';", "st.textContent='Chart ready! Press Start to play this song';"),
@@ -239,7 +238,7 @@ T = [
 ("$('bgpinfo').textContent='사진이 커서 저장은 못 했어. 이번에만 적용돼'", "$('bgpinfo').textContent='The photo is too big to save. It applies this time only'"),
 ("$('bgpinfo').textContent='이 사진은 못 읽었어. 다른 사진으로 해봐'", "$('bgpinfo').textContent='Couldn\\'t read this photo. Try another one'"),
 ('/* 모디파이어 설명: 마우스는 올리면, 폰은 꾹 누르면(0.45초) 말풍선. 꾹 누른 뒤엔 켜기/끄기 안 바뀜 */', '/* Modifier tooltips: hover with a mouse, long-press (0.45 s) on a phone. A long-press does not toggle */'),
-("gh.textContent=`🔒 ${DN[diff]}는 모디파이어를 끌 수 없어. 어려움 이하에서 골라`", "gh.textContent=`🔒 Modifiers can't be turned off in ${DN[diff]}. Pick Hard or below`"),
+
 ('/* 탭으로 싱크 자동 맞추기: 0.6초마다 딸깍, 실제로 들린 시각과 탭한 시각 차이의 중간값을 싱크로 씀 */', '/* Auto-sync by tapping: a click every 0.6 s; the median of (tap time - heard time) becomes the sync */'),
 ("$('cbig').textContent='듣는 중';$('cmsg').textContent='딸깍 소리에 맞춰서 화면 아무 데나 탭하거나 아무 키나 눌러. 처음 4번은 박자 익히기, 그다음 8번 치면 끝';", "$('cbig').textContent='Listening';$('cmsg').textContent='Tap anywhere or press any key on each click. The first 4 are warm-up, then 8 more and you\\'re done';"),
 ("$('cmsg').textContent='탭이 너무 적었어. 다시 해봐';$('cbig').textContent='실패';", "$('cmsg').textContent='Too few taps. Try again';$('cbig').textContent='Failed';"),
@@ -422,7 +421,7 @@ T = [
 
 ('<h2 id="rkh">🏆 온라인 랭킹</h2>', '<h2 id="rkh">🏆 Online ranking</h2>'),
 ('aria-label="랭킹 창 닫기"', 'aria-label="Close ranking"'),
-('지금 고른 곡·난이도·모디파이어 기준이야. 노트가 똑같은 사람끼리만 같은 랭킹에 들어가', 'For the song, difficulty and modifiers you picked. Only players with the exact same notes share a ranking'),
+
 ('🌐 온라인 계정 <small>구글 로그인하면 내 기록이 랭킹에 올라감</small>', '🌐 Online account <small>sign in with Google and your records go on the ranking</small>'),
 ('<button class="big" id="ollogin">구글로 로그인</button>', '<button class="big" id="ollogin">Sign in with Google</button>'),
 ('placeholder="랭킹에 보일 닉네임" aria-label="랭킹에 보일 닉네임"', 'placeholder="Nickname shown on the ranking" aria-label="Nickname shown on the ranking"'),
@@ -527,6 +526,14 @@ T = [
 ("m.textContent='채보를 못 받았어. 다시 해봐'", "m.textContent='Could not get the chart. Try again'"),
 ("m.textContent='공유를 지웠어'", "m.textContent='Deleted the shared chart'"),
 ("m.textContent='못 지웠어. 다시 해봐'", "m.textContent='Could not delete it. Try again'"),
+("[['정확도',acc.toFixed(1)+'%'],['모디파이어 배율','×'+MUL.toFixed(2)],['최대 콤보',stats.mc],['PERFECT',stats.p],['GOOD',stats.g],['MISS',stats.m],[cur.custom?'이 곡 최고 기록':'최고 기록',shown.toLocaleString()]].concat(plays?[['이 곡 플레이',plays+'판']]:[])", "[['Accuracy',acc.toFixed(1)+'%'],['Modifier multiplier','×'+MUL.toFixed(2)],['Max combo',stats.mc],['PERFECT',stats.p],['GOOD',stats.g],['MISS',stats.m],[cur.custom?'Best on this song':'Best',shown.toLocaleString()]].concat(plays?[['Plays on this song',plays]]:[])"),
+('<p class="optlbl">모디파이어 <small id="gmhint">(눌러서 켜기/끄기)</small><small id="gmmul" class="gmmul"></small></p>', '<p class="optlbl">Modifiers <small id="gmhint">(tap to turn on/off)</small><small id="gmmul" class="gmmul"></small></p>'),
+('/* 모디파이어는 어느 난이도에서나 켜고 끌 수 있음 (익스트림·마스터는 고를 때 전부 켜진 채로 시작). 켤수록 점수 배율이 붙음 */', '/* Modifiers can be toggled at any difficulty (Extreme and Master start with all of them on). Each one adds to the score multiplier */'),
+("$('gmmul').textContent=' · 점수 ×'+mulNow().toFixed(2);", "$('gmmul').textContent=' · score ×'+mulNow().toFixed(2);"),
+("$('anal').textContent=`${DN[v]}는 모디파이어가 전부 켜진 채로 시작해. 끄면 점수 배율이 내려가`", "$('anal').textContent=`${DN[v]} starts with every modifier on. Turning some off lowers the score multiplier`"),
+('// 모디파이어 점수 배율: 켠 것마다 더함 (원형 모드면 셔플·합체·중력 반전은 안 나와서 빠짐)', '// modifier score multiplier: each one adds (radial mode has no shuffle, merge or gravity flip, so those drop out)'),
+(' // 모디파이어가 달라도 같은 랭킹 (배율 반영 점수로 비교)', ' // one ranking whatever the modifiers (compared with the multiplied score)'),
+('곡·난이도별 랭킹이야. 모디파이어를 꺼도 같은 랭킹에 들어가고, 켠 만큼 점수 배율이 붙어', 'One ranking per song and difficulty. Turning modifiers off keeps you on the same ranking, and each modifier you keep on adds to your score multiplier'),
 # leftovers
 ('// 저장 공간 아끼려고 줄여서 JPG로 보관 (사진은 이 기기 밖으로 안 나감)', '// downscaled to JPG to save space (photos never leave this device)'),
 ('<b id="songname">데모 비트</b>', '<b id="songname">Demo beat</b>'),

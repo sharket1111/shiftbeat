@@ -8,7 +8,8 @@ A 4-key rhythm game that runs in the browser, where the board won't sit still.
 
 ## Features / 기능
 
-- 5 difficulties with a Lv number. Easy to Hard are playable with two fingers; Extreme and Master force every modifier on.
+- 5 difficulties with a Lv number. Easy to Hard are playable with two fingers; Extreme and Master start with every modifier on.
+- Score multiplier: each modifier you keep on adds to it (hold +5%, shuffle +10%, echo +5%, gravity flip +10%, merge +5%, flick +5%, radial +15%). Online rankings are per song and difficulty and compare the multiplied score.
 - Modifiers: hold notes, lane shuffle (notes slide into other lanes past an orange line; the judgment line stays put), echo notes, gravity flip, lane merge, flick notes (hit, then swipe, or press the flick key).
 - Radial mode (whole song): notes fly into a center circle from 4 directions, at any difficulty.
 - PC key settings: rebind the 4 lane keys and the flick key.

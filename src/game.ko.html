@@ -212,6 +212,7 @@ input[type=number]{user-select:text;-webkit-user-select:text;width:100%;min-heig
 .bctext{width:100%;box-sizing:border-box;border:0;border-radius:12px;padding:8px 10px;font:12px/1.4 monospace;background:rgba(255,255,255,.92);color:#13208c;resize:vertical;margin:6px 0 0}
 .btres{margin:4px 0 10px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.1);text-align:left;font-size:14px;line-height:1.7}.btres b{color:#ffe14d}.btres .win{font:400 22px 'Black Han Sans',sans-serif;text-align:center;color:#ffe14d}
 #plpop,#acpop{z-index:21}
+.gim .mb{display:block;font:700 11px 'Noto Sans KR',sans-serif;opacity:.75;margin-top:2px}#radbtn .mb{display:inline;margin-left:6px}.gmmul{color:#ffe14d;font-weight:700}
 .shrow{display:grid;grid-template-columns:1fr auto auto;gap:6px;align-items:center;padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.07);margin:0 0 6px}.shrow b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.shrow small{opacity:.75;font-size:12px}.shrow .mini{margin:0}
 #shbtn{margin:6px 0 0}
 .rbcode{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;margin:0 0 8px}.rbcode b{font:400 32px 'Black Han Sans',sans-serif;letter-spacing:4px;color:#ffe14d;text-align:center}.rbcode .mini{margin:0}
@@ -276,7 +277,7 @@ input[type=number]{user-select:text;-webkit-user-select:text;width:100%;min-heig
       <button class="filebtn small regen" id="regen">채보 새로 만들기</button>
      </div>
     </div>
-    <p class="optlbl">모디파이어 <small id="gmhint">(눌러서 켜기/끄기)</small></p>
+    <p class="optlbl">모디파이어 <small id="gmhint">(눌러서 켜기/끄기)</small><small id="gmmul" class="gmmul"></small></p>
     <div class="gim" id="gm">
      <button data-k="hold" style="--c:#9ad0ff" data-tip="롱노트: 꼬리 달린 노트는 끝까지 꾹 누르고 있어야 함. 누르는 동안 반 박마다 콤보가 올라감. 끄면 전부 한 번만 치는 노트로 바뀜"><b>롱노트 <i></i></b></button>
      <button data-k="shuffle" style="--c:#ff8a1f" data-tip="레인 셔플: 판정선이랑 키 위치는 그대로고, 곡 중간에 노트가 원래 레인으로 내려오다가 주황 점선을 지나면서 다른 레인으로 미끄러져 들어감. 노트 색이 도착할 레인 색이라 미리 알 수 있음. 섞이기 전에 배너로 알려줌. 아래에서 섞는 종류를 고를 수 있음"><b>레인 셔플 <i></i></b></button>
@@ -341,7 +342,7 @@ input[type=number]{user-select:text;-webkit-user-select:text;width:100%;min-heig
 <div id="rkpop" class="pop hide" role="dialog" aria-modal="true" aria-labelledby="rkh">
  <div class="popcard">
   <div class="pophead"><h2 id="rkh">🏆 온라인 랭킹</h2><button id="rkclose" aria-label="랭킹 창 닫기">✕</button></div>
-  <p class="info" style="margin:0 0 8px"><b id="rktitle"></b><br>지금 고른 곡·난이도·모디파이어 기준이야. 노트가 똑같은 사람끼리만 같은 랭킹에 들어가</p>
+  <p class="info" style="margin:0 0 8px"><b id="rktitle"></b><br>곡·난이도별 랭킹이야. 모디파이어를 꺼도 같은 랭킹에 들어가고, 켠 만큼 점수 배율이 붙어</p>
   <div class="popbody"><div id="rklist"></div>
    <p class="info">랭킹에 기록을 올리려면 오른쪽 위 🔑 로그인 버튼으로 구글 로그인해줘</p>
   </div>
@@ -526,13 +527,17 @@ const mk=(t,lanes,echo)=>({t,lanes,echo:!!echo,done:false,res:null,born:0,dur:0}
 /* 기믹 옵션 + 셔플 종류 */
 let OPT={hold:1,shuffle:1,echo:1,flip:1,merge:1,radial:1,bounce:1,sk:{pair:1,mirror:1,side:1,random:1}};
 const SK=['pair','mirror','side','random'];
-/* 익스트림·마스터는 모디파이어 전부 강제로 켜짐 (내 설정은 그대로 두고 채보 만들 때만 바꿔 씀) */
+/* 모디파이어는 어느 난이도에서나 켜고 끌 수 있음 (익스트림·마스터는 고를 때 전부 켜진 채로 시작). 켤수록 점수 배율이 붙음 */
 const ALLON={hold:1,shuffle:1,echo:1,flip:1,merge:1,radial:1,bounce:1,sk:{pair:1,mirror:1,side:1,random:1}};
 const FORCED=d=>d==='extreme'||d==='master';
+// 모디파이어 점수 배율: 켠 것마다 더함 (원형 모드면 셔플·합체·중력 반전은 안 나와서 빠짐)
+const MB={hold:.05,shuffle:.10,echo:.05,flip:.10,merge:.05,bounce:.05,radial:.15};
+function mulNow(){const o=O();let m=1;for(const k of['hold','shuffle','echo','flip','merge','bounce'])if(o[k]&&(k!=='shuffle'||Object.values(o.sk).some(Boolean)))m+=MB[k];if(RADIAL)m+=MB.radial;return Math.round(m*100)/100}
+let MUL=1;
 let OPF=null,CUR_D=null,RADIAL=false;
 // 원형 모드(곡 전체)가 켜져 있으면 레인 모양이 바뀌는 기믹(셔플·합체·중력 반전)은 빠짐
 const O=()=>{const b=OPF||OPT;return RADIAL?{...b,shuffle:0,merge:0,flip:0}:b};
-function withDiff(d,f){const p=OPF,pd=CUR_D;OPF=FORCED(d)?ALLON:null;CUR_D=d;try{return f()}finally{OPF=p;CUR_D=pd}}
+function withDiff(d,f){const p=OPF,pd=CUR_D;OPF=null;CUR_D=d;try{return f()}finally{OPF=p;CUR_D=pd}}
 const SKL={pair:['짝 바꾸기 셔플!','옆 레인 노트끼리 자리 바꿈'],mirror:['좌우 반전!','노트 좌우가 거꾸로'],side:['양쪽 교체!','왼쪽 노트랑 오른쪽 노트가 바뀜'],random:['랜덤 셔플!','노트 레인이 랜덤으로 섞임']};
 const same=(a,b)=>a.every((v,i)=>v===b[i]);
 // 같은 곡·같은 시점이면 어느 기기에서든 똑같이 섞이도록 시각으로 시드
@@ -1122,7 +1127,7 @@ function hitSnd(lane,r,kind=LOOK.hs){
 function apply(r,n,d,now){
  n.done=true;n.res=r;
  if(r==='MISS'){stats.m++;combo=0;missAt=now}
- else{r==='PERFECT'?stats.p++:stats.g++;combo++;comboAt=now;if(combo%50===0)mile={n:combo,at:now};stats.mc=Math.max(stats.mc,combo);score+=(r==='PERFECT'?1000:500)+Math.min(combo,200)*2}
+ else{r==='PERFECT'?stats.p++:stats.g++;combo++;comboAt=now;if(combo%50===0)mile={n:combo,at:now};stats.mc=Math.max(stats.mc,combo);score+=Math.round(((r==='PERFECT'?1000:500)+Math.min(combo,200)*2)*MUL)}
  lastJudge={r,at:now,d,auto:AUTO};
  $('sc').textContent=score.toLocaleString();
 }
@@ -1189,7 +1194,7 @@ function update(now){
  for(let i=FL.length-1;i>=0;i--){const f=FL[i];if(now-f.at>FLW){FL.splice(i,1);apply('MISS',f.n,0,now)}} // 안 쓸어올리면 MISS
  while(lo<notes.length){const n=notes[lo];if(n.done){lo++;continue}if(now-n.t>WIN.m){apply('MISS',n,0,now);if(n.dur>0)apply('MISS',{},0,now);lo++}else break}
  // 롱노트 누르고 있는 동안 반 박마다 콤보 +1 (다른 리듬게임처럼)
- for(const h of holds)while(h.nt!=null&&now>=h.nt&&h.nt<h.t+h.dur-.05){combo++;comboAt=now;stats.tk=(stats.tk||0)+1;if(combo%50===0)mile={n:combo,at:now};stats.mc=Math.max(stats.mc,combo);score+=100+Math.min(combo,200);$('sc').textContent=score.toLocaleString();h.nt=b2t(cur.tm,t2b(cur.tm,h.nt)+.5)}
+ for(const h of holds)while(h.nt!=null&&now>=h.nt&&h.nt<h.t+h.dur-.05){combo++;comboAt=now;stats.tk=(stats.tk||0)+1;if(combo%50===0)mile={n:combo,at:now};stats.mc=Math.max(stats.mc,combo);score+=Math.round((100+Math.min(combo,200))*MUL);$('sc').textContent=score.toLocaleString();h.nt=b2t(cur.tm,t2b(cur.tm,h.nt)+.5)}
  for(const h of holds.slice())if(now>=h.t+h.dur)endHold(h,true,now);
  if(RB&&BT&&BT.kind==='room'&&performance.now()-RB.last>2000)rbPush(); // 실시간 대결: 2초마다 내 점수 올림
  if(now>cur.end)finish();
@@ -1375,6 +1380,7 @@ function draw(now,live){
  g.fillStyle='rgba(255,255,255,.18)';g.fillRect(0,0,W,4);
  g.fillStyle='#ffe14d';g.fillRect(0,0,W*clamp(now/cur.end),4);
  if(live)rbHud();
+ if(live&&MUL>1){g.save();g.textAlign='right';g.font=`700 13px ${FB}`;g.fillStyle='rgba(255,225,77,.85)';g.fillText('×'+MUL.toFixed(2),W-14,72);g.restore()}
 }
 
 /* ===== 게임 흐름 ===== */
@@ -1384,7 +1390,7 @@ function start(){
  ac.resume&&ac.resume().catch(()=>{});
  if(mode==='custom'&&my&&!(my.charts&&my.charts[rawKey(my)])){$('anal').textContent='아직 채보 만드는 중이야. 잠깐만!';return}
  stopSrc();
- cur=BT?cl(BT.chart):chartNow();curHash=chartHash(cur);curKey=chartKey(cur);lo=0;stats={p:0,g:0,m:0,mc:0};combo=0;score=0;lastJudge=null;
+ cur=BT?cl(BT.chart):chartNow();curHash=chartHash(cur);curKey=chartKey(cur);MUL=AUTO?1:mulNow();lo=0;stats={p:0,g:0,m:0,mc:0};combo=0;score=0;lastJudge=null;
  held=[0,0,0,0];flash=[-9,-9,-9,-9];holds=[];FL=[];lastFk=-9;FX=[];comboAt=-9;missAt=-9;mile=null;$('sc').textContent='0';
  startAt=ac.currentTime+.6;nextStep=0;state='play';show(null);
  if(cur.custom){
@@ -1413,7 +1419,7 @@ function finish(){
  $('rk').textContent=au?'AUTO':rk;
  const fin=score,t0=performance.now();$('rsc').textContent='0';
  (function cu(){const p=Math.min(1,(performance.now()-t0)/900),e=1-(1-p)**3;$('rsc').textContent=Math.round(fin*e).toLocaleString()+(p>=1&&nb?'  신기록!':'');if(p<1&&state==='result')requestAnimationFrame(cu)})();
- $('rst').innerHTML=[['정확도',acc.toFixed(1)+'%'],['최대 콤보',stats.mc],['PERFECT',stats.p],['GOOD',stats.g],['MISS',stats.m],[cur.custom?'이 곡 최고 기록':'최고 기록',shown.toLocaleString()]].concat(plays?[['이 곡 플레이',plays+'판']]:[]).concat(au?[['오토 플레이','기록 저장 안 됨']]:[]).map(([a,b])=>`<div><small>${a}</small><b>${b}</b></div>`).join('');
+ $('rst').innerHTML=[['정확도',acc.toFixed(1)+'%'],['모디파이어 배율','×'+MUL.toFixed(2)],['최대 콤보',stats.mc],['PERFECT',stats.p],['GOOD',stats.g],['MISS',stats.m],[cur.custom?'이 곡 최고 기록':'최고 기록',shown.toLocaleString()]].concat(plays?[['이 곡 플레이',plays+'판']]:[]).concat(au?[['오토 플레이','기록 저장 안 됨']]:[]).map(([a,b])=>`<div><small>${a}</small><b>${b}</b></div>`).join('');
  show('result');btResult(rk,acc,au);if(!au)olUpload(rk,acc);else $('olres').classList.add('hide');
 }
 
@@ -1462,8 +1468,9 @@ function paintLv(){for(const b of $('dif').children){const v=lvFor(b.dataset.v),
 function paintSettings(){
  for(const b of $('spd').children)b.classList.toggle('on',b.dataset.v===speed);
  for(const b of $('dif').children)b.classList.toggle('on',b.dataset.v===diff);
- const FZ=FORCED(diff),OP=FZ?ALLON:OPT;$('gm').classList.toggle('forced',FZ);
- const gh=$('gmhint');gh.textContent=FZ?`🔒 ${DN[diff]}는 전부 강제로 켜짐`:'(눌러서 켜기/끄기)';gh.classList.toggle('lock',FZ);
+ const OP=OPT;$('gm').classList.remove('forced');
+ $('gmmul').textContent=' · 점수 ×'+mulNow().toFixed(2);
+ for(const b of [...$('gm').querySelectorAll('button[data-k]'),$('radbtn')]){const k=b.id==='radbtn'?'radial':b.dataset.k;if(!(k in MB)||!b.querySelector||b.querySelector('.mb'))continue;const s=document.createElement('small');s.className='mb';s.textContent='+'+Math.round(MB[k]*100)+'%';b.appendChild(s)}
  for(const b of $('gm').querySelectorAll('button[data-k]')){if(b.parentNode.id==='sk')continue;const on=!!OP[b.dataset.k];b.classList.toggle('off',!on);if(b.setAttribute)b.setAttribute('aria-pressed',on)}
  for(const b of $('sk').querySelectorAll('button'))b.classList.toggle('on',!!OP.sk[b.dataset.k]);
  $('sk').classList.toggle('off',!OP.shuffle);
@@ -1583,7 +1590,7 @@ $('file').addEventListener('change',async e=>{
  }
  lbl.textContent='+ 곡 추가';
 });
-$('dif').addEventListener('click',e=>{const bt=e.target.closest?e.target.closest('button'):e.target,v=bt&&bt.dataset&&bt.dataset.v;if(v){diff=v;if(my)my.diff=v;save();paintSettings();if(mode==='custom'&&my){refreshMine();persist(my)}else{preview=buildChart(CHART);if(state==='menu')cur=preview}}});
+$('dif').addEventListener('click',e=>{const bt=e.target.closest?e.target.closest('button'):e.target,v=bt&&bt.dataset&&bt.dataset.v;if(v){if(FORCED(v)&&v!==diff){OPT={...ALLON,sk:{...ALLON.sk}};demoLv={};$('anal').textContent=`${DN[v]}는 모디파이어가 전부 켜진 채로 시작해. 끄면 점수 배율이 내려가`}diff=v;if(my)my.diff=v;save();paintSettings();if(mode==='custom'&&my){refreshMine();persist(my)}else{preview=buildChart(CHART);if(state==='menu')cur=preview}}});
 $('regen').addEventListener('click',()=>{if(!my||busy)return;delete my.charts[rawKey(my)];$('anal').textContent='채보 새로 만드는 중';refreshMine().then(()=>{if(my&&my.charts[rawKey(my)])$('anal').textContent='새 채보 완성! 이 난이도 기록은 그대로 남아 있어'})});
 $('mul').addEventListener('click',e=>{const v=e.target.dataset&&e.target.dataset.v;if(v&&my){my.mult=+v;refreshMine();persist(my)}});
 /* 최근 불러온 노래: 음악 파일 + 만든 채보를 이 기기(IndexedDB)에만 저장 */
@@ -1745,7 +1752,6 @@ $('gm').addEventListener('focusout',hideTip);
 $('gm').addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;
  if(lpDone){lpDone=false;return}
- if(FORCED(diff)){const gh=$('gmhint');gh.textContent=`🔒 ${DN[diff]}는 모디파이어를 끌 수 없어. 어려움 이하에서 골라`;return}
  if(b.parentNode.id==='sk'){OPT.sk[k]=OPT.sk[k]?0:1}else OPT[k]=OPT[k]?0:1;
  optChanged();
 });
@@ -2148,10 +2154,10 @@ $('olsave').onclick=async()=>{const v=$('olname').value.trim().slice(0,20);if(!v
 // 채보 이름표: 곡 + 난이도 + 노트 지문 (모디파이어·BPM이 다르면 노트가 달라서 다른 랭킹)
 const songFp=()=>mode==='custom'&&my&&my.rec?'s'+(my.rec.size||0).toString(36)+'-'+Math.round(my.rec.dur||0).toString(36):'demo';
 // 랭킹은 데모 곡이랑 공유된 채보만. 개인 채보는 '' (랭킹 없음)
-const chartKey=ch=>{const sp=mode==='custom'&&my?(isShared(my)?'sh'+my.rec.shared.id:''):'demo';return sp?`${sp}_${ch.diff||diff}_${chartHash(ch)}`.replace(/[^A-Za-z0-9_-]/g,'').slice(0,100):''};
+const chartKey=ch=>{const sp=mode==='custom'&&my?(isShared(my)?'sh'+my.rec.shared.id:''):'demo';return sp?`${sp}_${ch.diff||diff}`.replace(/[^A-Za-z0-9_-]/g,'').slice(0,100):''}; // 모디파이어가 달라도 같은 랭킹 (배율 반영 점수로 비교)
 const chartTitle=ch=>((mode==='custom'&&my?my.name:'데모 비트')+' · '+DN[ch.diff||diff]).slice(0,120);
 async function olTop(id,n){const F=FBS.F,s=await F.getDocs(F.query(F.collection(FBS.db,'charts',id,'runs'),F.orderBy('score','desc'),F.limit(n)));return s.docs.map(d=>({uid:d.id,...d.data()}))}
-const olRows=rs=>rs.length?rs.map((x,i)=>`<div class="olrow${OL.user&&x.uid===OL.user.uid?' me':''}"><span>${i+1}</span><b>${escH(x.name||'?')}</b><em>${(x.score||0).toLocaleString()}</em><small>${escH(x.rank||'')} · ${x.acc}%</small></div>`).join(''):'<p class="info">아직 기록이 없어. 첫 번째로 올려봐!</p>';
+const olRows=rs=>rs.length?rs.map((x,i)=>`<div class="olrow${OL.user&&x.uid===OL.user.uid?' me':''}"><span>${i+1}</span><b>${escH(x.name||'?')}</b><em>${(x.score||0).toLocaleString()}</em><small>${escH(x.rank||'')} · ${x.acc}%${x.mul?' · ×'+Number(x.mul).toFixed(2):''}</small></div>`).join(''):'<p class="info">아직 기록이 없어. 첫 번째로 올려봐!</p>';
 async function olUpload(rk,acc){
  const box=$('olres');box.classList.remove('hide');
  if(!curKey){box.innerHTML='<small>🏆 개인 채보라 온라인 랭킹은 없어. 🌐 온라인에 채보 공유를 하면 랭킹이 생겨</small>';return}
@@ -2161,7 +2167,7 @@ async function olUpload(rk,acc){
  try{
   await F.setDoc(F.doc(FBS.db,'charts',id),{title:chartTitle(cur),diff:cur.diff||diff,at:F.serverTimestamp()});
   const ref=F.doc(FBS.db,'charts',id,'runs',uid),old=await F.getDoc(ref),os=old.exists()?old.data().score:-1;
-  if(sc>os)await F.setDoc(ref,{name:olName(),score:sc,acc:+acc.toFixed(1),combo:stats.mc,rank:rk,at:F.serverTimestamp()});
+  if(sc>os)await F.setDoc(ref,{name:olName(),score:sc,acc:+acc.toFixed(1),combo:stats.mc,rank:rk,mul:MUL,at:F.serverTimestamp()});
   const top=await olTop(id,10),me=top.findIndex(x=>x.uid===uid);
   box.innerHTML=`<p class="olhead">🏆 온라인 랭킹 ${sc>os?(os<0?'· 첫 기록 올렸어!':'· 내 최고 기록 갱신!'):'· 내 최고 기록은 그대로'}${me>=0?` · 지금 ${me+1}등`:''}</p>`+olRows(top);
  }catch(e){box.textContent='🏆 온라인 기록을 못 올렸어. 인터넷이 되는지 확인해줘'}
