@@ -17,6 +17,32 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 .hide{display:none}
 #cdn{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:40;font:400 min(40vw,220px)/1 'Black Han Sans',sans-serif;color:#ffe14d;text-shadow:0 6px 0 #13208c,0 0 40px rgba(0,0,0,.55)}
 #cdn.hide{display:none}
+.gic{display:inline-block;vertical-align:middle;flex:none}
+.gic.gSS{filter:drop-shadow(0 0 10px #ffb347) drop-shadow(0 0 4px #ff5fa8);animation:gpulse 1.8s ease-in-out infinite}
+.gic.gS{filter:drop-shadow(0 0 7px #c9b8ff);animation:gtw 2.4s ease-in-out infinite}
+.gic.gA{filter:drop-shadow(0 0 5px rgba(255,225,77,.8))}
+.gic.gB{filter:drop-shadow(0 0 3px rgba(95,240,255,.7))}
+.gic.gC{filter:drop-shadow(0 0 1px rgba(255,138,61,.6))}
+.gic.gD{opacity:.85}
+@keyframes gpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+@keyframes gtw{0%,100%{transform:rotate(0) scale(1)}50%{transform:rotate(8deg) scale(1.04)}}
+@media (prefers-reduced-motion:reduce){.gic.gSS,.gic.gS{animation:none}}
+.gwrap{display:flex;flex-direction:column;align-items:center;margin:2px 0 4px;animation:gin .6s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes gin{0%{transform:scale(.3) rotate(-20deg);opacity:0}100%{transform:none;opacity:1}}
+.gname{font:400 44px/1.05 'Black Han Sans',sans-serif;letter-spacing:1px}
+.gname.gSS{background:linear-gradient(90deg,#fff3a0,#ffb347,#ff5fa8,#c9b8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gname.gS{color:#e6dcff}.gname.gA{color:#ffe14d}.gname.gB{color:#9af6ff}.gname.gC{color:#ffb07a}.gname.gD{color:#b9b3cf}
+.gdesc{font-size:13px;opacity:.8;margin-top:2px}
+.rgr{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:62px;padding:3px 4px}
+.rgr b{font:400 10px/1.1 'Black Han Sans',sans-serif;letter-spacing:.5px}
+.rgr small{margin-top:0}
+.rgr.gSS,.rgr.gS,.rgr.gA,.rgr.gB,.rgr.gC,.rgr.gD{background:rgba(0,0,0,.28);color:#fff}
+.rgr.gSS b{color:#ffcf6b}.rgr.gS b{color:#e6dcff}.rgr.gA b{color:#ffe14d}.rgr.gB b{color:#9af6ff}.rgr.gC b{color:#ffb07a}.rgr.gD b{color:#b9b3cf}
+.olrow small .gic{margin:-3px 2px 0 0}
+.gguide{margin:0 0 6px;background:rgba(255,255,255,.08);border-radius:12px;padding:8px 12px}
+.gguide summary{cursor:pointer;font-weight:700;min-height:28px;line-height:28px}
+.gguide div div{display:grid;grid-template-columns:44px 1fr;align-items:center;gap:8px;padding:3px 0}
+.gguide div b{font:400 16px 'Black Han Sans',sans-serif}.gguide div small{display:block;opacity:.8;font-size:12px}
 .prpanel{background:rgba(0,0,0,.2);border-radius:12px;padding:10px 12px;margin:2px 0 8px;animation:rise .25s both}
 .prpanel.hide{display:none}
 .prrow{display:grid;grid-template-columns:32px 1fr;align-items:center;gap:8px;margin:0 0 4px}.prrow small{opacity:.8}.prrow input[type=range]{width:100%;min-width:0}
@@ -335,6 +361,7 @@ input[type=number]{user-select:text;-webkit-user-select:text;width:100%;min-heig
     <button class="ghost decob" id="decobtn">🎨 꾸미기</button>
     <button class="mini wide autob" id="radbtn" aria-pressed="false" data-tip="원형 모드: 레인이 다 사라지고 노트가 4방향에서 가운데 원으로 날아옴. 켜면 곡 전체를 원형 모드로 플레이. 난이도랑 상관없이 켜고 끌 수 있고, 켜면 셔플·합체·중력 반전은 안 나옴">⭕ 원형 모드 (곡 전체) <b id="radv">꺼짐</b></button>
     <button class="mini wide autob" id="autobtn" aria-pressed="false" data-tip="오토 플레이: 게임이 알아서 전부 쳐줌. 판정은 AUTO로 뜨고 기록은 저장 안 됨">🤖 오토 플레이 <b id="autov">꺼짐</b></button>
+    <details class="gguide"><summary>🌌 등급 안내</summary><div id="gguide"></div></details>
     <button class="mini wide autob" id="prbtn" aria-pressed="false" data-tip="연습 모드: 원하는 구간만 골라서 느린 속도로 연습. 연습한 판은 기록이랑 온라인 랭킹에 안 올라감">🔁 연습 모드 <b id="prv">꺼짐</b></button>
     <div class="prpanel hide" id="prpanel">
      <p class="optlbl">연습 구간 <b id="prlbl">0:00 ~ 0:00</b></p>
@@ -1063,7 +1090,10 @@ let cur=preview,lo=0,stats,combo=0,score=0,state='menu',lastJudge=null;
 let flash=[-9,-9,-9,-9],held=[0,0,0,0],speed='mid',off=0,bestD={},rankD={},demoLv={},AUTO=false,cdT=null;
 // 연습 모드: PR은 메뉴 설정, PRA는 지금 판에 쓰는 값. SEG0=startAt 순간의 곡 시각, RATE=배속
 let PR={on:false,a:0,b:0,r:.75,loop:true,key:''},PRA=null,PRN=1,SEG0=0,RATE=1,SYNC={p:'spk',v:{spk:0,bt:null}};
-const RO={D:1,C:2,B:3,A:4,S:5,SS:6},noPause=()=>!!(typeof RB!=='undefined'&&RB&&BT&&BT.kind==='room');
+const RO={D:1,C:2,B:3,A:4,S:5,SS:6},
+ GN={SS:'SUPERNOVA',S:'NOVA',A:'STAR',B:'COMET',C:'METEOR',D:'DUST'}, // 등급 이름: 저장값(SS~D)은 그대로, 화면에만 우주 이름
+ GDESC={SS:'초신성 · 정확도 98% 이상',S:'신성 · 정확도 95% 이상',A:'별 · 정확도 90% 이상',B:'혜성 · 정확도 80% 이상',C:'유성 · 정확도 70% 이상',D:'우주 먼지 · 정확도 70% 미만'},
+ gName=r=>GN[r]||r||'',noPause=()=>!!(typeof RB!=='undefined'&&RB&&BT&&BT.kind==='room');
 /* 플레이어(이 기기 안 로그인): 이름별로 기록 따로. 기본 플레이어 '나'는 원래 기록 그대로 씀 */
 let PL={list:[{id:'me',name:''}],cur:'me'},BDM={},BT=null,curHash='';
 let ac,master,lead,nbuf,startAt=0,nextStep=0,frozen=0;
@@ -1488,7 +1518,7 @@ function finish(){
   if(tot&&(RO[rk]||0)>(RO[o.br||o.rank]||0))o.br=rk;
   RB[k]=o;shown=o.score;persist(my);
  }
- $('rk').textContent=AUTO?'AUTO':rk;
+ $('rk').innerHTML=AUTO?'AUTO':`<div class="gwrap">${gIcon(rk,104)}<b class="gname g${rk}">${gName(rk)}</b><span class="gdesc">${GDESC[rk]||''}</span></div>`;
  const fin=score,t0=performance.now();$('rsc').textContent='0';
  (function cu(){const p=Math.min(1,(performance.now()-t0)/900),e=1-(1-p)**3;$('rsc').textContent=Math.round(fin*e).toLocaleString()+(p>=1&&nb?'  신기록!':'');if(p<1&&state==='result')requestAnimationFrame(cu)})();
  $('rst').innerHTML=[['정확도',acc.toFixed(1)+'%'],['모디파이어 배율','×'+MUL.toFixed(2)],['최대 콤보',stats.mc],['PERFECT',stats.p],['GREAT',stats.gr],['GOOD',stats.g],['BAD',stats.b],['MISS',stats.m],[cur.custom?'이 곡 최고 기록':'최고 기록',shown.toLocaleString()]].concat(plays?[['이 곡 플레이',plays+'판']]:[]).concat(PRA?[['연습 모드',`${RATE}배 · 기록 저장 안 됨`]]:AUTO?[['오토 플레이','기록 저장 안 됨']]:[]).map(([a,b])=>`<div><small>${a}</small><b>${b}</b></div>`).join('');
@@ -1698,10 +1728,23 @@ function renderRecents(){
  marq();
 }
 // 곡별 최고 등급 배지: [[난이도, 등급], ...] 중 제일 좋은 것 (같으면 더 어려운 난이도)
+/* 등급 아이콘: 직접 그린 SVG. 위 등급일수록 빛(후광)이 세짐 */
+function gIcon(r,px=48){
+ const S=(b)=>`<svg class="gic g${r}" width="${px}" height="${px}" viewBox="0 0 64 64" aria-hidden="true">${b}</svg>`;
+ if(r==='SS'){let rays='';for(let i=0;i<12;i++){const a=i*Math.PI/6,l=i%2?27:31,w=.13,p=(ang,rr)=>`${(32+Math.cos(ang)*rr).toFixed(1)},${(32+Math.sin(ang)*rr).toFixed(1)}`;rays+=`<polygon points="${p(a-w,9)} ${p(a,l)} ${p(a+w,9)}" fill="${i%2?'#ff8ac8':'#ffe680'}"/>`}
+  return S(`<circle cx="32" cy="32" r="31" fill="#ff5fa8" opacity=".16"/><circle cx="32" cy="32" r="24" fill="#ffb347" opacity=".28"/>${rays}<circle cx="32" cy="32" r="19" fill="none" stroke="#ffe14d" stroke-width="2" opacity=".75"/><circle cx="32" cy="32" r="12" fill="#ffd36b"/><circle cx="32" cy="32" r="8" fill="#fff7d1"/><circle cx="32" cy="32" r="4" fill="#fff"/>`)}
+ if(r==='S')return S(`<circle cx="32" cy="32" r="26" fill="#c9b8ff" opacity=".2"/><circle cx="32" cy="32" r="17" fill="#ff9ad5" opacity=".22"/><path d="M32 4 L36.5 27.5 L60 32 L36.5 36.5 L32 60 L27.5 36.5 L4 32 L27.5 27.5 Z" fill="#fff4c4"/><path d="M32 16 L34.5 29.5 L48 32 L34.5 34.5 L32 48 L29.5 34.5 L16 32 L29.5 29.5 Z" fill="#ffc6ea" transform="rotate(45 32 32)"/><circle cx="32" cy="32" r="5" fill="#fff"/>`);
+ if(r==='A')return S(`<circle cx="32" cy="33" r="22" fill="#ffe14d" opacity=".16"/><polygon points="32,9 38.2,24.6 55,25.8 42.1,36.5 46.1,52.8 32,43.9 17.9,52.8 21.9,36.5 9,25.8 25.8,24.6" fill="#ffe14d" stroke="#ffae00" stroke-width="2.5" stroke-linejoin="round"/><circle cx="26.5" cy="27" r="3" fill="#fff8c9"/><path d="M52 8 l1.5 4 4 1.5 -4 1.5 -1.5 4 -1.5 -4 -4 -1.5 4 -1.5z" fill="#fff6b0"/>`);
+ if(r==='B')return S(`<path d="M37 15 L4 58 L47 29 Z" fill="#5ff0ff" opacity=".28"/><path d="M39 19 L13 52 L45 27 Z" fill="#9af6ff" opacity=".5"/><circle cx="44" cy="21" r="13" fill="#5ff0ff" opacity=".22"/><circle cx="44" cy="21" r="9" fill="#d9fbff"/><circle cx="45" cy="20" r="4.5" fill="#fff"/>`);
+ if(r==='C')return S(`<path d="M31 35 L5 59 L37 42 Z" fill="#ff8a3d" opacity=".45"/><path d="M33 37 L15 53 L37 41 Z" fill="#ffc24d" opacity=".6"/><polygon points="30,22 37,12 50,13 57,23 53,36 41,41 31,34" fill="#8a5a44" stroke="#c9875f" stroke-width="2" stroke-linejoin="round"/><circle cx="44" cy="22" r="4" fill="#6b4434"/><circle cx="38" cy="32" r="2.5" fill="#6b4434"/><circle cx="50" cy="30" r="2" fill="#6b4434"/>`);
+ return S(`<g fill="#9a93b8"><circle cx="20" cy="24" r="3.5" opacity=".7"/><circle cx="33" cy="18" r="2.5" opacity=".5"/><circle cx="44" cy="27" r="4" opacity=".65"/><circle cx="27" cy="36" r="5" opacity=".55"/><circle cx="41" cy="42" r="3" opacity=".6"/><circle cx="16" cy="42" r="2" opacity=".45"/><circle cx="51" cy="39" r="2" opacity=".4"/><circle cx="31" cy="50" r="2.5" opacity=".5"/></g><path d="M12 33 q10 -8 20 0 t20 0" fill="none" stroke="#9a93b8" stroke-width="2" opacity=".35" stroke-linecap="round"/>`);
+}
+function paintGuide(){try{$('gguide').innerHTML=['SS','S','A','B','C','D'].map(r=>`<div>${gIcon(r,40)}<span><b class="gname g${r}" style="font-size:16px">${GN[r]}</b><small>${GDESC[r]}</small></span></div>`).join('')}catch(e){}}
+paintGuide();
 function grB(L){
  const DO=['easy','normal','hard','extreme','master'];let b=null;
  for(const [d,r] of L)if(RO[r]&&(!b||RO[r]>RO[b[1]]||(RO[r]===RO[b[1]]&&DO.indexOf(d)>DO.indexOf(b[0]))))b=[d,r];
- return b?`<span class="rgr g${b[1]}" title="최고 등급 ${b[1]} (${DN[b[0]]||''})">${b[1]}<small>${DN[b[0]]||''}</small></span>`:'';
+ return b?`<span class="rgr g${b[1]}" title="최고 등급 ${gName(b[1])} (${DN[b[0]]||''})">${gIcon(b[1],30)}<b>${gName(b[1])}</b><small>${DN[b[0]]||''}</small></span>`:'';
 }
 // 긴 제목은 노래 플레이어처럼 옆으로 흐르게
 let mqT=0;
@@ -1716,7 +1759,7 @@ addEventListener('resize',()=>{clearTimeout(mqT);mqT=setTimeout(marq,200)});
 function showRec(){
  if(!my){$('myrec').textContent='';return}
  const o=my.rec&&(recB(my.rec)||{})[rawKey(my)];
- $('myrec').textContent=o&&o.score?`${DN[my.diff]} 최고 기록: ${o.rank} · ${o.score.toLocaleString()}점 · 콤보 ${o.combo} · 정확도 ${o.acc}% · ${o.plays}판`:`${DN[my.diff]} 기록 없음. 한 판 하면 여기 저장돼`;
+ $('myrec').textContent=o&&o.score?`${DN[my.diff]} 최고 기록: ${gName(o.rank)} · ${o.score.toLocaleString()}점 · 콤보 ${o.combo} · 정확도 ${o.acc}% · ${o.plays}판`:`${DN[my.diff]} 기록 없음. 한 판 하면 여기 저장돼`;
 }
 $('rlist').addEventListener('click',async e=>{
  const b=e.target.closest('button');if(!b)return;
@@ -2202,7 +2245,7 @@ const rbRows=()=>Object.entries(RB.pl).filter(([,p])=>p.round===RB.round).map(([
 function rbResultPaint(){
  const box=$('btres'),rs=rbRows(),all=rs.length&&rs.every(p=>p.done),top=rs[0],tie=rs.length>1&&rs[1].score===top.score;
  box.classList.remove('hide');
- box.innerHTML=(all?`<div class="win">${tie?'🤝 무승부!':`👑 ${escH(top.name)} 승리!`}</div>`:'<div class="olhead">⏳ 다른 사람 끝나길 기다리는 중</div>')+rs.map((p,i)=>`${i+1}등 ${escH(p.name)} <b>${(p.score||0).toLocaleString()}</b>점`+(p.done?` · ${escH(p.rank||'')} · ${p.acc}%`:' · 플레이 중')).join('<br>');
+ box.innerHTML=(all?`<div class="win">${tie?'🤝 무승부!':`👑 ${escH(top.name)} 승리!`}</div>`:'<div class="olhead">⏳ 다른 사람 끝나길 기다리는 중</div>')+rs.map((p,i)=>`${i+1}등 ${escH(p.name)} <b>${(p.score||0).toLocaleString()}</b>점`+(p.done?` · ${escH(gName(p.rank))} · ${p.acc}%`:' · 플레이 중')).join('<br>');
  const ag=$('again');if(RB.host){ag.textContent='다시 대결 (다 같이 시작)';ag.disabled=false}else{ag.textContent='방장이 다시 시작하면 같이 시작';ag.disabled=true}
 }
 function btResult(rk,acc,au){
@@ -2307,7 +2350,7 @@ const songFp=()=>mode==='custom'&&my&&my.rec?'s'+(my.rec.size||0).toString(36)+'
 const chartKey=ch=>{const sp=mode==='custom'&&my?(isShared(my)?'sh'+my.rec.shared.id:''):'demo';return sp?`${sp}_${ch.diff||diff}`.replace(/[^A-Za-z0-9_-]/g,'').slice(0,100):''}; // 모디파이어가 달라도 같은 랭킹 (배율 반영 점수로 비교)
 const chartTitle=ch=>((mode==='custom'&&my?my.name:'데모 비트')+' · '+DN[ch.diff||diff]).slice(0,120);
 async function olTop(id,n){const F=FBS.F,s=await F.getDocs(F.query(F.collection(FBS.db,'charts',id,'runs'),F.orderBy('score','desc'),F.limit(n)));return s.docs.map(d=>({uid:d.id,...d.data()}))}
-const olRows=rs=>rs.length?rs.map((x,i)=>`<div class="olrow${OL.user&&x.uid===OL.user.uid?' me':''}"><span>${i+1}</span><b>${escH(x.name||'?')}</b><em>${(x.score||0).toLocaleString()}</em><small>${escH(x.rank||'')} · ${x.acc}%${x.mul?' · ×'+Number(x.mul).toFixed(2):''}</small></div>`).join(''):'<p class="info">아직 기록이 없어. 첫 번째로 올려봐!</p>';
+const olRows=rs=>rs.length?rs.map((x,i)=>`<div class="olrow${OL.user&&x.uid===OL.user.uid?' me':''}"><span>${i+1}</span><b>${escH(x.name||'?')}</b><em>${(x.score||0).toLocaleString()}</em><small>${GN[x.rank]?gIcon(x.rank,16):''}${escH(gName(x.rank))} · ${x.acc}%${x.mul?' · ×'+Number(x.mul).toFixed(2):''}</small></div>`).join(''):'<p class="info">아직 기록이 없어. 첫 번째로 올려봐!</p>';
 async function olUpload(rk,acc){
  const box=$('olres');box.classList.remove('hide');
  if(!curKey){box.innerHTML='<small>🏆 개인 채보라 온라인 랭킹은 없어. 🌐 온라인에 채보 공유를 하면 랭킹이 생겨</small>';return}

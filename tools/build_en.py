@@ -214,8 +214,7 @@ T = [
 
 ("${r.pin?'고정 풀기':'고정하기'}", "${r.pin?'unpin':'pin'}"),
 ('${esc(r.name)} 목록에서 지우기', 'Remove ${esc(r.name)} from list'),
-("`${DN[my.diff]} 최고 기록: ${o.rank} · ${o.score.toLocaleString()}점 · 콤보 ${o.combo} · 정확도 ${o.acc}% · ${o.plays}판`:`${DN[my.diff]} 기록 없음. 한 판 하면 여기 저장돼`",
- "`${DN[my.diff]} best: ${o.rank} · ${o.score.toLocaleString()} pts · combo ${o.combo} · accuracy ${o.acc}% · ${o.plays} play${o.plays===1?'':'s'}`:`No ${DN[my.diff]} record yet. Play once and it's saved here`"),
+
 ("$('anal').textContent='데모 비트로 돌아왔어'", "$('anal').textContent='Back to the demo beat'"),
 ("st.textContent='저장된 노래 여는 중';", "st.textContent='Opening saved song';"),
 ("st.textContent='저장된 채보 그대로 불러왔어. 시작 누르면 플레이!';", "st.textContent='Loaded the saved chart as is. Press Start to play!';"),
@@ -476,7 +475,7 @@ T = [
 ("$('again').textContent='다시 하기';$('again').disabled=false;return r}", "$('again').textContent='Play again';$('again').disabled=false;return r}"),
 ("$('btmsg').textContent='방장이 방을 닫았어'", "$('btmsg').textContent='The host closed the room'"),
 ("$('turnsub').textContent=`⚔️ 실시간 대결 · 방 ${RB.code}`", "$('turnsub').textContent=`⚔️ Live battle · room ${RB.code}`"),
-('(all?`<div class="win">${tie?\'🤝 무승부!\':`👑 ${escH(top.name)} 승리!`}</div>`:\'<div class="olhead">⏳ 다른 사람 끝나길 기다리는 중</div>\')+rs.map((p,i)=>`${i+1}등 ${escH(p.name)} <b>${(p.score||0).toLocaleString()}</b>점`+(p.done?` · ${escH(p.rank||\'\')} · ${p.acc}%`:\' · 플레이 중\'))', '(all?`<div class="win">${tie?\'🤝 Draw!\':`👑 ${escH(top.name)} wins!`}</div>`:\'<div class="olhead">⏳ Waiting for the others to finish</div>\')+rs.map((p,i)=>`#${i+1} ${escH(p.name)} <b>${(p.score||0).toLocaleString()}</b> pts`+(p.done?` · ${escH(p.rank||\'\')} · ${p.acc}%`:\' · playing\'))'),
+
 ("ag.textContent='다시 대결 (다 같이 시작)'", "ag.textContent='Battle again (everyone starts)'"),
 ("ag.textContent='방장이 다시 시작하면 같이 시작'", "ag.textContent='Starts when the host restarts'"),
 ("$('btres').classList.add('hide');$('again').textContent='다시 하기';$('again').disabled=false;return}", "$('btres').classList.add('hide');$('again').textContent='Play again';$('again').disabled=false;return}"),
@@ -541,7 +540,7 @@ T = [
 ('// 실시간 대결 중엔 일시정지 없음', '// no pausing in a live battle'),
 ('// 3초 세고 다시 시작', '// count 3 seconds, then go on'),
 ('// 곡별 최고 등급 배지: [[난이도, 등급], ...] 중 제일 좋은 것 (같으면 더 어려운 난이도)', '// best grade badge per song: best of [[difficulty, grade], ...] (ties go to the harder one)'),
-('title="최고 등급 ${b[1]} (', 'title="Best grade ${b[1]} ('),
+
 ('// 긴 제목은 노래 플레이어처럼 옆으로 흐르게', '// long titles scroll sideways like a music player'),
 (".concat(PRA?[['연습 모드',`${RATE}배 · 기록 저장 안 됨`]]:AUTO?[['오토 플레이','기록 저장 안 됨']]:[])", ".concat(PRA?[['Practice',`${RATE}× · records not saved`]]:AUTO?[['Autoplay','records not saved']]:[])"),
 ("[['정확도',acc.toFixed(1)+'%'],['모디파이어 배율','×'+MUL.toFixed(2)],['최대 콤보',stats.mc],['PERFECT',stats.p],['GREAT',stats.gr],['GOOD',stats.g],['BAD',stats.b],['MISS',stats.m],[cur.custom?'이 곡 최고 기록':'최고 기록',shown.toLocaleString()]].concat(plays?[['이 곡 플레이',plays+'판']]:[])", "[['Accuracy',acc.toFixed(1)+'%'],['Modifier multiplier','×'+MUL.toFixed(2)],['Max combo',stats.mc],['PERFECT',stats.p],['GREAT',stats.gr],['GOOD',stats.g],['BAD',stats.b],['MISS',stats.m],[cur.custom?'Best on this song':'Best',shown.toLocaleString()]].concat(plays?[['Plays on this song',plays]]:[])"),
@@ -580,6 +579,13 @@ T = [
 ('/* 연습 모드 패널 */', '/* practice panel */'),
 ("$('prv').textContent=PR.on?`켜짐 · ${PR.r}배`:'꺼짐';", "$('prv').textContent=PR.on?`on · ${PR.r}×`:'off';"),
 ("$('prlv').textContent=PR.loop?'켜짐':'꺼짐';", "$('prlv').textContent=PR.loop?'on':'off';"),
+('(all?`<div class="win">${tie?\'🤝 무승부!\':`👑 ${escH(top.name)} 승리!`}</div>`:\'<div class="olhead">⏳ 다른 사람 끝나길 기다리는 중</div>\')+rs.map((p,i)=>`${i+1}등 ${escH(p.name)} <b>${(p.score||0).toLocaleString()}</b>점`+(p.done?` · ${escH(gName(p.rank))} · ${p.acc}%`:\' · 플레이 중\'))', '(all?`<div class="win">${tie?\'🤝 Draw!\':`👑 ${escH(top.name)} wins!`}</div>`:\'<div class="olhead">⏳ Waiting for the others to finish</div>\')+rs.map((p,i)=>`#${i+1} ${escH(p.name)} <b>${(p.score||0).toLocaleString()}</b> pts`+(p.done?` · ${escH(gName(p.rank))} · ${p.acc}%`:\' · playing\'))'),
+('`${DN[my.diff]} 최고 기록: ${gName(o.rank)} · ${o.score.toLocaleString()}점 · 콤보 ${o.combo} · 정확도 ${o.acc}% · ${o.plays}판`:`${DN[my.diff]} 기록 없음. 한 판 하면 여기 저장돼`', "`${DN[my.diff]} best: ${gName(o.rank)} · ${o.score.toLocaleString()} pts · combo ${o.combo} · accuracy ${o.acc}% · ${o.plays} play${o.plays===1?'':'s'}`:`No ${DN[my.diff]} record yet. Play once and it's saved here`"),
+('title="최고 등급 ${gName(b[1])} (', 'title="Best grade ${gName(b[1])} ('),
+("GDESC={SS:'초신성 · 정확도 98% 이상',S:'신성 · 정확도 95% 이상',A:'별 · 정확도 90% 이상',B:'혜성 · 정확도 80% 이상',C:'유성 · 정확도 70% 이상',D:'우주 먼지 · 정확도 70% 미만'}", "GDESC={SS:'accuracy 98% or more',S:'accuracy 95% or more',A:'accuracy 90% or more',B:'accuracy 80% or more',C:'accuracy 70% or more',D:'accuracy under 70%'}"),
+('// 등급 이름: 저장값(SS~D)은 그대로, 화면에만 우주 이름', '// grade names: stored codes (SS to D) stay, only the screen shows the space names'),
+('/* 등급 아이콘: 직접 그린 SVG. 위 등급일수록 빛(후광)이 세짐 */', '/* grade icons: hand-drawn SVG, higher grades glow more */'),
+('<summary>🌌 등급 안내</summary>', '<summary>🌌 Grades</summary>'),
 # leftovers
 ('// 저장 공간 아끼려고 줄여서 JPG로 보관 (사진은 이 기기 밖으로 안 나감)', '// downscaled to JPG to save space (photos never leave this device)'),
 
