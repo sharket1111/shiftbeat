@@ -12,7 +12,7 @@ T = [
 ('🤖 오토 플레이 <b id="autov">꺼짐</b>', '🤖 Autoplay <b id="autov">off</b>'),
 ('오토 플레이: 게임이 알아서 전부 쳐줌. 판정은 AUTO로 뜨고 기록은 저장 안 됨', 'Autoplay: the game hits every note for you. Judgments show AUTO and records are not saved'),
 ("$('autov').textContent=AUTO?'켜짐':'꺼짐';", "$('autov').textContent=AUTO?'on':'off';"),
-(".concat(au?[['오토 플레이','기록 저장 안 됨']]:[])", ".concat(au?[['Autoplay','records not saved']]:[])"),
+
 ('// 오토 플레이: 노트 시각이 되면 대신 눌러줌 (롱노트는 끝까지 누르고 있다가 뗌)', '// autoplay: presses each note on time for you (holds are held to the end)'),
 ('SHIFTBEAT: 브라우저에서 바로 하는 4키 리듬게임 프로토타입. D F J K 키나 화면 터치로 떨어지는 노트를 판정선에서 치고, 곡 중간에 레인 셔플, 메아리 노트, 레인 합체, 중력 반전 기믹이 나온다. 코발트 블루 바탕에 주황, 노랑, 하늘, 분홍 레인. 리듬게임, 노트 게임, 건반 게임.',
  'SHIFTBEAT: a 4-key rhythm game that runs in the browser. Hit falling notes at the judgment line with D F J K or by touch, while lane shuffles, echo notes, lane merges and gravity flips change the board mid-song. Cobalt blue background with orange, yellow, cyan and pink lanes. Rhythm game, note game.'),
@@ -54,7 +54,7 @@ T = [
 ('<p class="optlbl">노트 속도</p>', '<p class="optlbl">Note speed</p>'),
 ('<button data-v="slow">느림</button><button data-v="mid">보통</button><button data-v="fast">빠름</button>', '<button data-v="slow">Slow</button><button data-v="mid">Normal</button><button data-v="fast">Fast</button>'),
 ('<label for="off">싱크 <b id="offv">0</b>ms<br><small>늦게 오면 −쪽</small></label>', '<label for="off">Sync <b id="offv">0</b>ms<br><small>notes late? go −</small></label>'),
-('탭으로 싱크 자동 맞추기', 'Auto-sync by tapping'),
+
 ('🎨 꾸미기', '🎨 Customize'),
 ('<button class="big" id="go">시작</button>', '<button class="big" id="go">Start</button>'),
 ('PC: <span id="keyhint">D F J K</span> · 폰: 레인 터치 · Esc 일시정지<br>데모 <span id="bestd">보통</span> 최고 기록 <b id="bestv">-</b>', 'PC: <span id="keyhint">D F J K</span> · Phone: tap lanes · Esc pauses<br>Demo <span id="bestd">Normal</span> best <b id="bestv">-</b>'),
@@ -87,10 +87,10 @@ T = [
 ('<label for="bgd">배경 어둡게 <b id="bgdv">40</b>%</label>', '<label for="bgd">Darken background <b id="bgdv">40</b>%</label>'),
 ('<label for="jl">판정선 높이 <b id="jlv">84</b>%<br><small>중력 반전 때는 위아래 반대로</small></label>', '<label for="jl">Judgment line height <b id="jlv">84</b>%<br><small>flipped during gravity flip</small></label>'),
 ('<button class="big" id="decodone">다 했어</button>', '<button class="big" id="decodone">Done</button>'),
-('<h1 style="font-size:44px">싱크 맞추기</h1>', '<h1 style="font-size:44px">Sync</h1>'),
+
 ('딸깍 소리에 맞춰서 화면 아무 데나 탭하거나 아무 키나 눌러. 처음 4번은 박자 익히기, 그다음 8번 치면 끝', 'Tap anywhere or press any key on each click. The first 4 are warm-up, then 8 more and you\'re done'),
 ('<div class="rank" id="cbig">준비</div>', '<div class="rank" id="cbig">Ready</div>'),
-('<button class="ghost" id="ccancel">취소</button>', '<button class="ghost" id="ccancel">Cancel</button>'),
+
 ('<h1>일시정지</h1>', '<h1>Paused</h1>'),
 ('<button class="big" id="resume">계속하기</button>', '<button class="big" id="resume">Resume</button>'),
 ('<button class="ghost" id="restart">처음부터</button>', '<button class="ghost" id="restart">Restart</button>'),
@@ -239,10 +239,10 @@ T = [
 ("$('bgpinfo').textContent='이 사진은 못 읽었어. 다른 사진으로 해봐'", "$('bgpinfo').textContent='Couldn\\'t read this photo. Try another one'"),
 ('/* 모디파이어 설명: 마우스는 올리면, 폰은 꾹 누르면(0.45초) 말풍선. 꾹 누른 뒤엔 켜기/끄기 안 바뀜 */', '/* Modifier tooltips: hover with a mouse, long-press (0.45 s) on a phone. A long-press does not toggle */'),
 
-('/* 탭으로 싱크 자동 맞추기: 0.6초마다 딸깍, 실제로 들린 시각과 탭한 시각 차이의 중간값을 싱크로 씀 */', '/* Auto-sync by tapping: a click every 0.6 s; the median of (tap time - heard time) becomes the sync */'),
-("$('cbig').textContent='듣는 중';$('cmsg').textContent='딸깍 소리에 맞춰서 화면 아무 데나 탭하거나 아무 키나 눌러. 처음 4번은 박자 익히기, 그다음 8번 치면 끝';", "$('cbig').textContent='Listening';$('cmsg').textContent='Tap anywhere or press any key on each click. The first 4 are warm-up, then 8 more and you\\'re done';"),
+
+
 ("$('cmsg').textContent='탭이 너무 적었어. 다시 해봐';$('cbig').textContent='실패';", "$('cmsg').textContent='Too few taps. Try again';$('cbig').textContent='Failed';"),
-("$('cmsg').textContent='이걸로 맞춤! 플레이해보고 아직 어긋나면 슬라이더로 조금씩 바꿔봐';", "$('cmsg').textContent='Synced! If it still feels off after playing, nudge the slider';"),
+
 ('/* BPM 직접 고치기 팝업 */', '/* Edit BPM popup */'),
 ("${i?'구간 '+(i+1)+' 시작(초)':'첫 박(초)'}", "${i?'Section '+(i+1)+' start (s)':'First beat (s)'}"),
 ('aria-label="구간 ${i+1} 들어보기"', 'aria-label="Listen to section ${i+1}"'),
@@ -351,7 +351,7 @@ T = [
 
 
 (' // 5번째 = 플릭 키', ' // 5th = flick key'),
-(' // FLW: 플릭 노트 쓸어올릴 시간', ' // FLW: time to swipe a flick note'),
+
 ('// 같은 곡·같은 시점이면 어느 기기에서든 똑같이 섞이도록 시각으로 시드', '// seeded by time so the same song shuffles the same way on every device'),
 (' // 원래 레인: 위쪽에선 여기로 내려오다가 중간에 바뀐 레인으로 미끄러짐', ' // original lane: notes fall here up top, then slide into the shuffled lane midway'),
 (' // 플릭은 한 레인 단타만', ' // flicks are single-lane taps only'),
@@ -526,7 +526,7 @@ T = [
 ("m.textContent='채보를 못 받았어. 다시 해봐'", "m.textContent='Could not get the chart. Try again'"),
 ("m.textContent='공유를 지웠어'", "m.textContent='Deleted the shared chart'"),
 ("m.textContent='못 지웠어. 다시 해봐'", "m.textContent='Could not delete it. Try again'"),
-("[['정확도',acc.toFixed(1)+'%'],['모디파이어 배율','×'+MUL.toFixed(2)],['최대 콤보',stats.mc],['PERFECT',stats.p],['GOOD',stats.g],['MISS',stats.m],[cur.custom?'이 곡 최고 기록':'최고 기록',shown.toLocaleString()]].concat(plays?[['이 곡 플레이',plays+'판']]:[])", "[['Accuracy',acc.toFixed(1)+'%'],['Modifier multiplier','×'+MUL.toFixed(2)],['Max combo',stats.mc],['PERFECT',stats.p],['GOOD',stats.g],['MISS',stats.m],[cur.custom?'Best on this song':'Best',shown.toLocaleString()]].concat(plays?[['Plays on this song',plays]]:[])"),
+
 ('<p class="optlbl">모디파이어 <small id="gmhint">(눌러서 켜기/끄기)</small><small id="gmmul" class="gmmul"></small></p>', '<p class="optlbl">Modifiers <small id="gmhint">(tap to turn on/off)</small><small id="gmmul" class="gmmul"></small></p>'),
 ('/* 모디파이어는 어느 난이도에서나 켜고 끌 수 있음 (익스트림·마스터는 고를 때 전부 켜진 채로 시작). 켤수록 점수 배율이 붙음 */', '/* Modifiers can be toggled at any difficulty (Extreme and Master start with all of them on). Each one adds to the score multiplier */'),
 ("$('gmmul').textContent=' · 점수 ×'+mulNow().toFixed(2);", "$('gmmul').textContent=' · score ×'+mulNow().toFixed(2);"),
@@ -543,6 +543,43 @@ T = [
 ('// 곡별 최고 등급 배지: [[난이도, 등급], ...] 중 제일 좋은 것 (같으면 더 어려운 난이도)', '// best grade badge per song: best of [[difficulty, grade], ...] (ties go to the harder one)'),
 ('title="최고 등급 ${b[1]} (', 'title="Best grade ${b[1]} ('),
 ('// 긴 제목은 노래 플레이어처럼 옆으로 흐르게', '// long titles scroll sideways like a music player'),
+(".concat(PRA?[['연습 모드',`${RATE}배 · 기록 저장 안 됨`]]:AUTO?[['오토 플레이','기록 저장 안 됨']]:[])", ".concat(PRA?[['Practice',`${RATE}× · records not saved`]]:AUTO?[['Autoplay','records not saved']]:[])"),
+("[['정확도',acc.toFixed(1)+'%'],['모디파이어 배율','×'+MUL.toFixed(2)],['최대 콤보',stats.mc],['PERFECT',stats.p],['GREAT',stats.gr],['GOOD',stats.g],['BAD',stats.b],['MISS',stats.m],[cur.custom?'이 곡 최고 기록':'최고 기록',shown.toLocaleString()]].concat(plays?[['이 곡 플레이',plays+'판']]:[])", "[['Accuracy',acc.toFixed(1)+'%'],['Modifier multiplier','×'+MUL.toFixed(2)],['Max combo',stats.mc],['PERFECT',stats.p],['GREAT',stats.gr],['GOOD',stats.g],['BAD',stats.b],['MISS',stats.m],[cur.custom?'Best on this song':'Best',shown.toLocaleString()]].concat(plays?[['Plays on this song',plays]]:[])"),
+('<button data-p="spk">🔊 스피커</button><button data-p="bt">🎧 이어폰</button>', '<button data-p="spk">🔊 Speaker</button><button data-p="bt">🎧 Earphones</button>'),
+('🎯 싱크 맞추기 화면', '🎯 Sync screen'),
+('data-tip="연습 모드: 원하는 구간만 골라서 느린 속도로 연습. 연습한 판은 기록이랑 온라인 랭킹에 안 올라감">🔁 연습 모드 <b id="prv">꺼짐</b>', 'data-tip="Practice: pick just the part you want and play it slower. Practice runs don\'t count for records or the online ranking">🔁 Practice <b id="prv">off</b>'),
+('<p class="optlbl">연습 구간 <b id="prlbl">', '<p class="optlbl">Practice part <b id="prlbl">'),
+('<small>시작</small><input type="range" id="pra" min="0" max="60" step="0.5" value="0" aria-label="연습 구간 시작">', '<small>From</small><input type="range" id="pra" min="0" max="60" step="0.5" value="0" aria-label="Practice part start">'),
+('<small>끝</small><input type="range" id="prb" min="0" max="60" step="0.5" value="60" aria-label="연습 구간 끝">', '<small>To</small><input type="range" id="prb" min="0" max="60" step="0.5" value="60" aria-label="Practice part end">'),
+('<p class="optlbl">속도</p>\n     <div class="seg full" id="prr"><button data-v="0.5">0.5배</button><button data-v="0.75">0.75배</button><button data-v="1">1배</button></div>', '<p class="optlbl">Speed</p>\n     <div class="seg full" id="prr"><button data-v="0.5">0.5×</button><button data-v="0.75">0.75×</button><button data-v="1">1×</button></div>'),
+('🔁 끝나면 구간 처음부터 반복 <b id="prlv">켜짐</b>', '🔁 Loop the part when it ends <b id="prlv">on</b>'),
+('<h1 style="font-size:40px">싱크 맞추기</h1>', '<h1 style="font-size:40px">Sync</h1>'),
+('<p class="sub" id="cmsg">지금 쓰는 소리(스피커나 이어폰)를 고르고 시작 눌러</p>', '<p class="sub" id="cmsg">Pick what you\'re listening on (speaker or earphones) and press Start</p>'),
+('<span class="cl">빨리</span><span class="cr">늦게</span>', '<span class="cl">early</span><span class="cr">late</span>'),
+('aria-label="싱크 확인 화면: 노트가 판정선에 닿을 때 딸깍 소리가 나면 맞은 거야"', 'aria-label="Sync check: you\'re synced when the click plays as the note touches the line"'),
+('<button class="big" id="calgo">시작</button><button class="ghost" id="ccancel">닫기</button>', '<button class="big" id="calgo">Start</button><button class="ghost" id="ccancel">Close</button>'),
+('// 판정 범위(초): PERFECT·GREAT·GOOD·BAD, 그 밖은 MISS. FLW: 플릭 노트 쓸어올릴 시간', '// judgment windows (s): PERFECT, GREAT, GOOD, BAD, anything later is MISS. FLW: time to swipe a flick note'),
+('// 판정별 점수, 정확도 비중', '// points per judgment, accuracy weight'),
+('// 연습 모드: PR은 메뉴 설정, PRA는 지금 판에 쓰는 값. SEG0=startAt 순간의 곡 시각, RATE=배속', '// practice: PR = menu settings, PRA = values for this run. SEG0 = song time at startAt, RATE = speed'),
+('// BAD: 쳤지만 콤보는 끊김', '// BAD: hit, but the combo breaks'),
+('// 연습 모드 반복이면 구간 처음부터', '// practice loop: back to the start of the part'),
+('g.fillText(`연습 ${RATE}배 · ${PRN}회차`', 'g.fillText(`Practice ${RATE}× · round ${PRN}`'),
+("g.fillText(PRN>1?`${PRN}회차`:'연습 시작'", "g.fillText(PRN>1?`Round ${PRN}`:'Practice'"),
+('/* 싱크 맞추기 화면\n   1) 탭: 0.6초마다 딸깍, 실제로 들린 시각과 탭한 시각 차이의 중간값을 싱크로 씀\n   2) 확인: 노트가 판정선에 닿을 때 딸깍이 나는지 눈으로 보면서 ±5ms씩 미세 조정\n   스피커/이어폰 싱크는 따로 저장 */', '/* Sync screen\n   1) tap: a click every 0.6 s; the median of (tap time - heard time) becomes the sync\n   2) check: watch notes hit the line on each click and fine-tune by ±5 ms\n   speaker and earphone sync are saved separately */'),
+("$('cbig').textContent='준비';$('cstat').textContent='';", "$('cbig').textContent='Ready';$('cstat').textContent='';"),
+("'지금 쓰는 소리(스피커나 이어폰)를 고르고 시작 눌러. 블루투스 이어폰은 딜레이가 커서 따로 맞추는 게 좋아'", "'Pick what you\\'re listening on (speaker or earphones) and press Start. Bluetooth earphones lag a lot, so sync them separately'"),
+("$('calgo').textContent='시작';$('ccancel').textContent='닫기';", "$('calgo').textContent='Start';$('ccancel').textContent='Close';"),
+("$('cbig').textContent='듣는 중';$('cstat').textContent='';", "$('cbig').textContent='Listening';$('cstat').textContent='';"),
+("'딸깍 소리에 맞춰서 화면 아무 데나 탭하거나 아무 키나 눌러. 처음 4번은 박자 익히기, 그다음 8번 치면 끝'", "'Tap anywhere or press any key on each click. The first 4 are warm-up, then 8 more and you\\'re done'"),
+("$('ccancel').textContent='취소';", "$('ccancel').textContent='Cancel';"),
+("$('calgo').textContent='다시 재기';$('ccancel').textContent='닫기';", "$('calgo').textContent='Measure again';$('ccancel').textContent='Close';"),
+("`흔들림 ±${q}ms · `+(q<=20?'아주 일정하게 쳤어':q<=45?'괜찮게 쳤어':'좀 들쭉날쭉해. 한 번 더 재보는 걸 추천')", "`Spread ±${q}ms · `+(q<=20?'very steady':q<=45?'pretty steady':'a bit uneven, measuring again is a good idea')"),
+("'노트가 판정선에 닿을 때 딸깍 소리가 나면 맞은 거야. 노트가 늦게 닿으면 −, 빨리 닿으면 +로 조금씩 바꿔봐'", "'You\\'re synced when the click plays as the note touches the line. If the note lands late press −, if early press +'"),
+("$('calgo').textContent='처음부터 다시 재기';$('ccancel').textContent='저장하고 닫기';", "$('calgo').textContent='Measure again from scratch';$('ccancel').textContent='Save and close';"),
+("x.fillText('딸깍 = 노트가 선에 닿는 순간'", "x.fillText('click = note touches the line'"),
+('/* 연습 모드 패널 */', '/* practice panel */'),
+("$('prv').textContent=PR.on?`켜짐 · ${PR.r}배`:'꺼짐';", "$('prv').textContent=PR.on?`on · ${PR.r}×`:'off';"),
+("$('prlv').textContent=PR.loop?'켜짐':'꺼짐';", "$('prlv').textContent=PR.loop?'on':'off';"),
 # leftovers
 ('// 저장 공간 아끼려고 줄여서 JPG로 보관 (사진은 이 기기 밖으로 안 나감)', '// downscaled to JPG to save space (photos never leave this device)'),
 
