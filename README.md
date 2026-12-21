@@ -12,7 +12,8 @@ A 4-key rhythm game that runs in the browser, where the board won't sit still.
 - Modifiers: hold notes, lane shuffle (notes slide into other lanes past an orange line; the judgment line stays put), echo notes, gravity flip, lane merge, flick notes (hit, then swipe, or press the flick key).
 - Radial mode (whole song): notes fly into a center circle from 4 directions, at any difficulty.
 - PC key settings: rebind the 4 lane keys and the flick key.
-- Players: several names on one device, each with its own records. This is local only, not a server account.
+- Players: several names on one device, each with its own records (local only).
+- Online: sign in with Google (Firebase) and your best score goes on an online ranking per chart (same song, difficulty and modifiers = same ranking). Only the nickname you set is shown. Security rules are in `firestore.rules`.
 - Battle mode: take turns on one device with the exact same notes and get a ranking, or send a battle code to a friend on another device and see who wins.
 - Song files (.shiftbeat.zip): save a song with its charts and settings and send it to a friend, so their notes are identical.
 - Load your own music: the beat (including mid-song BPM changes) is analyzed in the browser and a chart is built automatically. You can edit the BPM by hand. Files never leave your device.

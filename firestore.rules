@@ -1,0 +1,39 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 플레이어 이름: 본인만 고칠 수 있음
+    match /users/{uid} {
+      allow read: if true;
+      allow write: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['name', 'at'])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 20;
+    }
+    // 채보(곡+난이도+모디파이어)별 랭킹
+    match /charts/{chartId} {
+      allow read: if true;
+      allow create, update: if request.auth != null && chartId.size() <= 100
+        && request.resource.data.keys().hasOnly(['title', 'diff', 'at'])
+        && request.resource.data.title is string && request.resource.data.title.size() <= 120
+        && request.resource.data.diff is string && request.resource.data.diff.size() <= 10;
+      match /runs/{uid} {
+        allow read: if true;
+        // 내 기록만 올릴 수 있고, 고칠 땐 점수가 올라갈 때만
+        allow create: if request.auth != null && request.auth.uid == uid && okRun();
+        allow update: if request.auth != null && request.auth.uid == uid && okRun()
+          && request.resource.data.score > resource.data.score;
+        allow delete: if request.auth != null && request.auth.uid == uid;
+      }
+    }
+    function okRun() {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['name', 'score', 'acc', 'combo', 'rank', 'at'])
+        && d.name is string && d.name.size() > 0 && d.name.size() <= 20
+        && d.score is int && d.score >= 0 && d.score <= 20000000
+        && (d.acc is int || d.acc is float) && d.acc >= 0 && d.acc <= 100
+        && d.combo is int && d.combo >= 0 && d.combo <= 50000
+        && d.rank is string && d.rank.size() <= 3
+        && d.at == request.time;
+    }
+  }
+}
