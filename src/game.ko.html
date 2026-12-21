@@ -17,7 +17,20 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 .hide{display:none}
 #cdn{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:40;font:400 min(40vw,220px)/1 'Black Han Sans',sans-serif;color:#ffe14d;text-shadow:0 6px 0 #13208c,0 0 40px rgba(0,0,0,.55)}
 #cdn.hide{display:none}
+#gauge{flex:1;max-width:460px;margin:0 12px;display:flex;flex-direction:column;align-items:stretch;gap:3px}
+.gbar{position:relative;height:10px;border-radius:99px;background:rgba(0,0,0,.35);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);margin-top:16px}
+#gfill{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:99px;background:linear-gradient(90deg,#5ff0ff,#c9b8ff,#ffe14d);transition:width .12s linear}
+.gmk{position:absolute;top:-3px;bottom:-3px;width:2px;margin-left:-1px;background:rgba(255,255,255,.55)}
+.gmk .gic{position:absolute;bottom:13px;left:50%;transform:translateX(-50%);opacity:.45;transition:opacity .2s}
+.gmk.got{background:#fff}.gmk.got .gic{opacity:1}
+#gtxt{text-align:center;font:700 12px 'Noto Sans KR',sans-serif;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .gic{display:inline-block;vertical-align:middle;flex:none}
+.gic.gAP{filter:drop-shadow(0 0 14px #ff8ac8) drop-shadow(0 0 6px #5ff0ff);animation:ghue 6s linear infinite}
+.gic.gAP .gring{transform-origin:32px 32px;animation:gspin 7s linear infinite reverse}
+.gic.gAP .garm{animation:none}
+@keyframes ghue{to{filter:drop-shadow(0 0 14px #ff8ac8) drop-shadow(0 0 6px #5ff0ff) hue-rotate(360deg)}}
+.gname.gAP{background:linear-gradient(90deg,#ff5f6d,#ffe14d,#7dffb0,#5ff0ff,#9b7bff,#ff8ac8,#ff5f6d);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gshine 2.5s linear infinite}
+.rgr.gAP{background:rgba(0,0,0,.35);color:#fff}.rgr.gAP b{color:#ffd1f0}
 .gic.gFC{filter:drop-shadow(0 0 12px #9b7bff) drop-shadow(0 0 5px #5ff0ff)}
 .gic.gFC .garm{transform-origin:32px 32px;animation:gspin 9s linear infinite}
 @keyframes gspin{to{transform:rotate(360deg)}}
@@ -32,7 +45,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 .gic.gD{opacity:.85}
 @keyframes gpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
 @keyframes gtw{0%,100%{transform:rotate(0) scale(1)}50%{transform:rotate(8deg) scale(1.04)}}
-@media (prefers-reduced-motion:reduce){.gic.gSS,.gic.gS,.gic.gFC .garm,.gname.gFC{animation:none}}
+@media (prefers-reduced-motion:reduce){.gic.gSS,.gic.gS,.gic.gFC .garm,.gname.gFC,.gic.gAP,.gic.gAP .gring,.gname.gAP{animation:none}}
 .gwrap{display:flex;flex-direction:column;align-items:center;margin:2px 0 4px;animation:gin .6s cubic-bezier(.2,1.4,.4,1) both}
 @keyframes gin{0%{transform:scale(.3) rotate(-20deg);opacity:0}100%{transform:none;opacity:1}}
 .gname{font:400 44px/1.05 'Black Han Sans',sans-serif;letter-spacing:1px}
@@ -304,7 +317,7 @@ input[type=number]{user-select:text;-webkit-user-select:text;width:100%;min-heig
 </head>
 <body>
 <canvas id="cv"></canvas>
-<div id="hud" class="hide"><button id="pz" aria-label="일시정지">II</button><div id="sc">0</div></div>
+<div id="hud" class="hide"><button id="pz" aria-label="일시정지">II</button><div id="gauge" aria-hidden="true"><div class="gbar" id="gbar"><i id="gfill"></i></div><small id="gtxt"></small></div><div id="sc">0</div></div>
 <div id="cdn" class="hide" aria-live="assertive"></div>
 
 <div id="menu" class="ov mov">
@@ -603,7 +616,7 @@ const KNAME={Semicolon:';',Quote:"'",Comma:',',Period:'.',Slash:'/',Backslash:'\
 const kLabel=c=>KNAME[c]||c.replace(/^Key|^Digit|^Numpad/,'');
 function setKeys(kb){KB=kb.slice(0,5);if(KB.length<5)KB.push(KB.includes('Space')?'KeyL':'Space');KEYMAP={};KB.slice(0,4).forEach((c,i)=>KEYMAP[c]=i);KEYS=KB.slice(0,4).map(kLabel)} // 5번째 = 플릭 키
 const WIN={p:.045,gr:.075,g:.11,b:.15,m:.15},FLW=.3; // 판정 범위(초): PERFECT·GREAT·GOOD·BAD, 그 밖은 MISS. FLW: 플릭 노트 쓸어올릴 시간
-const JS={PERFECT:1000,GREAT:800,GOOD:500,BAD:100},JA={PERFECT:1,GREAT:.8,GOOD:.5,BAD:.2}; // 판정별 점수, 정확도 비중
+const JS={PERFECT:1000,GREAT:800,GOOD:500,BAD:100,TICK:200},JA={PERFECT:1,GREAT:.8,GOOD:.5,BAD:.2}; // 판정별 점수, 정확도 비중
 const judgeOf=a=>a<=WIN.p?'PERFECT':a<=WIN.gr?'GREAT':a<=WIN.g?'GOOD':a<=WIN.b?'BAD':'MISS';
 function accOf(s){if(!s)return 0;const t=s.p+(s.gr||0)+s.g+(s.b||0)+s.m;return t?(s.p+(s.gr||0)*JA.GREAT+s.g*JA.GOOD+(s.b||0)*JA.BAD)/t*100:0}
 const SPEEDS={slow:1.35,mid:1.05,fast:.78},VIS=.015; // VIS: 화면 표시 지연(1프레임 정도) 보정
@@ -1096,10 +1109,14 @@ let cur=preview,lo=0,stats,combo=0,score=0,state='menu',lastJudge=null;
 let flash=[-9,-9,-9,-9],held=[0,0,0,0],speed='mid',off=0,bestD={},rankD={},demoLv={},AUTO=false,cdT=null;
 // 연습 모드: PR은 메뉴 설정, PRA는 지금 판에 쓰는 값. SEG0=startAt 순간의 곡 시각, RATE=배속
 let PR={on:false,a:0,b:0,r:.75,loop:true,key:''},PRA=null,PRN=1,SEG0=0,RATE=1,SYNC={p:'spk',v:{spk:0,bt:null}};
-const RO={D:1,C:2,B:3,A:4,S:5,SS:6,FC:7},
- GN={FC:'GALAXY',SS:'SUPERNOVA',S:'NOVA',A:'STAR',B:'COMET',C:'METEOR',D:'DUST'}, // 등급 이름: 저장값(SS~D)은 그대로, 화면에만 우주 이름
- GDESC={FC:'은하 · 풀콤보 (BAD·MISS 0개)',SS:'초신성 · 정확도 98% 이상',S:'신성 · 정확도 95% 이상',A:'별 · 정확도 90% 이상',B:'혜성 · 정확도 80% 이상',C:'유성 · 정확도 70% 이상',D:'우주 먼지 · 정확도 70% 미만'},
- gName=r=>GN[r]||r||'',noPause=()=>!!(typeof RB!=='undefined'&&RB&&BT&&BT.kind==='room');
+const RO={D:1,C:2,B:3,A:4,S:5,SS:6,FC:7,AP:8},
+ GN={AP:'UNIVERSE',FC:'GALAXY',SS:'SUPERNOVA',S:'NOVA',A:'STAR',B:'COMET',C:'METEOR',D:'DUST'}, // 등급 이름: 저장값(SS~D)은 그대로, 화면에만 우주 이름
+ GDESC={AP:'우주 · 올퍼펙트 (전부 PERFECT)',FC:'은하 · GOOD 이상으로 풀콤보',SS:'초신성 · 만점의 90% 이상',S:'신성 · 만점의 80% 이상',A:'별 · 만점의 65% 이상',B:'혜성 · 만점의 50% 이상',C:'유성 · 만점의 30% 이상',D:'우주 먼지 · 만점의 30% 미만'},
+ gName=r=>GN[r]||r||'',
+ GT=[['SS',.9],['S',.8],['A',.65],['B',.5],['C',.3]], // 등급 기준: 이 판 만점 대비 점수 비율 (GALAXY는 풀콤)
+ CMT=[[200,1.5],[100,1.35],[50,1.2],[25,1.1]], // 콤보 배율: 콤보가 이만큼 이상이면 점수 ×배율
+ cmOf=k=>{for(const [c,m] of CMT)if(k>=c)return m;return 1},
+ rankOf=(sc,mx)=>{const r=sc/Math.max(1,mx);for(const [g,t] of GT)if(r>=t)return g;return 'D'},noPause=()=>!!(typeof RB!=='undefined'&&RB&&BT&&BT.kind==='room');
 /* 플레이어(이 기기 안 로그인): 이름별로 기록 따로. 기본 플레이어 '나'는 원래 기록 그대로 씀 */
 let PL={list:[{id:'me',name:''}],cur:'me'},BDM={},BT=null,curHash='';
 let ac,master,lead,nbuf,startAt=0,nextStep=0,frozen=0;
@@ -1217,13 +1234,30 @@ function hitSnd(lane,r,kind=LOOK.hs){
 }
 
 /* ===== 판정 ===== */
+/* 이 판 만점: 모든 노트·롱노트 틱·롱노트 끝을 PERFECT로 받고 콤보 배율까지 다 받았을 때 */
+let MAXS=1;
+function calcMax(c){
+ const ev=[];
+ for(const n of c.notes){ev.push(n.t);if(n.dur>0){let nt=b2t(c.tm,t2b(c.tm,n.t)+.5);while(nt<n.t+n.dur-.05){ev.push(-nt);nt=b2t(c.tm,t2b(c.tm,nt)+.5)}ev.push(n.t+n.dur)}}
+ ev.sort((a,b)=>Math.abs(a)-Math.abs(b));let s=0,k=0;
+ for(const t of ev){k++;s+=(t<0?JS.TICK:JS.PERFECT)*cmOf(k)}
+ return Math.max(1,Math.round(s*MUL));
+}
+function paintGauge(){
+ try{const f=Math.min(1,score/MAXS),r=rankOf(score,MAXS),nx=[...GT].reverse().find(([g,t])=>score<t*MAXS);
+  $('gfill').style.width=(f*100).toFixed(2)+'%';
+  for(const m of $('gbar').querySelectorAll('.gmk'))m.classList.toggle('got',score>=+m.dataset.t*MAXS);
+  $('gtxt').textContent=nx?`${gName(r)} · ${gName(nx[0])}까지 ${Math.ceil(nx[1]*MAXS-score).toLocaleString()}점`:`${gName('SS')} 달성! 풀콤이면 ${gName('FC')}, 올퍼펙트면 ${gName('AP')}`;
+ }catch(e){}
+}
+function initGauge(){try{const b=$('gbar');b.querySelectorAll('.gmk').forEach(x=>x.remove());for(const [g,t] of GT){const m=document.createElement('span');m.className='gmk';m.dataset.t=t;m.style.left=(t*100)+'%';m.innerHTML=gIcon(g,16);b.appendChild(m)}}catch(e){}}
 function apply(r,n,d,now){
  n.done=true;n.res=r;
  if(r==='MISS'){stats.m++;combo=0;missAt=now}
  else if(r==='BAD'){stats.b=(stats.b||0)+1;combo=0;missAt=now;score+=Math.round(JS.BAD*MUL)} // BAD: 쳤지만 콤보는 끊김
- else{r==='PERFECT'?stats.p++:r==='GREAT'?stats.gr=(stats.gr||0)+1:stats.g++;combo++;comboAt=now;if(combo%50===0)mile={n:combo,at:now};stats.mc=Math.max(stats.mc,combo);score+=Math.round((JS[r]+Math.min(combo,200)*2)*MUL)}
+ else{r==='PERFECT'?stats.p++:r==='GREAT'?stats.gr=(stats.gr||0)+1:stats.g++;combo++;comboAt=now;if(combo%50===0)mile={n:combo,at:now};stats.mc=Math.max(stats.mc,combo);score+=Math.round(JS[r]*cmOf(combo)*MUL)}
  lastJudge={r,at:now,d,auto:AUTO};
- $('sc').textContent=score.toLocaleString();
+ $('sc').textContent=score.toLocaleString();paintGauge();
 }
 let holds=[];
 /* 사진 노트: 사진에 레인 색을 살짝 입힌 버전 (투명한 부분은 그대로) */
@@ -1288,7 +1322,7 @@ function update(now){
  for(let i=FL.length-1;i>=0;i--){const f=FL[i];if(now-f.at>FLW){FL.splice(i,1);apply('MISS',f.n,0,now)}} // 안 쓸어올리면 MISS
  while(lo<notes.length){const n=notes[lo];if(n.done){lo++;continue}if(now-n.t>WIN.m){apply('MISS',n,0,now);if(n.dur>0)apply('MISS',{},0,now);lo++}else break}
  // 롱노트 누르고 있는 동안 반 박마다 콤보 +1 (다른 리듬게임처럼)
- for(const h of holds)while(h.nt!=null&&now>=h.nt&&h.nt<h.t+h.dur-.05){combo++;comboAt=now;stats.tk=(stats.tk||0)+1;if(combo%50===0)mile={n:combo,at:now};stats.mc=Math.max(stats.mc,combo);score+=Math.round((100+Math.min(combo,200))*MUL);$('sc').textContent=score.toLocaleString();h.nt=b2t(cur.tm,t2b(cur.tm,h.nt)+.5)}
+ for(const h of holds)while(h.nt!=null&&now>=h.nt&&h.nt<h.t+h.dur-.05){combo++;comboAt=now;stats.tk=(stats.tk||0)+1;if(combo%50===0)mile={n:combo,at:now};stats.mc=Math.max(stats.mc,combo);score+=Math.round(JS.TICK*cmOf(combo)*MUL);$('sc').textContent=score.toLocaleString();paintGauge();h.nt=b2t(cur.tm,t2b(cur.tm,h.nt)+.5)}
  for(const h of holds.slice())if(now>=h.t+h.dur)endHold(h,true,now);
  if(RB&&BT&&BT.kind==='room'&&performance.now()-RB.last>2000)rbPush(); // 실시간 대결: 2초마다 내 점수 올림
  if(now>cur.end){if(PRA&&PRA.loop&&!AUTO)start(PRN+1);else finish()} // 연습 모드 반복이면 구간 처음부터
@@ -1453,7 +1487,7 @@ function draw(now,live){
   const bump=1+.28*Math.max(0,1-(now-comboAt)/.14);
   g.save();g.translate(cX,cY);g.scale(bump,bump);
   g.fillStyle='rgba(255,247,230,.9)';g.font=`58px ${FT}`;g.fillText(combo,0,0);
-  g.font=`700 13px ${FB}`;g.fillText('COMBO',0,38);g.restore();
+  g.font=`700 13px ${FB}`;g.fillText(cmOf(combo)>1?`COMBO ×${cmOf(combo)}`:'COMBO',0,38);g.restore();
  }
  if(mile&&now-mile.at<1.1){const t=(now-mile.at)/1.1;g.globalAlpha=1-t*t;g.fillStyle='#ffe14d';g.font=`${40+t*20}px ${FT}`;g.fillText(mile.n+' COMBO!',cX,cY-70-t*30);g.globalAlpha=1}
  if(lastJudge&&now-lastJudge.at<.5){
@@ -1491,7 +1525,7 @@ function start(loopN){
  if(PRA){const b=Math.max(PRA.a+1,Math.min(PRA.b,cur.end));cur.notes=cur.notes.filter(n=>n.t>=PRA.a-.02&&n.t<=b);cur.end=b+1;SEG0=PRA.a>0?PRA.a-1.6*RATE:0}
  lo=0;stats={p:0,gr:0,g:0,b:0,m:0,mc:0};combo=0;score=0;lastJudge=null;
  held=[0,0,0,0];flash=[-9,-9,-9,-9];holds=[];FL=[];lastFk=-9;FX=[];comboAt=-9;missAt=-9;mile=null;$('sc').textContent='0';
- startAt=ac.currentTime+.6;nextStep=0;while(SEG0>0&&b2t(cur.tm,nextStep/4)<SEG0)nextStep++;state='play';show(null);$('pz').classList.toggle('hide',noPause());
+ MAXS=calcMax(cur);initGauge();paintGauge();startAt=ac.currentTime+.6;nextStep=0;while(SEG0>0&&b2t(cur.tm,nextStep/4)<SEG0)nextStep++;state='play';show(null);$('pz').classList.toggle('hide',noPause());
  if(cur.custom){
   src=ac.createBufferSource();src.buffer=my.buf;if(src.playbackRate)src.playbackRate.value=RATE;src.connect(master);if(SEG0>=0)src.start(startAt,SEG0);else src.start(startAt-SEG0/RATE,0);
   for(const e of cur.events)if(e.label){const q=spbAt(cur.tm,e.t-.01),t=startAt+(e.t-2*q-SEG0)/RATE;if(t>ac.currentTime&&e.t<=cur.end)whoosh(t,2*q/RATE,.14)}
@@ -1513,7 +1547,7 @@ function toMenu(){stopSrc();state='menu';cur=preview;if(ac&&ac.state==='suspende
 function finish(){
  state='result';frozen=songTime();stopSrc();
  stats.gr=stats.gr||0;stats.b=stats.b||0;const tot=stats.p+stats.gr+stats.g+stats.b+stats.m,acc=accOf(stats);
- const rk=tot&&!stats.m&&!stats.b?'FC':acc>=98?'SS':acc>=95?'S':acc>=90?'A':acc>=80?'B':acc>=70?'C':'D';
+ const rk=tot&&stats.p===tot?'AP':tot&&!stats.m&&!stats.b?'FC':rankOf(score,MAXS); // 올퍼펙트 UNIVERSE, GOOD 이상 풀콤 GALAXY
  const cd=cur.diff||diff,au=AUTO||!!PRA;let nb=!au&&!!cur.demo&&score>(bestD[cd]||0);if(nb)bestD[cd]=score;if(!au&&cur.demo&&tot&&(RO[rk]||0)>(RO[rankD[cd]]||0))rankD[cd]=rk;if(!au&&cur.demo)save()
  let shown=bestD[cd]||0,plays=0;
  if(cur.custom&&my&&my.rec&&au){const o=(recB(my.rec)||{})[rawKey(my)];shown=o?o.score:0}
@@ -1737,6 +1771,9 @@ function renderRecents(){
 /* 등급 아이콘: 직접 그린 SVG. 위 등급일수록 빛(후광)이 세짐 */
 function gIcon(r,px=48){
  const S=(b)=>`<svg class="gic g${r}" width="${px}" height="${px}" viewBox="0 0 64 64" aria-hidden="true">${b}</svg>`;
+ if(r==='AP'){let st='';for(let i=0;i<14;i++){const a=i*2.39996,d=8+(i*37%22);st+=`<circle cx="${(32+Math.cos(a)*d).toFixed(1)}" cy="${(32+Math.sin(a)*d).toFixed(1)}" r="${(.6+(i%3)*.4).toFixed(1)}" fill="#fff"/>`}
+  const arc=(c,a0)=>`<circle cx="32" cy="32" r="28" fill="none" stroke="${c}" stroke-width="3.5" stroke-dasharray="29.3 146.6" stroke-dashoffset="${-a0}" stroke-linecap="round"/>`;
+  return S(`<circle cx="32" cy="32" r="31" fill="#0b0630"/><ellipse cx="25" cy="27" rx="16" ry="9" fill="#7b5cff" opacity=".45" transform="rotate(-25 25 27)"/><ellipse cx="40" cy="38" rx="15" ry="8" fill="#ff5fa8" opacity=".38" transform="rotate(20 40 38)"/><ellipse cx="34" cy="24" rx="10" ry="6" fill="#5ff0ff" opacity=".3"/>${st}<g class="gring">${arc('#ff5f6d',0)+arc('#ffe14d',29.3)+arc('#7dffb0',58.6)+arc('#5ff0ff',87.9)+arc('#9b7bff',117.2)+arc('#ff8ac8',146.5)}</g><g transform="translate(32 32) scale(.45) translate(-32 -32)" class="garm"><path d="M32 32 C 32 18, 52 14, 56 26 C 50 20, 40 22, 36 30 Z" fill="#e6dcff"/><path d="M32 32 C 32 46, 12 50, 8 38 C 14 44, 24 42, 28 34 Z" fill="#e6dcff"/></g><circle cx="32" cy="32" r="5" fill="#fff7d1"/><circle cx="32" cy="32" r="2.5" fill="#fff"/><path d="M14 12 l1 3 3 1 -3 1 -1 3 -1 -3 -3 -1 3 -1z M51 49 l1 2.5 2.5 1 -2.5 1 -1 2.5 -1 -2.5 -2.5 -1 2.5 -1z" fill="#fff"/>`)}
  if(r==='FC'){let st='';for(const [x,y,s] of [[9,12,1.6],[54,10,1.2],[57,50,1.5],[8,52,1.1],[46,57,.9],[17,30,.8]])st+=`<circle cx="${x}" cy="${y}" r="${s}" fill="#fff"/>`;
   return S(`<circle cx="32" cy="32" r="31" fill="#7b5cff" opacity=".2"/><circle cx="32" cy="32" r="22" fill="#5ff0ff" opacity=".14"/>${st}<g class="garm"><path d="M32 32 C 32 18, 52 14, 56 26 C 50 20, 40 22, 36 30 Z" fill="#c9b8ff" opacity=".95"/><path d="M32 32 C 32 46, 12 50, 8 38 C 14 44, 24 42, 28 34 Z" fill="#c9b8ff" opacity=".95"/><path d="M32 32 C 46 32, 50 52, 38 56 C 44 50, 42 40, 34 36 Z" fill="#ff8ac8" opacity=".9"/><path d="M32 32 C 18 32, 14 12, 26 8 C 20 14, 22 24, 30 28 Z" fill="#ff8ac8" opacity=".9"/><circle cx="46" cy="21" r="1.4" fill="#fff"/><circle cx="18" cy="43" r="1.4" fill="#fff"/><circle cx="42" cy="47" r="1.2" fill="#fff"/><circle cx="22" cy="17" r="1.2" fill="#fff"/></g><circle cx="32" cy="32" r="9" fill="#ffe9a8" opacity=".55"/><circle cx="32" cy="32" r="6" fill="#fff4d0"/><circle cx="32" cy="32" r="3" fill="#fff"/>`)}
  if(r==='SS'){let rays='';for(let i=0;i<12;i++){const a=i*Math.PI/6,l=i%2?27:31,w=.13,p=(ang,rr)=>`${(32+Math.cos(ang)*rr).toFixed(1)},${(32+Math.sin(ang)*rr).toFixed(1)}`;rays+=`<polygon points="${p(a-w,9)} ${p(a,l)} ${p(a+w,9)}" fill="${i%2?'#ff8ac8':'#ffe680'}"/>`}
@@ -1747,7 +1784,7 @@ function gIcon(r,px=48){
  if(r==='C')return S(`<path d="M31 35 L5 59 L37 42 Z" fill="#ff8a3d" opacity=".45"/><path d="M33 37 L15 53 L37 41 Z" fill="#ffc24d" opacity=".6"/><polygon points="30,22 37,12 50,13 57,23 53,36 41,41 31,34" fill="#8a5a44" stroke="#c9875f" stroke-width="2" stroke-linejoin="round"/><circle cx="44" cy="22" r="4" fill="#6b4434"/><circle cx="38" cy="32" r="2.5" fill="#6b4434"/><circle cx="50" cy="30" r="2" fill="#6b4434"/>`);
  return S(`<g fill="#9a93b8"><circle cx="20" cy="24" r="3.5" opacity=".7"/><circle cx="33" cy="18" r="2.5" opacity=".5"/><circle cx="44" cy="27" r="4" opacity=".65"/><circle cx="27" cy="36" r="5" opacity=".55"/><circle cx="41" cy="42" r="3" opacity=".6"/><circle cx="16" cy="42" r="2" opacity=".45"/><circle cx="51" cy="39" r="2" opacity=".4"/><circle cx="31" cy="50" r="2.5" opacity=".5"/></g><path d="M12 33 q10 -8 20 0 t20 0" fill="none" stroke="#9a93b8" stroke-width="2" opacity=".35" stroke-linecap="round"/>`);
 }
-function paintGuide(){try{$('gguide').innerHTML=['FC','SS','S','A','B','C','D'].map(r=>`<div>${gIcon(r,40)}<span><b class="gname g${r}" style="font-size:16px">${GN[r]}</b><small>${GDESC[r]}</small></span></div>`).join('')}catch(e){}}
+function paintGuide(){try{$('gguide').innerHTML=['AP','FC','SS','S','A','B','C','D'].map(r=>`<div>${gIcon(r,40)}<span><b class="gname g${r}" style="font-size:16px">${GN[r]}</b><small>${GDESC[r]}</small></span></div>`).join('')}catch(e){}}
 paintGuide();
 function grB(L){
  const DO=['easy','normal','hard','extreme','master'];let b=null;
