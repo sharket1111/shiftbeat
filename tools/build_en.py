@@ -209,9 +209,9 @@ T = [
 ("'새 채보 완성! 이 난이도 기록은 그대로 남아 있어'", "'New chart ready! Your records for this difficulty are kept'"),
 ('/* 최근 불러온 노래: 음악 파일 + 만든 채보를 이 기기(IndexedDB)에만 저장 */', '/* Recent songs: the music file + its charts saved on this device only (IndexedDB) */'),
 ("'저장 공간이 부족해서 이 노래는 최근 목록에 못 넣었어. 지금 플레이는 돼':'이 브라우저에선 최근 목록 저장이 안 돼. 지금 플레이는 돼'", "'Not enough storage to add this song to the list. You can still play it now':'This browser can\\'t save the recent list. You can still play it now'"),
-('<b>데모 비트</b><small>BPM 120→140 · 최고 ', '<b>Demo beat</b><small>BPM 120→140 · best '),
+
 ("'<p class=\"rempty\">위에 곡 추가 눌러서 내 노래를 넣어봐. 넣은 곡은 여기 쌓임</p>'", "'<p class=\"rempty\">Tap Add song above to load your own music. Songs you add stack up here</p>'"),
-("`최고 ${top.rank||''} ${top.score.toLocaleString()} · ${pl}판`:`채보 ${Object.keys(r.charts||{}).length}개 · 아직 기록 없음`", "`best ${top.rank||''} ${top.score.toLocaleString()} · ${pl} play${pl===1?'':'s'}`:`${Object.keys(r.charts||{}).length} charts · no records yet`"),
+
 ("${r.pin?'고정 풀기':'고정하기'}", "${r.pin?'unpin':'pin'}"),
 ('${esc(r.name)} 목록에서 지우기', 'Remove ${esc(r.name)} from list'),
 ("`${DN[my.diff]} 최고 기록: ${o.rank} · ${o.score.toLocaleString()}점 · 콤보 ${o.combo} · 정확도 ${o.acc}% · ${o.plays}판`:`${DN[my.diff]} 기록 없음. 한 판 하면 여기 저장돼`",
@@ -534,9 +534,18 @@ T = [
 ('// 모디파이어 점수 배율: 켠 것마다 더함 (원형 모드면 셔플·합체·중력 반전은 안 나와서 빠짐)', '// modifier score multiplier: each one adds (radial mode has no shuffle, merge or gravity flip, so those drop out)'),
 (' // 모디파이어가 달라도 같은 랭킹 (배율 반영 점수로 비교)', ' // one ranking whatever the modifiers (compared with the multiplied score)'),
 ('곡·난이도별 랭킹이야. 모디파이어를 꺼도 같은 랭킹에 들어가고, 켠 만큼 점수 배율이 붙어', 'One ranking per song and difficulty. Turning modifiers off keeps you on the same ranking, and each modifier you keep on adds to your score multiplier'),
+('<b class="mq">데모 비트</b><small>BPM 120→140 · 최고 ', '<b class="mq">Demo beat</b><small>BPM 120→140 · best '),
+('`최고 ${top.score.toLocaleString()} · ${pl}판`:`채보 ${Object.keys(r.charts||{}).length}개 · 아직 기록 없음`', "`best ${top.score.toLocaleString()} · ${pl} play${pl===1?'':'s'}`:`${Object.keys(r.charts||{}).length} charts · no records yet`"),
+('<b id="songname" class="mq">데모 비트</b>', '<b id="songname" class="mq">Demo beat</b>'),
+('// 카운트다운 중에 다시 멈춤', '// pause again during the countdown'),
+('// 실시간 대결 중엔 일시정지 없음', '// no pausing in a live battle'),
+('// 3초 세고 다시 시작', '// count 3 seconds, then go on'),
+('// 곡별 최고 등급 배지: [[난이도, 등급], ...] 중 제일 좋은 것 (같으면 더 어려운 난이도)', '// best grade badge per song: best of [[difficulty, grade], ...] (ties go to the harder one)'),
+('title="최고 등급 ${b[1]} (', 'title="Best grade ${b[1]} ('),
+('// 긴 제목은 노래 플레이어처럼 옆으로 흐르게', '// long titles scroll sideways like a music player'),
 # leftovers
 ('// 저장 공간 아끼려고 줄여서 JPG로 보관 (사진은 이 기기 밖으로 안 나감)', '// downscaled to JPG to save space (photos never leave this device)'),
-('<b id="songname">데모 비트</b>', '<b id="songname">Demo beat</b>'),
+
 ('BPM 직접 고치기', 'Edit BPM'),
 ('채보 새로 만들기', 'Rebuild chart'),
 ('<button data-v="easy">쉬움<em>Lv -</em></button><button data-v="normal">보통<em>Lv -</em></button><button data-v="hard">어려움<em>Lv -</em></button><button data-v="extreme">익스트림<em>Lv -</em></button><button data-v="master">마스터<em>Lv -</em></button>',
