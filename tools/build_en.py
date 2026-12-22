@@ -950,6 +950,7 @@ T = [
 ('// --- 연출 ---', '// --- effects ---'),
 ('// 미리보기: 폰 화면(360×640)을 줄여서 그림. 판정선·레인 자리·속도·배경·글자가 지금 위치 기준으로 보임', '// preview: a scaled-down phone screen (360×640) showing the line, lanes, speed, background and text at the current spot'),
 ('// 미리보기 끌기: 레인 자리 모드면 동그라미 옮기기, 판정선 모드면 판 전체 옮기기', '// preview dragging: in lane mode move the circles, in line mode move the whole field'),
+(' // 곡 시작 전(첫 박 앞)이면 0초 뒤 첫 칸으로', ' // before the song starts (ahead of the first beat), snap to the first slot after 0 s'),
 # leftovers
 ('// 저장 공간 아끼려고 줄여서 JPG로 보관 (사진은 이 기기 밖으로 안 나감)', '// downscaled to JPG to save space (photos never leave this device)'),
 

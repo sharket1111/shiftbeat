@@ -3161,7 +3161,7 @@ $('dybtn').onclick=openDy;$('dyclose').onclick=closeDy;$('dygo').onclick=dyStart
 // --- 채보 에디터: 노래 들으면서 레인 눌러서 노트 찍기 (내 노래만) ---
 const ED={on:false,notes:[],ev:[],media:{},hist:[],q:4,rate:1,src:null,t0:0,pos:0,down:{},raw:null,tab:'n',k:null,f:{},drag:null,tp:null,dirty:0,fr:0};
 const edNow=()=>ED.src?ED.pos+Math.max(0,heard()-ED.t0-off/1000)*ED.rate:ED.pos; // 귀에 들리는 위치 (싱크 설정 반영)
-function edQ(t){const tm=ED.raw.tm,b=t2b(tm,t),q=1/ED.q;return b2t(tm,Math.round(b/q)*q)}
+function edQ(t){const tm=ED.raw.tm,b=t2b(tm,t),q=1/ED.q;let r=b2t(tm,Math.round(b/q)*q);if(r<0)r=b2t(tm,Math.ceil(t2b(tm,0)/q-1e-9)*q);return r} // 곡 시작 전(첫 박 앞)이면 0초 뒤 첫 칸으로
 const edBeat=b=>{if(!b)return 0;const tm=ED.raw.tm,t=edQ(edNow());return +(b2t(tm,t2b(tm,t)+b)-t).toFixed(3)}; // 지금 위치에서 b박 = 몇 초
 const fmtT=t=>`${Math.floor(Math.max(0,t)/60)}:${(Math.max(0,t)%60).toFixed(1).padStart(4,'0')}`;
 const edMsg=t=>{$('edmsg').textContent=t};
@@ -3240,7 +3240,7 @@ function evDesc(e){
  }
  return e.type;
 }
-const LPRE={base:Z8,wide:[-.5,0,-.17,0,.17,0,.5,0],narrow:[.35,0,.12,0,-.12,0,-.35,0],stair:[0,-.15,0,-.05,0,.05,0,.15],v:[0,-.12,0,0,0,0,0,-.12],wave:[0,-.07,0,.07,0,-.07,0,.07]};
+const LPRE={base:Z8,wide:[-.5,0,-.17,0,.17,0,.5,0],narrow:[.35,0,.12,0,-.12,0,-.35,0],stair:[0,0,0,-.1,0,-.2,0,-.3],v:[0,-.15,0,0,0,0,0,-.15],wave:[0,0,0,-.1,0,0,0,-.1]};
 const edTracks=()=>fxTracks(ED.ev.slice().sort((a,b)=>a.t-b.t));
 function edPick(k,e){
  ED.k=ED.k===k&&!e?null:k;const T=edTracks(),t=e?e.t:edQ(edNow()),f={};
