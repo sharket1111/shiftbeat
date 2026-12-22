@@ -765,7 +765,7 @@ T = [
 ('aria-label="시작 화면"', 'aria-label="Home"'),
 ('aria-label="메인 메뉴"', 'aria-label="Main menu"'),
 ('<b>솔로 플레이</b><small>곡 골라서 혼자 하기</small>', '<b>Solo play</b><small>Pick a song and play alone</small>'),
-('<b>멀티 플레이</b><small>같은 기기 대결 · 온라인 대결방</small>', '<b>Multiplayer</b><small>Same-device battle · online rooms</small>'),
+('<b>멀티 플레이</b><small>친구랑 방 코드로 실시간 대결</small>', '<b>Multiplayer</b><small>Live battle with friends by room code</small>'),
 ('<b>설정</b><small>노트 속도 · 싱크 · 키 · 꾸미기</small>', '<b>Settings</b><small>Note speed · sync · keys · customize</small>'),
 ('data-back aria-label="뒤로">←</button><h2>⚙️ 설정</h2>', 'data-back aria-label="Back">←</button><h2>⚙️ Settings</h2>'),
 ('aria-label="곡 선택">', 'aria-label="Song select">'),
