@@ -438,6 +438,7 @@ input[type=number]{user-select:text;-webkit-user-select:text;width:100%;min-heig
 .cnelse{font-size:12px;font-weight:700;margin:6px 0 0;opacity:.8}
 .cnslot{margin:0;padding:6px;min-height:0;font-size:12px;border-radius:8px;background:transparent;border:1.5px dashed rgba(255,255,255,.3);color:var(--ink);opacity:.75}.cnslot.on{border-color:#ffe14d;color:#ffe14d;opacity:1}
 .cnpal{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:5px;margin:0 0 10px}.cnpal button{margin:0;padding:8px 4px;min-height:0;font-size:12.5px;border-radius:10px;background:rgba(255,255,255,.1);color:var(--ink);border-left:4px solid #9aa6ff}.cnpal button:disabled{opacity:.35}
+.edauto{background:rgba(0,0,0,.18);border-radius:12px;padding:8px;margin:0 0 8px}.edauto .optlbl{margin:0 0 6px}.edarow{display:grid;grid-template-columns:1fr auto 1fr auto;gap:6px;align-items:center;margin:0 0 6px}.edarow .mini,.edauto .wide{margin:0;font-size:12px}.edarow b{color:#ffe14d}
 .edtab{margin:2px 0 8px}.edbtns{grid-template-columns:1fr 1fr!important}
 .edpv{width:100%;display:block;border-radius:12px;background:#0b1250;touch-action:none;margin:0 0 6px}
 .edat{margin:4px 0}.edat b{color:#ffe14d}
@@ -734,6 +735,9 @@ input[type=number]{user-select:text;-webkit-user-select:text;width:100%;min-heig
     <p class="optlbl ednth">찍을 노트 <button class="ib" type="button" aria-label="설명" data-i="일반은 그냥 탭, 롱은 탭하면 1박짜리 롱노트가 생겨 (타임라인을 끌면 원하는 길이). 플릭은 치고 나서 쓸어올리는 노트. 🧩 커스텀은 블록으로 직접 만든 노트야: 움직임·모양이랑 쳤을 때 효과를 내 맘대로 정할 수 있어. ↕ 세로를 누르면 실제 게임처럼 세로로 세워서 편집해">i</button></p>
     <div class="seg full" id="ednt"><button data-v="n">일반</button><button data-v="l">롱</button><button data-v="f">플릭</button><button data-v="c">🧩 커스텀</button></div>
     <div class="edcnrow hide" id="edcnrow"><select id="edcnsel" aria-label="커스텀 노트 고르기"></select><button class="mini" id="edcnnew" type="button">＋ 새로</button><button class="mini" id="edcnedit" type="button">✏️ 편집</button></div>
+    <div class="edauto"><p class="optlbl">🤖 자동 생성 <button class="ib" type="button" aria-label="설명" data-i="원하는 구간에만 자동 채보를 다시 깔 수 있어. 노래를 원하는 위치에 두고 시작·끝 버튼을 누르면 그 위치가 구간이 돼 (타임라인에 초록색으로 보여). 채우기를 누르면 그 구간에 있던 노트는 지워지고 이 난이도 자동 채보로 바뀌어. 마음에 안 들면 되돌리기">i</button></p>
+     <div class="edarow"><button class="mini" id="edaa" type="button">시작 <b id="edaat">0:00.0</b></button><span>~</span><button class="mini" id="edab" type="button">끝 <b id="edabt">0:00.0</b></button><button class="mini" id="edaall" type="button">전체</button></div>
+     <button class="mini wide" id="edago" type="button">🤖 이 구간 자동으로 채우기</button></div>
     <div class="edbtns"><button class="mini" id="edundo">↩ 되돌리기</button><button class="mini" id="edclear">🗑 노트 전부 지우기</button></div>
     <div class="edpads" id="edpads"><button data-l="0">D</button><button data-l="1">F</button><button data-l="2">J</button><button data-l="3">K</button></div>
    </div>
@@ -3552,7 +3556,7 @@ const edBeat=b=>{if(!b)return 0;const tm=ED.raw.tm,t=edQ(edNow());return +(b2t(t
 const fmtT=t=>`${Math.floor(Math.max(0,t)/60)}:${(Math.max(0,t)%60).toFixed(1).padStart(4,'0')}`;
 const edMsg=t=>{$('edmsg').textContent=t};
 function edLoad(r){
- ED.raw=r;ED.notes=r.ed?r.notes.map(n=>({...n})):[];ED.hist=[];
+ ED.raw=r;ED.notes=(r.notes||[]).map(n=>({...n}));ED.hist=[];ED.auto=!r.ed;ED.ra=0;ED.rb=my&&my.buf?my.buf.duration:0;ED.rset=0;edRange(); // 자동 채보도 불러와서 고칠 수 있음
  ED.ev=(r.ev||[]).filter(e=>e.type!=='bpm').map(e=>{const o={...e};delete o.label;delete o.sub;delete o.perm;return o});
  ED.cn=r.cn&&typeof r.cn==='object'?JSON.parse(JSON.stringify(r.cn)):{};ED.media={...(r.media||{})};ED.vids={...(r.vids||{})};for(const k in ED.vids)avGet(ED.vids[k].d);ED.pos=0;ED.k=null;ED.f={};ED.dirty=0;edForm();edList();
 }
@@ -3562,7 +3566,7 @@ function openEd(){
  if(!ac)initAudio();ED.on=true;ED.down={};edLoad(r);try{ED.vert=localStorage.getItem('sb_edv')==='1'}catch(e){}edVertPaint();edNtPaint();edTab(ED.tab||'n');
  for(const b of $('eddif').children)b.classList.toggle('on',b.dataset.v===my.diff);
  $('edinfo').textContent=`"${my.name}" · ${DN[my.diff]} 채보 · PC는 ${KEYS.join(' ')}`;[...$('edpads').children].forEach((b,i)=>b.textContent=KEYS[i]);
- $('edpop').classList.remove('hide');$('menu').classList.add('hide');state='edit';edMsg('');edPaint();setTimeout(()=>$('edclose').focus(),50);edLoop();
+ $('edpop').classList.remove('hide');$('menu').classList.add('hide');state='edit';edMsg(ED.auto?'자동 채보를 불러왔어. 고쳐서 저장하면 내 채보가 돼':'');edPaint();setTimeout(()=>$('edclose').focus(),50);edLoop();
 }
 function edStop(){if(ED.src){ED.pos=edNow();try{ED.src.stop()}catch(e){}ED.src.disconnect();ED.src=null}$('edplay').classList.remove('on');$('edplay').textContent='▶';$('edplay').setAttribute('aria-label','재생')}
 function edPlay(){
@@ -3605,6 +3609,7 @@ function edPaint(){
  const g=edGeo(),{cv,w,H,lh,C}=g;if(cv.width!==w)cv.width=w;if(cv.height!==H)cv.height=H;const x=cv.getContext('2d');
  const ta=edT(g,0,t),tb=edT(g,g.A,t),lo=Math.min(ta,tb)-.2,hi=Math.max(ta,tb)+.2;
  x.clearRect(0,0,w,H);x.fillStyle='rgba(0,0,0,.25)';edRect(x,g,0,g.A,0,EDTOP);x.fillStyle='rgba(255,255,255,.06)';for(let i=0;i<4;i+=2)edRect(x,g,0,g.A,EDTOP+i*lh,EDTOP+(i+1)*lh);
+ if(ED.rset){x.fillStyle='rgba(125,255,176,.14)';edRect(x,g,edA(g,ED.ra,t),edA(g,ED.rb,t),EDTOP,C)} // 자동 생성 구간
  const tm=ED.raw.tm;x.fillStyle='rgba(255,255,255,.12)';for(let b=Math.ceil(t2b(tm,lo)),q=0;b2t(tm,b)<hi&&q<200;b++,q++){const A=edA(g,b2t(tm,b),t);edRect(x,g,A-.5,A+.5,EDTOP,C)}
  x.font='12px sans-serif';x.textAlign='center';x.textBaseline='middle';
  for(const o of ED.notes){if(o.t+o.d<lo||o.t>hi)continue;const A=edA(g,o.t,t),l=o.l[0],c0=EDTOP+l*lh,cd=o.c&&ED.cn[o.c];x.fillStyle=cd?(cd.col||'#ff4fd8'):COL[l];
@@ -3794,6 +3799,20 @@ $('edcv').addEventListener('pointerup',e=>{
 $('edcv').addEventListener('pointercancel',()=>{ED.tp=null});
 $('edbtn').onclick=()=>{FLOW='edit';paintFlow();if(mode==='custom'&&my&&my.buf&&scr==='home'){openEd();return}goScr('song')};$('edclose').onclick=()=>closeEd();$('edplay').onclick=edPlay;
 $('edtab').addEventListener('click',e=>{const b=e.target.closest('button');if(b)edTab(b.dataset.v)});
+// 🤖 구간 자동 생성: 고른 구간의 노트를 이 난이도 자동 채보로 바꿈
+function edRange(){const D=my&&my.buf?my.buf.duration:0;ED.ra=clamp(+ED.ra||0,0,D);ED.rb=clamp(ED.rb==null?D:+ED.rb,0,D);if(ED.rb<ED.ra)[ED.ra,ED.rb]=[ED.rb,ED.ra];try{$('edaat').textContent=fmtT(ED.ra);$('edabt').textContent=fmtT(ED.rb)}catch(e){}}
+async function edAuto(){
+ if(!ED.on||!my)return;const S=my,a=ED.ra,b=ED.rb;if(b-a<.2){edMsg('구간이 너무 짧아. 시작이랑 끝을 다시 골라줘');return}
+ if(!S.A){if(busy){edMsg('다른 작업 중이야. 잠깐 있다가 다시 눌러줘');return}busy=true;try{S.A=await analyze(S.buf,p=>edMsg(`곡 분석 중 ${Math.round(p*100)}%`))}catch(e){edMsg('곡 분석을 못 했어. 다시 해봐');return}finally{busy=false}if(my!==S||!ED.on)return}
+ let r;try{r=genRaw(S,S.diff)}catch(e){edMsg('자동 생성을 못 했어. 다시 해봐');return}
+ const add=r.notes.filter(n=>n.t>=a-1e-3&&n.t<=b+1e-3).map(n=>({...n}));
+ edSnap();ED.notes=ED.notes.filter(n=>n.t<a-1e-3||n.t>b+1e-3).concat(add).sort((x,y)=>x.t-y.t);
+ edMsg(`${fmtT(a)} ~ ${fmtT(b)}에 자동 노트 ${add.length}개 넣었어`);edPaint();
+}
+$('edaa').onclick=()=>{ED.ra=Math.max(0,edQ(edNow()));ED.rset=1;edRange();edPaint()};
+$('edab').onclick=()=>{ED.rb=edQ(edNow());ED.rset=1;edRange();edPaint()};
+$('edaall').onclick=()=>{ED.ra=0;ED.rb=my&&my.buf?my.buf.duration:0;ED.rset=0;edRange();edPaint()};
+$('edago').onclick=()=>edAuto();
 $('edundo').onclick=()=>{const h=ED.hist.pop();if(h){ED.notes=h;ED.dirty=1;edPaint()}else edMsg('되돌릴 게 없어')};
 $('edclear').onclick=()=>{if(!ED.notes.length)return;if(typeof confirm!=='function'||confirm('찍은 노트를 전부 지울까?')){edSnap();ED.notes=[];edPaint()}};
 $('edq').addEventListener('click',e=>{const b=e.target.closest('button');if(b){ED.q=+b.dataset.v;edPaint()}});
@@ -3980,7 +3999,7 @@ $('bpmedit').addEventListener('click',()=>$('sspop').classList.add('hide'),true)
 // 솔로 / 멀티 / 채보 만들기 흐름: 같은 곡 선택·플레이 설정 화면을 같이 씀
 let FLOW='solo';
 // 버전: GitHub 페이지가 옛날 파일을 캐시해서 보여주면 새 버전으로 자동 새로고침
-const BUILD='r49';
+const BUILD='r50';
 try{$('verv').textContent=BUILD}catch(e){}
 if(typeof location!=='undefined'&&/github\.io$/.test(location.hostname)&&window.fetch)fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();if(!/^r\d+$/.test(v)||v===BUILD)return;let tried='';try{tried=sessionStorage.getItem('sb_upd')||''}catch(e){}if(tried===v)return;try{sessionStorage.setItem('sb_upd',v)}catch(e){}location.replace(location.pathname+'?v='+v)}).catch(()=>{});
 function paintFlow(){
@@ -4001,7 +4020,7 @@ $('eddif').addEventListener('click',async e=>{
  const b=e.target.closest('button');if(!b||!ED.on||!my)return;const v=b.dataset.v;if(v===my.diff)return;
  edStop();diff=v;my.diff=v;save();paintSettings();$('edmsg').textContent='그 난이도 채보 준비 중';
  await refreshMine();const r=my.charts&&my.charts[rawKey(my)];if(!r){$('edmsg').textContent='채보 만드는 중이야. 잠깐 있다가 다시 눌러줘';return}
- edLoad(r);$('edmsg').textContent='';
+ edLoad(r);$('edmsg').textContent=ED.auto?'자동 채보를 불러왔어. 고쳐서 저장하면 내 채보가 돼':'';
  for(const x of $('eddif').children)x.classList.toggle('on',x.dataset.v===v);
  $('edinfo').textContent=`"${my.name}" · ${DN[my.diff]} 채보 · PC는 ${KEYS.join(' ')}`;edPaint();
 });
