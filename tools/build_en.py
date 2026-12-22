@@ -658,7 +658,7 @@ T = [
 ("DN={easy:'쉬움',normal:'보통',mid:'어려움',hard:'익스트림',extreme:'마스터',master:'그랜드마스터'}", "DN={easy:'Easy',normal:'Normal',mid:'Hard',hard:'Extreme',extreme:'Master',master:'Grandmaster'}"),
 ('메아리 노트: 메아리 구간에서 내가 친 박자가 2박 뒤에 점선 노트로 돌아옴 (그랜드마스터는 반대쪽 레인으로). 난이도가 높을수록 노트가 많아지고 마스터부터는 메아리랑 겹쳐서 옴. 헛친 것도 돌아오니까 막 누르면 손해', "Echo notes: in echo sections, whatever you hit comes back 2 beats later as a dotted note (on Grandmaster, in the opposite lane). Higher difficulties have more notes, and from Master they overlap the echoes. Misses come back too, so don't mash"),
 
-('<button data-v="easy">쉬움<em>Lv -</em></button><button data-v="normal">보통<em>Lv -</em></button><button data-v="mid">어려움<em>Lv -</em></button><button data-v="hard">익스트림<em>Lv -</em></button><button data-v="extreme">마스터<em>Lv -</em></button><button data-v="master">그랜드마스터<em>Lv -</em></button>', '<button data-v="easy">Easy<em>Lv -</em></button><button data-v="normal">Normal<em>Lv -</em></button><button data-v="mid">Hard<em>Lv -</em></button><button data-v="hard">Extreme<em>Lv -</em></button><button data-v="extreme">Master<em>Lv -</em></button><button data-v="master">Grandmaster<em>Lv -</em></button>'),
+('<button data-v="easy">쉬움<em>Lv -</em></button><button data-v="normal">보통<em>Lv -</em></button><button data-v="mid">어려움<em>Lv -</em></button><button data-v="hard">익스트림<em>Lv -</em></button><button data-v="extreme">마스터<em>Lv -</em></button><button data-v="master">그랜드<wbr>마스터<em>Lv -</em></button>', '<button data-v="easy">Easy<em>Lv -</em></button><button data-v="normal">Normal<em>Lv -</em></button><button data-v="mid">Hard<em>Lv -</em></button><button data-v="hard">Extreme<em>Lv -</em></button><button data-v="extreme">Master<em>Lv -</em></button><button data-v="master">Grand<wbr>master<em>Lv -</em></button>'),
 ('// 난이도: 저장된 기록·채보·랭킹이 안 깨지게 안쪽 이름(키)은 그대로 두고 화면 이름만 한 칸씩 올림.\n// mid = 새 어려움, hard = 익스트림(옛 어려움), extreme = 마스터(옛 익스트림), master = 그랜드마스터(옛 마스터)', '// Difficulty: internal keys stay as they were so saved records, charts and rankings keep working; only the names shown moved up one step.\n// mid = new Hard, hard = Extreme (old Hard), extreme = Master (old Extreme), master = Grandmaster (old Master)'),
 
 ('// 20 넘게도 나옴', '// can go above 20'),
@@ -822,7 +822,7 @@ T = [
 ('>⌨️ PC 키 설정 <button', '>⌨️ PC keys <button'),
 ('id="mjbtn" type="button">🚪 친구 방에 코드로 들어가기</button>', 'id="mjbtn" type="button">🚪 Join a friend\'s room by code</button>'),
 ('<p>✏️ 내가 넣은 곡을 골라줘</p>', '<p>✏️ Pick a song you added</p>'),
-('<p class="optlbl">난이도 <button', '<p class="optlbl">Difficulty <button'),
+('<p class="optlbl">난이도 <span id="difnow"></span> <button', '<p class="optlbl">Difficulty <span id="difnow"></span> <button'),
 ('<p class="optlbl">모디파이어 <button', '<p class="optlbl">Modifiers <button'),
 ('<span>👻 고스트 <button', '<span>👻 Ghost <button'),
 ('<span id="keyhint" hidden>D F J K</span>데모 <span id="bestd">보통</span> 최고 기록 <b id="bestv">-</b>', '<span id="keyhint" hidden>D F J K</span>Demo <span id="bestd">Normal</span> best <b id="bestv">-</b>'),
@@ -839,7 +839,7 @@ T = [
 ('>저장 슬롯 <button', '>Save slots <button'),
 ('판정선 높이 <b id="jlv">84</b>% <button', 'Judge line height <b id="jlv">84</b>% <button'),
 ('<p class="optlbl">방 설정 <small id="rbsetwho"></small></p>', '<p class="optlbl">Room settings <small id="rbsetwho"></small></p>'),
-('<button data-v="easy">쉬움</button><button data-v="normal">보통</button><button data-v="mid">어려움</button><button data-v="hard">익스트림</button><button data-v="extreme">마스터</button><button data-v="master">그랜드마스터</button>', '<button data-v="easy">Easy</button><button data-v="normal">Normal</button><button data-v="mid">Hard</button><button data-v="hard">Extreme</button><button data-v="extreme">Master</button><button data-v="master">Grandmaster</button>'),
+('<button data-v="easy">쉬움</button><button data-v="normal">보통</button><button data-v="mid">어려움</button><button data-v="hard">익스트림</button><button data-v="extreme">마스터</button><button data-v="master">그랜드<wbr>마스터</button>', '<button data-v="easy">Easy</button><button data-v="normal">Normal</button><button data-v="mid">Hard</button><button data-v="hard">Extreme</button><button data-v="extreme">Master</button><button data-v="master">Grand<wbr>master</button>'),
 ("$('dyinfo').innerHTML=`📅 <b>${ds}</b> 오늘의 챌린지<br>🎵 곡: <b>${escH(c.song.title)}</b><br>🎚️ 난이도: <b>${dTag(c.diff)}</b><br>🧩 모디파이어: <b>${mods.join(', ')||'없음'}</b>${ACH.days.includes(c.key)?'<br>✅ 오늘 도전 완료 · 더 해서 기록 올려봐':''}`", "$('dyinfo').innerHTML=`📅 <b>${ds}</b> Today\\'s challenge<br>🎵 Song: <b>${escH(c.song.title)}</b><br>🎚️ Difficulty: <b>${dTag(c.diff)}</b><br>🧩 Modifiers: <b>${mods.join(', ')||'none'}</b>${ACH.days.includes(c.key)?'<br>✅ Done for today · play again to raise your score':''}`"),
 ('$(\'edinfo\').textContent=`"${my.name}" · ${DN[my.diff]} 채보 · PC는 ${KEYS.join(\' \')}`', '$(\'edinfo\').textContent=`"${my.name}" · ${DN[my.diff]} chart · PC keys ${KEYS.join(\' \')}`'),
 ('<div class="seg" id="ghseg"><button data-v="off">끔</button><button data-v="me">내 최고</button><button data-v="top">랭킹 1등</button></div>', '<div class="seg" id="ghseg"><button data-v="off">Off</button><button data-v="me">My best</button><button data-v="top">Rank #1</button></div>'),
