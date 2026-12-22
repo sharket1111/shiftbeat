@@ -285,11 +285,11 @@ input[type=number]{user-select:text;-webkit-user-select:text;width:100%;min-heig
 .mright input[type=range]{width:110px}
 .mini.wide{width:100%;margin:0 0 4px}
 .decob{margin:6px 0 0;font:400 18px 'Black Han Sans',sans-serif}
-.gobar{position:sticky;bottom:-10px;margin:10px -10px -10px;padding:8px 10px 10px;background:linear-gradient(rgba(22,36,150,0),rgba(22,36,150,.98) 22%);margin-top:auto}
+.gobar{flex:none;margin:8px 0 0;padding:8px;border-radius:16px;background:rgba(19,32,140,.92);box-shadow:0 -6px 18px rgba(0,0,0,.25);animation:rise .4s .2s both}
 .gobar .keys{font-size:12px;margin-top:6px;text-align:center}
 @media (max-width:560px){
  .mgrid{gap:6px}.mleft,.mright{padding:8px;border-radius:14px}
- .lhead{top:-8px;margin:-8px -8px 6px;padding:8px 8px 6px}.gobar{bottom:-8px;margin:10px -8px -8px;padding:8px}
+ .lhead{top:-8px;margin:-8px -8px 6px;padding:8px 8px 6px}
  .filebtn.add{font-size:16px;padding:0 10px}
  .ritem{flex-wrap:wrap;gap:4px}.ritem .rplay{flex:1 0 100%;order:-1;padding:6px 8px;font-size:14px}
  .ritem .rpin,.ritem .rdel{flex:1;min-height:30px;font-size:15px}.ritem .rpin.demo{display:none}
@@ -320,7 +320,7 @@ input[type=number]{user-select:text;-webkit-user-select:text;width:100%;min-heig
 .scr.on .sbody>*{animation:rise .42s .14s both}
 .scr.on .sbody>*:nth-child(2){animation-delay:.18s}.scr.on .sbody>*:nth-child(3){animation-delay:.22s}.scr.on .sbody>*:nth-child(4){animation-delay:.26s}.scr.on .sbody>*:nth-child(5){animation-delay:.3s}.scr.on .sbody>*:nth-child(n+6){animation-delay:.34s}
 .mleft,.mright{animation:none}
-.setbody{display:grid;gap:4px;align-content:start}.setbody .optlbl{margin:8px 0 2px}.setbody .row{display:flex;flex-direction:column;align-items:stretch;gap:2px;margin:4px 0}.setbody input[type=range]{width:100%}.setbody .keyset{margin:0}.setbody #decobtn{margin-top:8px}
+.setbody{display:grid;gap:4px;align-content:start}.setbody .optlbl{margin:8px 0 2px}.setbody .row{display:flex;flex-direction:column;align-items:stretch;gap:2px;margin:4px 0}.setbody input[type=range]{width:100%}.setbody .keyset{margin:0}.setbody #decobtn{margin-top:8px}.ver{margin:10px 0 0;text-align:center;font-size:11px;opacity:.5}
 /* 시작 화면 */
 #sHome{justify-content:center;gap:14px}
 #sHome .hbtns{position:absolute;top:0;right:0}
@@ -447,6 +447,7 @@ input[type=number]{user-select:text;-webkit-user-select:text;width:100%;min-heig
     <div class="keyset" id="keyset"><button data-i="0">D</button><button data-i="1">F</button><button data-i="2">J</button><button data-i="3">K</button><button data-i="4" class="kfl">플릭 ␣</button><button class="kreset" id="kreset">기본값</button></div>
     <p class="info" id="keymsg" style="min-height:18px;margin:2px 0 8px"></p>
       <button class="mini wide" id="decobtn" type="button">🎨 꾸미기</button>
+      <p class="ver">SHIFTBEAT <span id="verv"></span></p>
    </div>
   </section>
   <section class="scr" id="sSong" aria-label="곡 선택">
@@ -490,12 +491,12 @@ input[type=number]{user-select:text;-webkit-user-select:text;width:100%;min-heig
     <div id="tip" class="tip hide" role="tooltip"></div>
     <div class="row"><span>👻 고스트 <button class="ib" type="button" aria-label="설명" data-i="내 최고 기록이나 랭킹 1등의 점수 흐름이랑 같이 달려. 플레이 중 위에 앞서는지 뒤지는지 떠">i</button></span><div class="seg" id="ghseg"><button data-v="off">끔</button><button data-v="me">내 최고</button><button data-v="top">랭킹 1등</button></div></div>
     <button class="mini wide" id="ggbtn" type="button">🌌 등급 안내</button>
-    <div class="gobar">
+   </div>
+   <div class="gobar">
      <button class="big" id="go">시작</button>
      <div class="gorow"><button class="mini autob" id="autobtn" type="button">🤖 오토 시작</button><button class="mini autob" id="prbtn" type="button">🔁 연습 시작</button><button class="ibtn" id="prset" type="button" aria-label="연습 설정" title="연습 설정">⚙️</button></div>
-     <p class="keys"><span id="keyhint" hidden>D F J K</span>데모 <span id="bestd">보통</span> 최고 기록 <b id="bestv">-</b></p>
+     <p class="keys" hidden><span id="keyhint">D F J K</span><span id="bestd"></span><b id="bestv"></b></p>
     </div>
-   </div>
   </section>
  </div>
 </div>
@@ -1941,7 +1942,7 @@ async function refreshMine(){
  $('mul').classList.toggle('hide',!!my.man);$('manlbl').classList.toggle('hide',!my.man);
  for(const b of $('mul').children)b.classList.toggle('on',+b.dataset.v===my.mult);
  showRec();
- $('chinfo').textContent=`Lv ${lvFor(my.diff)} · 노트 ${n}개 · 길이 ${mm(my.buf.duration)}`+(preview.used.length?` · 기믹: ${preview.used.map(u=>GNAME[u.type]+' '+mm(u.t)).join(', ')}`:' · 곡이 짧아서 기믹 없음')+(S.sec?` · 직접 찍은 구간 ${SECR.reduce((a,k)=>a+(S.sec[k]||[]).length,0)}개`:'');
+ $('chinfo').textContent=`Lv ${lvFor(my.diff)} · 노트 ${n}개 · 길이 ${mm(my.buf.duration)}`+(S.sec?` · 직접 찍은 구간 ${SECR.reduce((a,k)=>a+(S.sec[k]||[]).length,0)}개`:'');
  fillDiffs(S);
 }
 /* 분석이 끝난 곡은 나머지 난이도 채보도 뒤에서 만들어 둠 (Lv 숫자 보여주려고) */
@@ -3130,6 +3131,10 @@ $('bpmedit').addEventListener('click',()=>$('sspop').classList.add('hide'),true)
 
 // 솔로 / 멀티 / 채보 만들기 흐름: 같은 곡 선택·플레이 설정 화면을 같이 씀
 let FLOW='solo';
+// 버전: GitHub 페이지가 옛날 파일을 캐시해서 보여주면 새 버전으로 자동 새로고침
+const BUILD='r43';
+try{$('verv').textContent=BUILD}catch(e){}
+if(typeof location!=='undefined'&&/github\.io$/.test(location.hostname)&&window.fetch)fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();if(!/^r\d+$/.test(v)||v===BUILD)return;let tried='';try{tried=sessionStorage.getItem('sb_upd')||''}catch(e){}if(tried===v)return;try{sessionStorage.setItem('sb_upd',v)}catch(e){}location.replace(location.pathname+'?v='+v)}).catch(()=>{});
 function paintFlow(){
  const m=FLOW==='multi',ed=FLOW==='edit';$('mjoin').classList.toggle('hide',!m);$('mjedit').classList.toggle('hide',!ed);
  $('songh').textContent=m?'⚔️ 대결 곡 선택':ed?'✏️ 채보 만들 곡 선택':'🎵 곡 선택';

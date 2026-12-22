@@ -194,8 +194,7 @@ T = [
 ('/* 내 노래 불러오기 */', '/* Load your own song */'),
 ('`이 설정은 처음이라 채보 만드는 중 ${Math.round(p*100)}%`', '`First time with this setting, building chart ${Math.round(p*100)}%`'),
 ("st.textContent='채보 완성! 시작 누르면 이 곡으로 플레이함';", "st.textContent='Chart ready! Press Start to play this song';"),
-("`Lv ${lvFor(my.diff)} · 노트 ${n}개 · 길이 ${mm(my.buf.duration)}`+(preview.used.length?` · 기믹: ${preview.used.map(u=>GNAME[u.type]+' '+mm(u.t)).join(', ')}`:' · 곡이 짧아서 기믹 없음')",
- "`Lv ${lvFor(my.diff)} · ${n} notes · ${mm(my.buf.duration)} long`+(preview.used.length?` · gimmicks: ${preview.used.map(u=>GNAME[u.type]+' '+mm(u.t)).join(', ')}`:' · too short for gimmicks')"),
+
 ('/* 분석이 끝난 곡은 나머지 난이도 채보도 뒤에서 만들어 둠 (Lv 숫자 보여주려고) */', '/* Once a song is analyzed, build the other difficulties in the background (to show their Lv) */'),
 ("c?my.name:'데모 비트'", "c?my.name:'Demo beat'"),
 ("lbl.textContent='분석 중...';st.textContent='파일 읽는 중';", "lbl.textContent='Analyzing...';st.textContent='Reading file';"),
@@ -825,7 +824,7 @@ T = [
 ('<p class="optlbl">난이도 <span id="difnow"></span> <button', '<p class="optlbl">Difficulty <span id="difnow"></span> <button'),
 ('<p class="optlbl">모디파이어 <button', '<p class="optlbl">Modifiers <button'),
 ('<span>👻 고스트 <button', '<span>👻 Ghost <button'),
-('<span id="keyhint" hidden>D F J K</span>데모 <span id="bestd">보통</span> 최고 기록 <b id="bestv">-</b>', '<span id="keyhint" hidden>D F J K</span>Demo <span id="bestd">Normal</span> best <b id="bestv">-</b>'),
+
 ('🔗 구글 드라이브 노래 링크 <button', '🔗 Google Drive song link <button'),
 ('<h2 id="shh">🌐 공유 채보 <button', '<h2 id="shh">🌐 Shared charts <button'),
 ('<p class="optlbl">칭호 <button', '<p class="optlbl">Title <button'),
@@ -857,6 +856,8 @@ T = [
 ('<h2 id="ggh">🌌 등급 안내</h2><button id="ggclose" aria-label="등급 안내 닫기">', '<h2 id="ggh">🌌 Grade guide</h2><button id="ggclose" aria-label="Close grade guide">'),
 ('<h2 id="rkh">🏆 온라인 랭킹 ', '<h2 id="rkh">🏆 Online ranking '),
 (' // 오토·연습은 버튼 누를 때만 그 판에 켜짐', ' // auto and practice are only on for the run their button starts'),
+('`Lv ${lvFor(my.diff)} · 노트 ${n}개 · 길이 ${mm(my.buf.duration)}`', '`Lv ${lvFor(my.diff)} · ${n} notes · ${mm(my.buf.duration)} long`'),
+('// 버전: GitHub 페이지가 옛날 파일을 캐시해서 보여주면 새 버전으로 자동 새로고침', '// version: if GitHub Pages serves a cached old file, reload into the new version'),
 # leftovers
 ('// 저장 공간 아끼려고 줄여서 JPG로 보관 (사진은 이 기기 밖으로 안 나감)', '// downscaled to JPG to save space (photos never leave this device)'),
 
