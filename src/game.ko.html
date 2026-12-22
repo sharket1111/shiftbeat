@@ -283,7 +283,7 @@ input[type=number]{user-select:text;-webkit-user-select:text;width:100%;min-heig
 /* ===== 꾸미기 팝업 ===== */
 .pop{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:16px;background:rgba(8,14,70,.45);animation:fadein .2s;touch-action:pan-y}
 .pop.hide{display:none}
-.popcard{width:100%;max-width:440px;max-height:100%;display:flex;flex-direction:column;background:rgba(19,32,140,.94);border-radius:20px;padding:14px;box-shadow:0 18px 50px rgba(0,0,0,.45);animation:pop .35s cubic-bezier(.2,1.3,.4,1) both}
+.popcard{width:100%;max-width:440px;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);display:flex;flex-direction:column;background:rgba(19,32,140,.94);border-radius:20px;padding:14px;box-shadow:0 18px 50px rgba(0,0,0,.45);animation:pop .35s cubic-bezier(.2,1.3,.4,1) both}
 .pophead{display:flex;align-items:center;justify-content:space-between}
 .plrow{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 8px}.plrow #rkbtn{max-width:44vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .olrow{display:grid;grid-template-columns:28px 1fr auto;gap:2px 8px;align-items:baseline;padding:7px 10px;border-radius:12px;background:rgba(255,255,255,.07);margin:0 0 5px;text-align:left}
@@ -299,6 +299,7 @@ input[type=number]{user-select:text;-webkit-user-select:text;width:100%;min-heig
 .gim .mb{display:block;font:700 11px 'Noto Sans KR',sans-serif;opacity:.75;margin-top:2px}#radbtn .mb{display:inline;margin-left:6px}.gmmul{color:#ffe14d;font-weight:700}
 .shrow{display:grid;grid-template-columns:1fr auto auto;gap:6px;align-items:center;padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.07);margin:0 0 6px}.shrow b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.shrow small{opacity:.75;font-size:12px}.shrow .mini{margin:0}
 #shbtn{margin:6px 0 0}
+.rbset{margin:8px 0 4px;padding:10px;border-radius:14px;background:rgba(255,255,255,.07)}.rbset .optlbl{margin:0 0 4px}.rbset .info{margin:0 0 8px}#rbctl{display:grid;gap:8px}#rbsong{min-height:42px;border-radius:12px;border:0;padding:0 10px;font:700 14px 'Noto Sans KR',sans-serif;background:rgba(255,255,255,.92);color:#13208c;max-width:100%}#rbdif button{padding:0 4px;font-size:13px;flex:1}#rbmod{padding-left:0}#rbmod button{min-height:36px}
 .rbcode{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;margin:0 0 8px}.rbcode b{font:400 32px 'Black Han Sans',sans-serif;letter-spacing:4px;color:#ffe14d;text-align:center}.rbcode .mini{margin:0}
 #rbcode{text-transform:uppercase;letter-spacing:3px}
 .turnwho{font-size:44px!important;line-height:1.2;margin:10px 0}
@@ -373,7 +374,7 @@ input[type=number]{user-select:text;-webkit-user-select:text;width:100%;min-heig
      <button data-k="echo" style="--c:#ffe14d" data-tip="메아리 노트: 메아리 구간에서 내가 친 박자가 2박 뒤에 점선 노트로 돌아옴 (마스터는 반대쪽 레인으로). 난이도가 높을수록 노트가 많아지고 익스트림부터는 메아리랑 겹쳐서 옴. 헛친 것도 돌아오니까 막 누르면 손해"><b>메아리 <i></i></b></button>
      <button data-k="flip" style="--c:#5ff0ff" data-tip="중력 반전: 판정선이 위로 올라가고 노트가 아래에서 위로 올라옴"><b>중력 반전 <i></i></b></button>
      <button data-k="merge" style="--c:#ff5fa8" data-tip="레인 합체: 클라이맥스에 4키가 2키로 합쳐짐. D나 F는 왼쪽, J나 K는 오른쪽"><b>레인 합체 <i></i></b></button>
-     <button data-k="bounce" style="--c:#7dffb0" data-tip="플릭 노트: 겹꺾쇠 붙은 노트는 친 다음 바로 꺾쇠 방향으로 쓸어올려야 판정이 들어감. 폰은 친 손가락 그대로 쓸기, PC는 레인 키 + 플릭 키(기본 스페이스). 0.3초 안에 안 하면 MISS"><b>플릭 노트 <i></i></b></button>
+     <button data-k="bounce" style="--c:#7dffb0" data-tip="플릭 노트: 겹꺾쇠 붙은 노트는 친 다음 바로 꺾쇠 방향으로 쓸어올려야 판정이 들어감. 폰은 친 손가락 그대로 쓸기, PC는 레인 키 + 플릭 키(기본 스페이스), 아니면 같은 레인 키를 빠르게 한 번 더. 0.3초 안에 안 하면 MISS"><b>플릭 노트 <i></i></b></button>
      <div class="chips" id="sk"><span>셔플 종류</span><button data-k="pair" data-tip="짝 바꾸기: D↔F, J↔K처럼 옆 레인 노트끼리 자리 바꿈">짝 바꾸기</button><button data-k="mirror" data-tip="좌우 반전: D 노트가 K로, F 노트가 J로 내려오는 식으로 좌우가 뒤집힘">좌우 반전</button><button data-k="side" data-tip="양쪽 교체: 왼쪽 두 줄이랑 오른쪽 두 줄이 통째로 자리 바꿈">양쪽 교체</button><button data-k="random" data-tip="랜덤: 아무렇게나 섞임">랜덤</button></div>
     </div>
     <p class="keys" style="margin:0 0 12px">PC는 마우스 올리면, 폰은 꾹 누르면 설명이 나옴</p>
@@ -464,6 +465,15 @@ input[type=number]{user-select:text;-webkit-user-select:text;width:100%;min-heig
     <div class="rbcode"><span>방 코드</span><b id="rbc">------</b><button class="mini" id="rbcopy">복사</button></div>
     <p class="info" id="rbinfo"></p>
     <div id="rbpl"></div>
+    <div class="rbset" id="rbset">
+     <p class="optlbl">방 설정 <small id="rbsetwho">방장이 바꾸면 다 같이 바뀌어</small></p>
+     <p class="info" id="rbsum"></p>
+     <div id="rbctl">
+      <select id="rbsong" aria-label="대결 곡"></select>
+      <div class="seg full" id="rbdif"><button data-v="easy">쉬움</button><button data-v="normal">보통</button><button data-v="hard">어려움</button><button data-v="extreme">익스트림</button><button data-v="master">마스터</button></div>
+      <div class="chips" id="rbmod"><button data-k="hold">롱노트</button><button data-k="shuffle">셔플</button><button data-k="echo">메아리</button><button data-k="flip">중력 반전</button><button data-k="merge">합체</button><button data-k="bounce">플릭</button><button data-k="radial">원형</button></div>
+     </div>
+    </div>
     <button class="big hide" id="rbgo">시작!</button>
     <p class="info hide" id="rbwait">방장이 시작하면 3초 뒤 같이 시작해. 이 창은 열어두든 닫든 상관없어</p>
     <button class="ghost" id="rbleave">방 나가기</button>
@@ -1257,6 +1267,7 @@ function heard(){
  if(!ac)return 0;
  const pn=performance.now()/1000;let est=null;
  if(ac.getOutputTimestamp){try{const ts=ac.getOutputTimestamp();if(ts&&ts.contextTime>0&&ts.performanceTime>0)est=ts.contextTime+pn-ts.performanceTime/1000}catch(e){}}
+ if(est!=null&&(ac.state!=='running'||est>ac.currentTime+.15||est<ac.currentTime-.5))est=null; // 멈췄다 풀린 직후엔 출력 시각이 옛날 값이라 버림 (안 그러면 노래가 앞으로 튀어서 노트가 전부 MISS)
  if(est==null)est=ac.currentTime-Math.min(.05,ac.baseLatency||0);
  const d=est-pn;
  if(clk==null||Math.abs(d-clk)>.08)clk=d;else clk+=(d-clk)*.1;
@@ -1566,7 +1577,7 @@ function draw(now,live){
 
 /* ===== 게임 흐름 ===== */
 function show(id){for(const o of['menu','paused','result','calib','turn'])$(o).classList.toggle('hide',o!==id);$('cdn').classList.add('hide');if(id==='menu')setTimeout(marq,30);$('hud').classList.toggle('hide',id!=null&&id!=='paused')}
-function start(loopN){
+function start(loopN,atMs){
  if(!ac)initAudio();PRN=typeof loopN==='number'?loopN:1;
  ac.resume&&ac.resume().catch(()=>{});
  if(mode==='custom'&&my&&!(my.charts&&my.charts[rawKey(my)])){$('anal').textContent='아직 채보 만드는 중이야. 잠깐만!';return}
@@ -1576,7 +1587,7 @@ function start(loopN){
  if(PRA){const b=Math.max(PRA.a+1,Math.min(PRA.b,cur.end));cur.notes=cur.notes.filter(n=>n.t>=PRA.a-.02&&n.t<=b);cur.end=b+1;SEG0=PRA.a>0?PRA.a-1.6*RATE:0}
  lo=0;stats={p:0,gr:0,g:0,b:0,m:0,mc:0};combo=0;score=0;lastJudge=null;
  held=[0,0,0,0];flash=[-9,-9,-9,-9];holds=[];FL=[];lastFk=-9;FX=[];comboAt=-9;missAt=-9;mile=null;$('sc').textContent='0';
- MAXS=calcMax(cur);initGauge();paintGauge();startAt=ac.currentTime+.6;nextStep=0;while(SEG0>0&&b2t(cur.tm,nextStep/4)<SEG0)nextStep++;state='play';show(null);$('pz').classList.toggle('hide',noPause());
+ MAXS=calcMax(cur);initGauge();paintGauge();startAt=ac.currentTime+(atMs?Math.max(.05,(atMs-Date.now())/1000):.6);nextStep=0;while(SEG0>0&&b2t(cur.tm,nextStep/4)<SEG0)nextStep++;state='play';show(null);$('pz').classList.toggle('hide',noPause());
  if(cur.custom){
   src=ac.createBufferSource();src.buffer=my.buf;if(src.playbackRate)src.playbackRate.value=RATE;src.connect(master);if(SEG0>=0)src.start(startAt,SEG0);else src.start(startAt-SEG0/RATE,0);
   for(const e of cur.events)if(e.label){const q=spbAt(cur.tm,e.t-.01),t=startAt+(e.t-2*q-SEG0)/RATE;if(t>ac.currentTime&&e.t<=cur.end)whoosh(t,2*q/RATE,.14)}
@@ -1591,7 +1602,9 @@ function resume(){ // 3초 세고 다시 시작
  if(state!=='pause')return;state='cnt';show(null);let n=3;const C=$('cdn');
  const tick=()=>{if(state!=='cnt')return;
   if(n>0){C.innerHTML='<span>'+n+'</span>';C.classList.remove('hide');n--;cdT=setTimeout(tick,1000);return}
-  C.classList.add('hide');cdT=null;ac.resume&&ac.resume();state='play';const now=songTime();for(const h of holds.slice())if(!held[h.hl])endHold(h,false,now)};
+  C.classList.add('hide');cdT=null;
+  const go=()=>{if(state!=='cnt')return;clk=null;state='play';const now=songTime();for(const h of holds.slice())if(!held[h.hl])endHold(h,false,now)};
+  Promise.resolve(ac.resume&&ac.resume()).then(go,go)}; // 소리가 진짜 다시 나기 시작한 다음에 플레이 재개
  tick()}
 function stopSrc(){if(src){try{src.stop()}catch(e){}src.disconnect();src=null}}
 function toMenu(){stopSrc();state='menu';cur=preview;if(ac&&ac.state==='suspended')ac.resume();show('menu');renderRecents()}
@@ -1622,7 +1635,7 @@ addEventListener('keydown',e=>{
  if(kWait>=0){e.preventDefault();if(e.code==='Escape'){kWait=-1;$('keymsg').textContent='';paintSettings();return}
   const j=KB.indexOf(e.code),nk=KB.slice();if(j>=0&&j!==kWait)nk[j]=KB[kWait];nk[kWait]=e.code; // 이미 쓰는 키면 서로 자리 바꿈
   setKeys(nk);$('keymsg').textContent=(kWait===4?'플릭 키':`${kWait+1}번 레인`)+` = ${kLabel(e.code)}`+(j>=0&&j!==kWait?` (원래 그 키 쓰던 레인이랑 바꿨어)`:'');kWait=-1;save();paintSettings();return}
- if(e.code in KEYMAP){e.preventDefault();if(!e.repeat)press(KEYMAP[e.code]);return}
+ if(e.code in KEYMAP){e.preventDefault();if(e.repeat)return;const L=KEYMAP[e.code];if(state==='play'&&!AUTO&&FL.some(f=>f.lane===L)){held[L]=1;flash[L]=songTime();flick(L);return}press(L);return} // PC: 플릭 노트는 같은 키를 빠르게 한 번 더 눌러도 됨
  if(e.code===KB[4]&&state==='play'){e.preventDefault();if(!e.repeat)flick(null);return}
  if(!$('decopop').classList.contains('hide')){if(e.code==='Escape')closeDeco();return}
  if(!$('plpop').classList.contains('hide')){if(e.code==='Escape')closePl();return}
@@ -1712,7 +1725,7 @@ async function refreshMine(){
   S.charts[rawKey(S)]=genRaw(S);S.lv={};persist(S);
  }
  if(my!==S)return;
- preview=fromRaw(S.charts[rawKey(S)],S.diff);if(state==='menu')cur=preview;paintLv();paintShare();
+ preview=fromRaw(S.charts[rawKey(S)],S.diff);if(state==='menu')cur=preview;paintLv();paintShare();rbDirty();
  const n=preview.notes.length;
  $('bpmv').textContent=tmBpm(preview.tm).join('→');
  $('mul').classList.toggle('hide',!!my.man);$('manlbl').classList.toggle('hide',!my.man);
@@ -1761,6 +1774,7 @@ function setMode(m){
  $('songname').textContent=c?my.name:'데모 비트';setTimeout(marq,0);
  if(c&&my.video)setVid(my.video,my.rec&&my.rec.id+(my.vself?'s':'b'));if(c)paintVid();
  if(c)refreshMine();else{preview=buildChart(CHART);if(state==='menu')cur=preview}
+ rbDirty();
 }
 $('file').addEventListener('change',async e=>{
  const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
@@ -1787,7 +1801,8 @@ async function addSongFile(f){ // 곡 추가: 파일 읽고 박자 분석해서 
  }
  lbl.textContent='+ 곡 추가';return ok;
 }
-$('dif').addEventListener('click',e=>{const bt=e.target.closest?e.target.closest('button'):e.target,v=bt&&bt.dataset&&bt.dataset.v;if(v){if(FORCED(v)&&v!==diff){OPT={...ALLON,sk:{...ALLON.sk}};demoLv={};$('anal').textContent=`${DN[v]}는 모디파이어가 전부 켜진 채로 시작해. 끄면 점수 배율이 내려가`}diff=v;if(my)my.diff=v;save();paintSettings();if(mode==='custom'&&my){refreshMine();persist(my)}else{preview=buildChart(CHART);if(state==='menu')cur=preview}}});
+$('dif').addEventListener('click',e=>{const bt=e.target.closest?e.target.closest('button'):e.target,v=bt&&bt.dataset&&bt.dataset.v;if(v)pickDiff(v)});
+function pickDiff(v){{if(FORCED(v)&&v!==diff){OPT={...ALLON,sk:{...ALLON.sk}};demoLv={};$('anal').textContent=`${DN[v]}는 모디파이어가 전부 켜진 채로 시작해. 끄면 점수 배율이 내려가`}diff=v;if(my)my.diff=v;save();paintSettings();if(mode==='custom'&&my){refreshMine();persist(my)}else{preview=buildChart(CHART);if(state==='menu')cur=preview}}rbDirty()}
 $('regen').addEventListener('click',()=>{if(!my||busy)return;delete my.charts[rawKey(my)];$('anal').textContent='채보 새로 만드는 중';refreshMine().then(()=>{if(my&&my.charts[rawKey(my)])$('anal').textContent='새 채보 완성! 이 난이도 기록은 그대로 남아 있어'})});
 $('mul').addEventListener('click',e=>{const v=e.target.dataset&&e.target.dataset.v;if(v&&my){my.mult=+v;refreshMine();persist(my)}});
 /* 최근 불러온 노래: 음악 파일 + 만든 채보를 이 기기(IndexedDB)에만 저장 */
@@ -1964,7 +1979,7 @@ $('bgfile').addEventListener('change',e=>{
  im.onerror=()=>{URL.revokeObjectURL(url);$('bgpinfo').textContent='이 사진은 못 읽었어. 다른 사진으로 해봐'};
  im.src=url;
 });
-function optChanged(){save();paintSettings();if(mode==='custom'&&my)refreshMine();else{preview=buildChart(CHART);if(state==='menu')cur=preview}}
+function optChanged(){save();paintSettings();rbDirty();if(mode==='custom'&&my)refreshMine();else{preview=buildChart(CHART);if(state==='menu')cur=preview}}
 /* 모디파이어 설명: 마우스는 올리면, 폰은 꾹 누르면(0.45초) 말풍선. 꾹 누른 뒤엔 켜기/끄기 안 바뀜 */
 let tipT=null,lpT=null,lpDone=false;
 function showTip(b){
@@ -2297,6 +2312,37 @@ function chartHash(ch){let h=2166136261;const s=ch.notes.filter(n=>!n.echo).map(
 let RB=null;const RBA='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const rbRef=(...p)=>FBS.F.doc(FBS.db,'rooms',...p);
 function rbCfg(){return{song:mode==='custom'&&my&&my.rec?{name:my.name.slice(0,120),size:my.rec.size,dur:Math.round(my.rec.dur||0)}:0,diff,mult:mode==='custom'&&my?my.mult:1,o:{...OPT,sk:{...OPT.sk}},R:RADIAL?1:0}}
+const OK6=['hold','shuffle','echo','flip','merge','bounce'];
+// 방 설정 요약 문자열: 둘이 같으면 같은 설정
+function cfgSig(c){if(!c)return '';const o=c.o||{},sk=o.sk||{};return [c.song?c.song.name+'|'+c.song.size:'demo',c.diff,c.mult||1,OK6.map(k=>o[k]?1:0).join(''),['pair','mirror','side','random'].map(k=>sk[k]?1:0).join(''),c.R?1:0].join('/')}
+function warmAudio(){try{if(!ac)initAudio();ac.resume&&ac.resume().catch(()=>{})}catch(e){}} // 버튼 누를 때 소리 미리 깨워둠 (시작할 때 렉 방지)
+// 서버 시계랑 내 시계 차이: 두 기기가 같은 순간에 시작하려고 씀
+let SOFF=0,SRTT=1e9;
+async function rbClock(code){
+ const F=FBS.F,ref=rbRef(code,'players',OL.user.uid);
+ for(let i=0;i<3;i++){try{const t0=Date.now();await F.setDoc(ref,{at:F.serverTimestamp()},{merge:true});const t1=Date.now();const s=await (F.getDocFromServer||F.getDoc)(ref);const a=s.exists()&&s.data().at;if(a&&a.toMillis&&t1-t0<SRTT){SRTT=t1-t0;SOFF=a.toMillis()-(t0+t1)/2}}catch(e){}}
+}
+// 방장: 로비에서 곡·난이도·모디파이어 바꾸면 방에 바로 올림
+let rbT=null;
+function rbDirty(){if(!RB||!RB.host)return;clearTimeout(rbT);rbT=setTimeout(()=>rbSync(),350)}
+async function rbSync(){
+ const me=RB;if(!me||!me.host||!FBS||!OL.user)return;clearTimeout(rbT);
+ if(state==='play'||state==='turn'||state==='pause'||state==='cnt')return;
+ if(mode==='custom'&&my&&!(my.charts&&my.charts[rawKey(my)])){rbT=setTimeout(()=>rbSync(),600);return} // 채보 만드는 중이면 조금 있다 다시
+ const c=rbCfg(),ch=chartNow(),h=chartHash(ch),R=me.room||{};me.ch=ch;
+ if(cfgSig(c)===cfgSig(R)&&h===R.h&&chartTitle(ch)===R.title)return;
+ try{await FBS.F.updateDoc(rbRef(me.code),{...c,h,title:chartTitle(ch)});FBS.F.setDoc(rbRef(me.code,'players',OL.user.uid),{hash:h},{merge:true}).catch(()=>{});$('btmsg').textContent='방 설정 바꿨어. 친구 화면에도 바로 바뀌어'}
+ catch(e){$('btmsg').textContent='방 설정을 못 바꿨어. 파이어베이스 규칙을 새로 붙여넣었는지 확인해줘'}
+}
+// 참가자: 방장이 바꾼 설정을 내 화면에 맞춤 (플레이 중이면 끝나고)
+async function rbApply(d,quiet){
+ const me=RB;if(!me||me.host)return;
+ if(!quiet&&(state==='play'||state==='turn'||state==='pause'||state==='cnt')){me.pend=true;return}
+ me.pend=false;me.sig=cfgSig(d);const m=$('btmsg');
+ const err=await applyCfg(d,t=>{m.textContent=t});if(RB!==me)return;
+ me.ch=chartNow();FBS.F.setDoc(rbRef(me.code,'players',OL.user.uid),{hash:chartHash(me.ch)},{merge:true}).catch(()=>{});
+ m.textContent=err||'방장이 방 설정을 바꿨어';paintRb();
+}
 // 방 설정(곡·난이도·모디파이어)을 내 화면에 맞춤. 문제가 있으면 안내 문구를 돌려줌
 async function applyCfg(c,say){
  if(c.song){
@@ -2313,13 +2359,14 @@ async function applyCfg(c,say){
 }
 function rbRestore(p){if(!p)return;diff=p.diff;OPT=p.opt;RADIAL=p.radial;if(my){my.diff=diff;if(p.mult!=null)my.mult=p.mult;persist(my)}save();paintSettings();if(mode==='custom'&&my)refreshMine();else{preview=buildChart(CHART);if(state==='menu')cur=preview}}
 async function rbEnter(code,host,ch,prev){
- const F=FBS.F;RB={code,host,ch,prev,room:null,pl:{},unsub:[],round:-1,last:0,auto:AUTO};AUTO=false;paintSettings();
+ const F=FBS.F;RB={code,host,ch,prev,room:null,pl:{},unsub:[],round:-1,last:0,auto:AUTO,sig:cfgSig(rbCfg())};AUTO=false;paintSettings();
  await F.setDoc(rbRef(code,'players',OL.user.uid),{name:olName(),score:0,combo:0,acc:0,rank:'',done:false,hash:chartHash(ch),round:0,at:F.serverTimestamp()});
- const me=RB;
+ const me=RB;rbClock(code);
  me.unsub.push(F.onSnapshot(rbRef(code),s=>{if(RB!==me)return;if(!s.exists()){rbGone();return}const d=s.data(),first=!me.room;me.room=d;
-  if(first)me.round=d.state==='play'?d.round:(d.round||0);else if(d.state==='play'&&d.round>me.round){me.round=d.round;rbStart()}
-  paintRb()},()=>{if(RB===me)rbGone()}));
- me.unsub.push(F.onSnapshot(F.collection(FBS.db,'rooms',code,'players'),s=>{if(RB!==me)return;me.pl={};s.forEach(x=>{me.pl[x.id]=x.data()});paintRb();if(state==='result'&&BT&&BT.kind==='room')rbResultPaint()}));
+  if(first)me.round=d.state==='play'?d.round:(d.round||0);else if(d.state==='play'&&d.round>me.round){me.round=d.round;rbStart();return}
+  if(!me.host&&!first&&cfgSig(d)!==me.sig)rbApply(d);
+  if(state!=='play')paintRb()},()=>{if(RB===me)rbGone()}));
+ me.unsub.push(F.onSnapshot(F.collection(FBS.db,'rooms',code,'players'),s=>{if(RB!==me)return;me.pl={};s.forEach(x=>{me.pl[x.id]=x.data()});if(state!=='play')paintRb();if(state==='result'&&BT&&BT.kind==='room')rbResultPaint()}));
  paintRb();
 }
 function rbStop(){const r=RB;if(!r)return null;RB=null;r.unsub.forEach(u=>{try{u()}catch(e){}});BT=null;AUTO=!!r.auto;$('btres').classList.add('hide');$('again').textContent='다시 하기';$('again').disabled=false;return r}
@@ -2334,11 +2381,21 @@ function rbPush(final){
  const d=final?{...final,done:true}:{score,combo,acc:+acc.toFixed(1),round:RB.round};
  F.setDoc(rbRef(RB.code,'players',OL.user.uid),{...d,at:F.serverTimestamp()},{merge:true}).catch(()=>{});
 }
-function rbStart(){
- const R=RB.round;BT={kind:'room',chart:RB.ch};closeBt();stopSrc();state='turn';show('turn');$('turngo').classList.add('hide');
+async function rbStart(){
+ const R=RB.round,me=RB,room=me.room||{};
+ // 정해진 시각(서버 시계 기준)에 다 같이 시작. 내 설정이 방이랑 다르면 먼저 맞춤
+ const target=room.go?room.go-SOFF:Date.now()+3600;
+ closeBt();stopSrc();state='turn';show('turn');$('turngo').classList.add('hide');$('turnwho').textContent='3';warmAudio();
+ if(!me.host&&(me.pend||cfgSig(room)!==cfgSig(rbCfg())))await rbApply(room,true);
+ if(RB!==me||me.round!==R)return;
+ BT={kind:'room',chart:me.ch};
  const F=FBS.F;F.setDoc(rbRef(RB.code,'players',OL.user.uid),{name:olName(),score:0,combo:0,acc:0,rank:'',done:false,hash:chartHash(RB.ch),round:R,at:F.serverTimestamp()}).catch(()=>{});
  $('turnsub').textContent=`⚔️ 실시간 대결 · 방 ${RB.code}`;$('turninfo').textContent=RB.room&&RB.room.title||'';
- let n=3;const step=()=>{if(!RB||RB.round!==R||state!=='turn')return;$('turnwho').textContent=n>0?String(n):'GO!';if(n<=0){setTimeout(()=>{if(RB&&RB.round===R&&state==='turn')start()},350);return}n--;setTimeout(step,1000)};step();
+ const goAt=target-600;let fired=false;
+ const tick=()=>{if(!RB||RB.round!==R||state!=='turn'||fired)return;const left=goAt-Date.now();
+  $('turnwho').textContent=left>0?String(Math.max(1,Math.min(3,Math.ceil(left/1000)))):'GO!';
+  if(left<=0){fired=true;start(1,target);return}
+  setTimeout(tick,Math.max(10,Math.min(100,left)))};tick();
 }
 const rbRows=()=>Object.entries(RB.pl).filter(([,p])=>p.round===RB.round).map(([id,p])=>({id,...p})).sort((a,b)=>b.score-a.score);
 function rbResultPaint(){
@@ -2349,9 +2406,9 @@ function rbResultPaint(){
 }
 function btResult(rk,acc,au){
  if(!(BT&&BT.kind==='room'&&RB)){$('btres').classList.add('hide');$('again').textContent='다시 하기';$('again').disabled=false;return}
- rbPush({score,combo:stats.mc,acc:+acc.toFixed(1),rank:rk,round:RB.round});rbResultPaint();
+ rbPush({score,combo:stats.mc,acc:+acc.toFixed(1),rank:rk,round:RB.round});rbResultPaint();if(RB.pend&&RB.room)setTimeout(()=>rbApply(RB.room),0);if(RB.host)rbDirty();
 }
-async function btAgain(){if(!RB){start();return}if(!RB.host)return;try{await FBS.F.updateDoc(rbRef(RB.code),{state:'play',round:(RB.room.round||0)+1})}catch(e){}}
+async function btAgain(){if(!RB){start();return}if(!RB.host)return;await rbSync();try{await FBS.F.updateDoc(rbRef(RB.code),{state:'play',round:(RB.room.round||0)+1,go:Math.round(Date.now()+SOFF+4000)})}catch(e){$('btmsg').textContent='시작을 못 했어. 파이어베이스 규칙을 새로 붙여넣었는지 확인해줘'}}
 function btEnd(){if(RB){BT=null;$('btres').classList.add('hide');$('again').textContent='다시 하기';$('again').disabled=false}}
 // 플레이 중 왼쪽 위 실시간 점수판
 function rbHud(){
@@ -2368,16 +2425,41 @@ function paintRb(){
  $('rbc').textContent=RB.code;const R=RB.room||{},rs=Object.entries(RB.pl).map(([id,p])=>({id,...p}));
  $('rbinfo').textContent=(R.title||'')+(R.state==='play'&&RB.round<(R.round||0)?' · 지금 판 진행 중이야. 끝나면 같이 해':'');
  $('rbpl').innerHTML=rs.map(p=>`<div class="olrow${OL.user&&p.id===OL.user.uid?' me':''}"><span>${R.host===p.id?'👑':'·'}</span><b>${escH(p.name||'?')}</b><em>${p.hash===R.h?'✓':'⚠'}</em><small>${p.hash===R.h?'같은 채보':'채보가 달라 (곡 파일 필요)'}</small></div>`).join('');
+ paintRbSet(R);
  const gb=$('rbgo');gb.classList.toggle('hide',!RB.host);gb.disabled=rs.length<2;
  $('rbwait').classList.toggle('hide',RB.host);
 }
+// 로비 방 설정: 방장은 곡·난이도·모디파이어를 여기서 바로 바꿈, 참가자는 보기만
+const RBMN={hold:'롱노트',shuffle:'셔플',echo:'메아리',flip:'중력 반전',merge:'합체',bounce:'플릭'};
+function paintRbSet(R){
+ const host=RB.host,c=host?rbCfg():R,o=c.o||{};
+ const mods=OK6.filter(k=>o[k]).map(k=>RBMN[k]).concat(c.R?['원형']:[]);
+ $('rbsum').textContent=`🎵 ${c.song?c.song.name:'데모 비트'} · ${DN[c.diff]||''} · 모디파이어: ${mods.length?mods.join(', '):'없음'}`;
+ $('rbsetwho').textContent=host?'여기서 바꾸면 친구 화면도 바로 바뀌어':'방장이 바꾸면 같이 바뀌어';
+ $('rbctl').classList.toggle('hide',!host);if(!host)return;
+ const sel=$('rbsong'),cv=mode==='custom'&&my&&my.rec?String(my.rec.id):'demo';
+ const opts=[['demo','데모 비트']].concat(recents.map(r=>[String(r.id),r.name]));
+ const key=opts.map(x=>x.join('\u0001')).join('\u0002');
+ if(sel.dataset.k!==key){sel.dataset.k=key;sel.innerHTML=opts.map(([v,n])=>`<option value="${escH(v)}">${escH(n)}</option>`).join('')}
+ sel.value=cv;sel.disabled=busy;
+ for(const b of $('rbdif').children)b.classList.toggle('on',b.dataset.v===diff);
+ for(const b of $('rbmod').children){const k=b.dataset.k;b.classList.toggle('on',k==='radial'?RADIAL:!!OPT[k])}
+}
+$('rbsong').addEventListener('change',async e=>{
+ if(!RB||!RB.host)return;const v=e.target.value,m=$('btmsg');
+ try{if(v==='demo'){if(mode!=='demo')setMode('demo')}else{m.textContent='곡 여는 중';const full=await tx('readonly',s=>s.get(isNaN(+v)?v:(recents.find(r=>String(r.id)===v)||{}).id));if(!full)throw 0;await openRec(full);m.textContent='곡 바꿨어'}}
+ catch(err){m.textContent='그 곡을 못 열었어'}
+ rbDirty();paintRb();
+});
+$('rbdif').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!RB||!RB.host)return;pickDiff(b.dataset.v);rbDirty();paintRb()});
+$('rbmod').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!RB||!RB.host)return;const k=b.dataset.k;if(k==='radial')RADIAL=!RADIAL;else OPT[k]=OPT[k]?0:1;optChanged();rbDirty();paintRb()});
 function openBt(){$('btmsg').textContent='';paintRb();$('btpop').classList.remove('hide');setTimeout(()=>$('btclose').focus(),50);if(!FBS&&localStorage.getItem&&OL.user===null)fbLoad().catch(()=>{})}
 function closeBt(){if($('btpop').classList.contains('hide'))return;$('btpop').classList.add('hide');if(state==='menu')$('btbtn').focus()}
 $('btbtn').onclick=openBt;$('btclose').onclick=closeBt;
 $('btpop').addEventListener('click',e=>{if(e.target.id==='btpop')closeBt()});
 $('rblogin').onclick=()=>{closeBt();openAc()};
 $('rbmake').onclick=async()=>{
- const m=$('btmsg');if(!OL.user||!FBS){m.textContent='먼저 오른쪽 위에서 구글 로그인해줘';return}
+ const m=$('btmsg');warmAudio();if(!OL.user||!FBS){m.textContent='먼저 오른쪽 위에서 구글 로그인해줘';return}
  if(mode==='custom'&&my&&!(my.charts&&my.charts[rawKey(my)])){m.textContent='아직 채보 만드는 중이야. 잠깐만!';return}
  m.textContent='방 만드는 중';
  try{
@@ -2389,7 +2471,7 @@ $('rbmake').onclick=async()=>{
  }catch(e){m.textContent='방을 못 만들었어. 파이어베이스 규칙을 새로 붙여넣었는지 확인해줘'}
 };
 $('rbjoin').onclick=async()=>{
- const m=$('btmsg');if(!OL.user||!FBS){m.textContent='먼저 오른쪽 위에서 구글 로그인해줘';return}
+ const m=$('btmsg');warmAudio();if(!OL.user||!FBS){m.textContent='먼저 오른쪽 위에서 구글 로그인해줘';return}
  const code=$('rbcode').value.trim().toUpperCase().replace(/[^A-Z0-9]/g,'');if(code.length!==6){m.textContent='방 코드 6자리를 넣어줘';return}
  m.textContent='방 찾는 중';const prev={diff,opt:cl(OPT),radial:RADIAL,mult:my?my.mult:null};
  try{
@@ -2400,7 +2482,7 @@ $('rbjoin').onclick=async()=>{
  }catch(e){rbRestore(prev);m.textContent='방에 못 들어갔어. 다시 해봐'}
 };
 $('rbcopy').onclick=async()=>{if(!RB)return;let ok=false;try{await navigator.clipboard.writeText(RB.code);ok=true}catch(e){}$('btmsg').textContent=ok?'방 코드 복사했어':'방 코드: '+RB.code};
-$('rbgo').onclick=()=>btAgain();
+$('rbgo').onclick=()=>{warmAudio();btAgain()};
 $('rbleave').onclick=async()=>{await rbLeave();$('btmsg').textContent='방에서 나왔어'};
 addEventListener('beforeunload',()=>{if(RB&&FBS&&OL.user){try{FBS.F.deleteDoc(rbRef(RB.code,'players',OL.user.uid))}catch(e){}}});
 

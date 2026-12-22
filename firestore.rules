@@ -76,13 +76,14 @@ service cloud.firestore {
     }
     function okRoom() {
       let d = request.resource.data;
-      return d.keys().hasOnly(['host', 'hostName', 'state', 'song', 'diff', 'mult', 'o', 'R', 'h', 'title', 'at', 'round'])
+      return d.keys().hasOnly(['host', 'hostName', 'state', 'song', 'diff', 'mult', 'o', 'R', 'h', 'title', 'at', 'round', 'go'])
         && d.hostName is string && d.hostName.size() <= 20
         && d.state in ['wait', 'play']
         && d.diff is string && d.diff.size() <= 10
         && d.title is string && d.title.size() <= 120
         && d.h is string && d.h.size() <= 20
-        && d.round is int && d.round >= 0;
+        && d.round is int && d.round >= 0
+        && (!('go' in d) || d.go is int);
     }
     function okPlayer() {
       let d = request.resource.data;
