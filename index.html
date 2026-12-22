@@ -288,8 +288,8 @@ input[type=number]{user-select:text;-webkit-user-select:text;width:100%;min-heig
 .scr{position:absolute;inset:max(10px,env(safe-area-inset-top)) 10px max(10px,env(safe-area-inset-bottom));display:none;flex-direction:column;min-height:0}
 .scr.on,.scr.leave{display:flex}
 .scr.leave{pointer-events:none}
-.scr.on.fwd{animation:scrInR .42s cubic-bezier(.2,.9,.3,1.05) both}.scr.on.bwd{animation:scrInL .42s cubic-bezier(.2,.9,.3,1.05) both}
-.scr.leave.fwd{animation:scrOutL .32s ease-in both}.scr.leave.bwd{animation:scrOutR .32s ease-in both}
+.scr.on.fwd{animation:scrInR .4s .12s cubic-bezier(.2,.9,.3,1.05) both}.scr.on.bwd{animation:scrInL .4s .12s cubic-bezier(.2,.9,.3,1.05) both}
+.scr.leave.fwd{animation:scrOutL .18s ease-in both}.scr.leave.bwd{animation:scrOutR .18s ease-in both}
 @keyframes scrInR{from{opacity:0;transform:translateX(60px) scale(.97)}to{opacity:1;transform:none}}
 @keyframes scrInL{from{opacity:0;transform:translateX(-60px) scale(.97)}to{opacity:1;transform:none}}
 @keyframes scrOutL{to{opacity:0;transform:translateX(-50px) scale(.96)}}
@@ -300,8 +300,8 @@ input[type=number]{user-select:text;-webkit-user-select:text;width:100%;min-heig
 .back{flex:none;width:44px;height:44px;border:none;border-radius:14px;background:rgba(255,255,255,.14);color:var(--ink);font-size:22px;cursor:pointer;transition:transform .15s,background .15s}
 .back:hover{background:rgba(255,255,255,.24);transform:translateX(-3px)}.back:active{transform:scale(.9)}
 .sbody{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;background:rgba(0,0,0,.18);border-radius:16px;padding:10px;text-align:left}
-.scr.on .sbody>*{animation:rise .42s both}
-.scr.on .sbody>*:nth-child(2){animation-delay:.04s}.scr.on .sbody>*:nth-child(3){animation-delay:.08s}.scr.on .sbody>*:nth-child(4){animation-delay:.12s}.scr.on .sbody>*:nth-child(5){animation-delay:.16s}.scr.on .sbody>*:nth-child(n+6){animation-delay:.2s}
+.scr.on .sbody>*{animation:rise .42s .14s both}
+.scr.on .sbody>*:nth-child(2){animation-delay:.18s}.scr.on .sbody>*:nth-child(3){animation-delay:.22s}.scr.on .sbody>*:nth-child(4){animation-delay:.26s}.scr.on .sbody>*:nth-child(5){animation-delay:.3s}.scr.on .sbody>*:nth-child(n+6){animation-delay:.34s}
 .mleft,.mright{animation:none}
 .setbody{display:grid;gap:4px;align-content:start}.setbody .optlbl{margin:8px 0 2px}.setbody .row{display:flex;flex-direction:column;align-items:stretch;gap:2px;margin:4px 0}.setbody input[type=range]{width:100%}.setbody .keyset{margin:0}.setbody #decobtn{margin-top:8px}
 /* 시작 화면 */
@@ -2389,7 +2389,7 @@ function goScr(id,back,noHist){
  if(!SCRS[id]||id===scr)return;const a=$(SCRS[scr]),b=$(SCRS[id]),dir=back?'bwd':'fwd';
  for(const el of [a,b])el.classList.remove('fwd','bwd','leave','on');
  a.classList.add('leave',dir);b.classList.add('on',dir);
- const done=()=>{a.classList.remove('leave','fwd','bwd')};a.addEventListener('animationend',done,{once:true});setTimeout(done,450);
+ const done=()=>{a.classList.remove('leave','fwd','bwd')};a.addEventListener('animationend',e=>{if(e.target===a)done()});setTimeout(done,300);
  scr=id;if(!back&&!noHist)try{history.pushState({sb:id},'')}catch(e){}
  if(id==='song')renderRecents();setTimeout(marq,60);
  setTimeout(()=>{const f=b.querySelector('[data-back]')||$('solobtn');if(f&&state==='menu')f.focus({preventScroll:true})},80);
