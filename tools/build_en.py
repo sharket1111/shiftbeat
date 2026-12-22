@@ -671,7 +671,7 @@ T = [
 ('aria-label="메뉴 열기"', 'aria-label="Open menu"'),
 ('<button class="acct" id="dacct" type="button">🔑 로그인</button><button class="lang" id="dlang" type="button">EN</button><button class="dx" id="dclose" type="button" aria-label="메뉴 닫기">✕</button>', '<button class="acct" id="dacct" type="button">🔑 Sign in</button><button class="lang" id="dlang" type="button">한국어</button><button class="dx" id="dclose" type="button" aria-label="Close menu">✕</button>'),
 ('aria-controls="dsub">⚙️ 설정</button>', 'aria-controls="dsub">⚙️ Settings</button>'),
-('id="dcal" type="button">🎯 싱크 맞추기</button>', 'id="dcal" type="button">🎯 Sync setup</button>'),
+
 ('// 폰 햄버거 메뉴', '// phone hamburger menu'),
 ('// 곡 고르면 메뉴 닫힘', '// picking a song closes the menu'),
 ('<h2 id="ach">👤 프로필</h2><button id="acclose" aria-label="프로필 창 닫기">', '<h2 id="ach">👤 Profile</h2><button id="acclose" aria-label="Close profile">'),
@@ -753,6 +753,13 @@ T = [
 ("confirm('찍은 노트를 전부 지울까?')", "confirm('Clear all the notes you placed?')"),
 ("m.textContent='노트를 조금 더 찍어줘 (4개 이상)'", "m.textContent='Place a few more notes (4 or more)'"),
 ("m.textContent=`저장했어! ${DN[my.diff]}에서 이 채보로 플레이돼. 자동 채보로 돌아가려면 '채보 새로 만들기'를 눌러`+(got?' · 🏅 업적 달성: 작곡가':'')", "m.textContent=`Saved! ${DN[my.diff]} now plays this chart. To go back to the auto chart, tap 'Rebuild chart'`+(got?' · 🏅 Badge unlocked: Composer':'')"),
+('aria-label="곡 설정 (BPM·배경)" title="곡 설정 (BPM·배경)"', 'aria-label="Song settings (BPM, background)" title="Song settings (BPM, background)"'),
+('aria-label="채보 공유" title="채보 공유"', 'aria-label="Share chart" title="Share chart"'),
+('<h2 id="ssh">⚙️ 곡 설정</h2><button id="ssclose" aria-label="곡 설정 닫기">', '<h2 id="ssh">⚙️ Song settings</h2><button id="ssclose" aria-label="Close song settings">'),
+('<h2 id="uph">⤴️ 채보 공유</h2><button id="upclose" aria-label="채보 공유 닫기">', '<h2 id="uph">⤴️ Share chart</h2><button id="upclose" aria-label="Close share chart">'),
+('id="decobtn" type="button">🎨 꾸미기</button>', 'id="decobtn" type="button">🎨 Customize</button>'),
+('// 곡 옆 ⚙️(BPM·배경 영상)이랑 공유 버튼 팝업', '// popups for the ⚙️ (BPM, background video) and share buttons next to the song name'),
+('// 팝업 열려 있을 때 안내 문구(#anal)를 팝업 안에도 보여줌', '// while a popup is open, mirror the status line (#anal) inside it'),
 # leftovers
 ('// 저장 공간 아끼려고 줄여서 JPG로 보관 (사진은 이 기기 밖으로 안 나감)', '// downscaled to JPG to save space (photos never leave this device)'),
 

@@ -281,7 +281,13 @@ input[type=number]{user-select:text;-webkit-user-select:text;width:100%;min-heig
  .mright .row{flex-direction:column;align-items:stretch;gap:2px}.mright input[type=range]{width:100%}
 }
 /* 폰 비율: 곡 목록은 왼쪽 햄버거 메뉴로, 로그인·언어·꾸미기·싱크도 그 안으로 */
-.hamb,.dhead{display:none}
+.hamb,.drow{display:none}
+.dhead{display:block;margin:0 0 10px}
+.dsub{display:grid;gap:4px;padding:8px;border-radius:12px;background:rgba(255,255,255,.07);margin-top:6px}.dsub.hide{display:none}
+.dsub .optlbl{margin:6px 0 2px}.dsub .row{display:flex;flex-direction:column;align-items:stretch;gap:2px;margin:4px 0}.dsub input[type=range]{width:100%}.dsub .keyset{margin:0}
+.snrow{display:flex;align-items:center;gap:6px;margin:0 0 6px}.snrow #songname{flex:1;min-width:0;margin:0}
+.ibtn{flex:none;width:38px;height:38px;display:grid;place-items:center;padding:0;border:none;border-radius:12px;background:rgba(255,255,255,.14);color:var(--ink);font-size:18px;cursor:pointer}.ibtn:hover{background:rgba(255,255,255,.24)}.ibtn.hide{display:none}
+.gorow{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}.gorow .autob{margin:0;min-height:38px;font-size:14px;padding:4px 6px}
 @media (max-width:560px),(max-width:760px) and (orientation:portrait){
  .hamb{display:flex;position:absolute;left:0;top:4px;z-index:5;width:44px;height:40px;align-items:center;justify-content:center;padding:0;border:none;border-radius:12px;background:rgba(255,255,255,.14);color:var(--ink);font-size:22px;cursor:pointer}
  .hbtns{display:none}.mtop{padding-top:6px}.mtop h1{padding:0 46px}
@@ -292,9 +298,7 @@ input[type=number]{user-select:text;-webkit-user-select:text;width:100%;min-heig
  .dhead{display:block;margin:0 0 10px}
  .drow{display:flex;gap:6px;align-items:center;margin:0 0 6px}.drow .acct{flex:1;max-width:none}.drow .lang{position:static}
  .dx{min-width:44px;min-height:36px;padding:0;border:none;border-radius:99px;background:rgba(255,255,255,.14);color:var(--ink);font-size:16px;cursor:pointer}
- .dsub{display:grid;gap:4px;padding:6px;border-radius:12px;background:rgba(255,255,255,.07)}.dsub.hide{display:none}
  .lhead{position:static;margin:0 0 8px;padding:0;background:none}
- #calbtn,#decobtn{display:none}
 }
 @media (max-height:520px){.mtop .sub{display:none}.mtop h1{font-size:30px}.gobar .keys{display:none}.gobar .big{min-height:46px;font-size:22px}}
 /* ===== 꾸미기 팝업 ===== */
@@ -369,7 +373,17 @@ input[type=number]{user-select:text;-webkit-user-select:text;width:100%;min-heig
     <div class="dhead">
      <div class="drow"><button class="acct" id="dacct" type="button">🔑 로그인</button><button class="lang" id="dlang" type="button">EN</button><button class="dx" id="dclose" type="button" aria-label="메뉴 닫기">✕</button></div>
      <button class="mini wide" id="dset" type="button" aria-expanded="false" aria-controls="dsub">⚙️ 설정</button>
-     <div class="dsub hide" id="dsub"><button class="mini wide" id="ddeco" type="button">🎨 꾸미기</button><button class="mini wide" id="dcal" type="button">🎯 싱크 맞추기</button></div>
+     <div class="dsub hide" id="dsub">
+    <p class="optlbl">노트 속도</p>
+    <div class="seg full" id="spd"><button data-v="slow">느림</button><button data-v="mid">보통</button><button data-v="fast">빠름</button></div>
+    <div class="row"><label for="off">싱크 <b id="offv">0</b>ms<br><small>늦게 오면 −쪽</small></label><input type="range" id="off" min="-300" max="300" step="5" value="0"></div>
+    <div class="seg full sprof" id="sprof"><button data-p="spk">🔊 스피커</button><button data-p="bt">🎧 이어폰</button></div>
+    <button class="mini wide" id="calbtn">🎯 싱크 맞추기 화면</button>
+    <p class="optlbl" style="margin-top:12px">⌨️ PC 키 설정 <small>(버튼 누르고 쓸 키를 누르기)</small></p>
+    <div class="keyset" id="keyset"><button data-i="0">D</button><button data-i="1">F</button><button data-i="2">J</button><button data-i="3">K</button><button data-i="4" class="kfl">플릭 ␣</button><button class="kreset" id="kreset">기본값</button></div>
+    <p class="info" id="keymsg" style="min-height:18px;margin:2px 0 8px"></p>
+      <button class="mini wide" id="decobtn" type="button">🎨 꾸미기</button>
+     </div>
     </div>
     <div class="lhead">
      <input type="file" id="file" class="vh" accept="audio/*,video/*,.mp3,.m4a,.wav,.ogg,.flac,.aac,.mp4,.webm,.mov,.m4v,.zip,application/zip">
@@ -383,27 +397,13 @@ input[type=number]{user-select:text;-webkit-user-select:text;width:100%;min-heig
    <section class="mright" aria-label="설정">
     <div class="plrow"><button class="mini" id="rkbtn">🏆 온라인 랭킹</button><button class="mini" id="btbtn">⚔️ 실시간 대결</button><button class="mini" id="dybtn">📅 데일리 챌린지</button><button class="mini" id="pfbtn">👤 프로필·업적</button></div>
     <div class="songbox">
-     <b id="songname" class="mq">데모 비트</b>
+     <div class="snrow"><b id="songname" class="mq">데모 비트</b><button class="ibtn hide" id="ssbtn" type="button" aria-label="곡 설정 (BPM·배경)" title="곡 설정 (BPM·배경)">⚙️</button><button class="ibtn hide" id="upbtn" type="button" aria-label="채보 공유" title="채보 공유"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 15V4m0 0L7.5 8.5M12 4l4.5 4.5M5 14v4.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
      <p class="optlbl">난이도 <small>Lv 숫자가 클수록 어려움 · 익스트림까지는 두 손가락으로 칠 수 있음</small></p>
      <div class="seg full" id="dif"><button data-v="easy">쉬움<em>Lv -</em></button><button data-v="normal">보통<em>Lv -</em></button><button data-v="mid">어려움<em>Lv -</em></button><button data-v="hard">익스트림<em>Lv -</em></button><button data-v="extreme">마스터<em>Lv -</em></button><button data-v="master">그랜드마스터<em>Lv -</em></button></div>
      <div id="demopanel"><p class="info">게임이 실시간으로 합성하는 곡. 끝부분에 BPM이 120에서 140으로 빨라짐</p></div>
      <div id="mypanel" class="hide">
-      <p class="optlbl">BPM <b id="bpmv"></b> <small>박자가 안 맞으면 바꿔봐</small></p>
-      <div class="seg full" id="mul"><button data-v="0.5">절반</button><button data-v="1">자동</button><button data-v="2">두 배</button></div>
-      <p class="info hide" id="manlbl" style="margin:-2px 0 6px">직접 고친 BPM 쓰는 중</p>
-      <button class="mini wide" id="bpmedit">BPM 직접 고치기</button>
-      <button class="mini wide" id="secedit">🎧 노래 들으면서 구간 찍기</button>
-      <div class="vidrow"><input type="file" id="vidfile" accept="video/*,.mp4,.webm,.mov,.m4v" hidden><label class="filebtn small" for="vidfile" id="vidlbl">🎬 이 곡 배경 영상 넣기</label><button class="mini hide" id="vidoff">영상 빼기</button></div>
-      <p class="info" id="vidinfo"></p>
       <p class="info" id="chinfo"></p>
       <p class="info" id="myrec"></p>
-      <p class="info" id="shinfo"></p>
-      <div class="drvbox" id="drvbox"><p class="optlbl">🔗 구글 드라이브 노래 링크 <small>(선택) 넣으면 받는 사람이 노래까지 한 번에 받아</small></p>
-       <input id="drvlink" type="url" inputmode="url" placeholder="https://drive.google.com/file/d/..." aria-label="구글 드라이브 노래 링크">
-       <label class="drvok"><input type="checkbox" id="drvok"> 내가 만들었거나 공유해도 되는 곡이야</label>
-       <p class="info" style="margin:2px 0 0">드라이브에서 공유를 "링크가 있는 모든 사용자"로 바꾼 링크만 돼</p></div>
-      <button class="mini wide" id="sharebtn">🌐 온라인에 채보 공유</button>
-      <button class="mini wide" id="packbtn">💾 곡 파일로 저장 (친구한테 보내기)</button>
       <button class="mini wide" id="edbtn">✏️ 채보 직접 만들기</button>
       <button class="filebtn small regen" id="regen">채보 새로 만들기</button>
      </div>
@@ -420,20 +420,9 @@ input[type=number]{user-select:text;-webkit-user-select:text;width:100%;min-heig
     </div>
     <p class="keys" style="margin:0 0 12px">PC는 마우스 올리면, 폰은 꾹 누르면 설명이 나옴</p>
     <div id="tip" class="tip hide" role="tooltip"></div>
-    <p class="optlbl">노트 속도</p>
-    <div class="seg full" id="spd"><button data-v="slow">느림</button><button data-v="mid">보통</button><button data-v="fast">빠름</button></div>
-    <div class="row"><label for="off">싱크 <b id="offv">0</b>ms<br><small>늦게 오면 −쪽</small></label><input type="range" id="off" min="-300" max="300" step="5" value="0"></div>
-    <div class="seg full sprof" id="sprof"><button data-p="spk">🔊 스피커</button><button data-p="bt">🎧 이어폰</button></div>
-    <button class="mini wide" id="calbtn">🎯 싱크 맞추기 화면</button>
-    <p class="optlbl" style="margin-top:12px">⌨️ PC 키 설정 <small>(버튼 누르고 쓸 키를 누르기)</small></p>
-    <div class="keyset" id="keyset"><button data-i="0">D</button><button data-i="1">F</button><button data-i="2">J</button><button data-i="3">K</button><button data-i="4" class="kfl">플릭 ␣</button><button class="kreset" id="kreset">기본값</button></div>
-    <p class="info" id="keymsg" style="min-height:18px;margin:2px 0 8px"></p>
-    <button class="ghost decob" id="decobtn">🎨 꾸미기</button>
     <button class="mini wide autob" id="radbtn" aria-pressed="false" data-tip="원형 모드: 레인이 다 사라지고 노트가 4방향에서 가운데 원으로 날아옴. 켜면 곡 전체를 원형 모드로 플레이. 난이도랑 상관없이 켜고 끌 수 있고, 켜면 셔플·합체·중력 반전은 안 나옴">⭕ 원형 모드 (곡 전체) <b id="radv">꺼짐</b></button>
     <div class="row"><span>👻 고스트 <small>혼자 해도 대결처럼</small></span><div class="seg" id="ghseg"><button data-v="off">끔</button><button data-v="me">내 최고</button><button data-v="top">랭킹 1등</button></div></div>
-    <button class="mini wide autob" id="autobtn" aria-pressed="false" data-tip="오토 플레이: 게임이 알아서 전부 쳐줌. 판정은 AUTO로 뜨고 기록은 저장 안 됨">🤖 오토 플레이 <b id="autov">꺼짐</b></button>
     <details class="gguide"><summary>🌌 등급 안내</summary><div id="gguide"></div></details>
-    <button class="mini wide autob" id="prbtn" aria-pressed="false" data-tip="연습 모드: 원하는 구간만 골라서 느린 속도로 연습. 연습한 판은 기록이랑 온라인 랭킹에 안 올라감">🔁 연습 모드 <b id="prv">꺼짐</b></button>
     <div class="prpanel hide" id="prpanel">
      <p class="optlbl">연습 구간 <b id="prlbl">0:00 ~ 0:00</b></p>
      <div class="prrow"><small>시작</small><input type="range" id="pra" min="0" max="60" step="0.5" value="0" aria-label="연습 구간 시작"></div>
@@ -445,6 +434,7 @@ input[type=number]{user-select:text;-webkit-user-select:text;width:100%;min-heig
     </div>
     <div class="gobar">
      <button class="big" id="go">시작</button>
+     <div class="gorow"><button class="mini autob" id="autobtn" aria-pressed="false" data-tip="오토 플레이: 게임이 알아서 전부 쳐줌. 판정은 AUTO로 뜨고 기록은 저장 안 됨">🤖 오토 플레이 <b id="autov">꺼짐</b></button><button class="mini autob" id="prbtn" aria-pressed="false" data-tip="연습 모드: 원하는 구간만 골라서 느린 속도로 연습. 연습한 판은 기록이랑 온라인 랭킹에 안 올라감">🔁 연습 모드 <b id="prv">꺼짐</b></button></div>
      <p class="keys">PC: <span id="keyhint">D F J K</span> · 폰: 레인 터치 · Esc 일시정지<br>데모 <span id="bestd">보통</span> 최고 기록 <b id="bestv">-</b></p>
     </div>
    </section>
@@ -452,6 +442,36 @@ input[type=number]{user-select:text;-webkit-user-select:text;width:100%;min-heig
  </div>
 </div>
 
+<div id="sspop" class="pop hide" role="dialog" aria-modal="true" aria-labelledby="ssh">
+ <div class="popcard">
+  <div class="pophead"><h2 id="ssh">⚙️ 곡 설정</h2><button id="ssclose" aria-label="곡 설정 닫기">✕</button></div>
+  <div class="popbody">
+      <p class="optlbl">BPM <b id="bpmv"></b> <small>박자가 안 맞으면 바꿔봐</small></p>
+      <div class="seg full" id="mul"><button data-v="0.5">절반</button><button data-v="1">자동</button><button data-v="2">두 배</button></div>
+      <p class="info hide" id="manlbl" style="margin:-2px 0 6px">직접 고친 BPM 쓰는 중</p>
+      <button class="mini wide" id="bpmedit">BPM 직접 고치기</button>
+      <button class="mini wide" id="secedit">🎧 노래 들으면서 구간 찍기</button>
+      <div class="vidrow"><input type="file" id="vidfile" accept="video/*,.mp4,.webm,.mov,.m4v" hidden><label class="filebtn small" for="vidfile" id="vidlbl">🎬 이 곡 배경 영상 넣기</label><button class="mini hide" id="vidoff">영상 빼기</button></div>
+      <p class="info" id="vidinfo"></p>
+   <p class="info" id="ssmsg"></p>
+  </div>
+ </div>
+</div>
+<div id="uppop" class="pop hide" role="dialog" aria-modal="true" aria-labelledby="uph">
+ <div class="popcard">
+  <div class="pophead"><h2 id="uph">⤴️ 채보 공유</h2><button id="upclose" aria-label="채보 공유 닫기">✕</button></div>
+  <div class="popbody">
+      <p class="info" id="shinfo"></p>
+      <div class="drvbox" id="drvbox"><p class="optlbl">🔗 구글 드라이브 노래 링크 <small>(선택) 넣으면 받는 사람이 노래까지 한 번에 받아</small></p>
+       <input id="drvlink" type="url" inputmode="url" placeholder="https://drive.google.com/file/d/..." aria-label="구글 드라이브 노래 링크">
+       <label class="drvok"><input type="checkbox" id="drvok"> 내가 만들었거나 공유해도 되는 곡이야</label>
+       <p class="info" style="margin:2px 0 0">드라이브에서 공유를 "링크가 있는 모든 사용자"로 바꾼 링크만 돼</p></div>
+      <button class="mini wide" id="sharebtn">🌐 온라인에 채보 공유</button>
+      <button class="mini wide" id="packbtn">💾 곡 파일로 저장 (친구한테 보내기)</button>
+   <p class="info" id="upmsg"></p>
+  </div>
+ </div>
+</div>
 <div id="plpop" class="pop hide" role="dialog" aria-modal="true" aria-labelledby="plh">
  <div class="popcard">
   <div class="pophead"><h2 id="plh">👤 플레이어</h2><button id="plclose" aria-label="플레이어 창 닫기">✕</button></div>
@@ -1746,6 +1766,8 @@ addEventListener('keydown',e=>{
  if(!$('shpop').classList.contains('hide')){if(e.code==='Escape')closeSh();return}
  if(!$('bpmpop').classList.contains('hide')){if(e.code==='Escape')closeBpm();return}
  if(!$('secpop').classList.contains('hide')){if(e.code==='Escape')closeSec();return}
+ if(!$('sspop').classList.contains('hide')){if(e.code==='Escape')closeSs();return}
+ if(!$('uppop').classList.contains('hide')){if(e.code==='Escape')closeUp();return}
  if(e.code==='Escape'){state==='play'||state==='cnt'?pause():state==='pause'&&resume();return}
  if((e.code==='Space'||e.code==='Enter')&&(state==='menu'||state==='result')&&document.activeElement.tagName!=='BUTTON'){e.preventDefault();start()}
 });
@@ -1873,7 +1895,7 @@ $('vidfile').addEventListener('change',e=>{
 $('vidoff').onclick=()=>{if(!my)return;my.video=null;my.vself=false;delete my.rec.vblob;delete my.rec.vid;delete my.rec.vtype;setVid(null,null);paintVid();persist(my)};
 function setMode(m){
  mode=m;setTimeout(renderRecents,0);const c=m==='custom'&&my;
- $('mypanel').classList.toggle('hide',!c);$('demopanel').classList.toggle('hide',!!c);
+ $('mypanel').classList.toggle('hide',!c);$('ssbtn').classList.toggle('hide',!c);$('upbtn').classList.toggle('hide',!c);$('demopanel').classList.toggle('hide',!!c);
  $('songname').textContent=c?my.name:'데모 비트';setTimeout(marq,0);
  if(c&&my.video)setVid(my.video,my.rec&&my.rec.id+(my.vself?'s':'b'));if(c)paintVid();
  if(c)refreshMine();else{preview=buildChart(CHART);if(state==='menu')cur=preview}
@@ -2167,7 +2189,7 @@ function startCheck(){
  requestAnimationFrame(fr);
 }
 function endCal(){calStop();cal=null;if(state==='cal'){state='menu';show('menu')}}
-$('calbtn').onclick=openCal;$('ccancel').onclick=endCal;$('calgo').onclick=startCal;
+$('calbtn').onclick=()=>{closeDrawer();openCal()};$('ccancel').onclick=endCal;$('calgo').onclick=startCal;
 $('calm').onclick=()=>setOff(off-5);$('calp').onclick=()=>setOff(off+5);
 $('calib').addEventListener('pointerdown',e=>{if(!(e.target.closest&&e.target.closest('button'))&&cal&&cal.phase==='tap'){e.preventDefault();calTap()}});
 /* 연습 모드 패널 */
@@ -2321,13 +2343,13 @@ function closeDrawer(){if(!drOpen())return;$('mleft').classList.remove('open');$
 $('hamb').onclick=()=>drOpen()?closeDrawer():openDrawer();$('dclose').onclick=closeDrawer;$('dback').onclick=closeDrawer;
 $('dacct').onclick=()=>{closeDrawer();$('acbtn').click()};$('dlang').onclick=()=>$('langbtn').click();
 $('dset').onclick=()=>{const h=$('dsub').classList.toggle('hide');$('dset').setAttribute('aria-expanded',String(!h))};
-$('ddeco').onclick=()=>{closeDrawer();openDeco()};$('dcal').onclick=()=>{closeDrawer();openCal()};
+
 $('rlist').addEventListener('click',e=>{if(PHONE.matches&&drOpen()&&e.target.closest&&e.target.closest('.rplay'))setTimeout(closeDrawer,120)}); // 곡 고르면 메뉴 닫힘
 $('shbtn').addEventListener('click',()=>{if(PHONE.matches)closeDrawer()});
 if(PHONE.addEventListener)PHONE.addEventListener('change',()=>{if(!PHONE.matches)closeDrawer();paintDrawer()});
 paintDrawer();
-function closeDeco(){if($('decopop').classList.contains('hide'))return;$('decopop').classList.add('hide');if(state==='menu'){$('menu').classList.remove('hide');$('decobtn').focus()}}
-$('decobtn').onclick=openDeco;$('decoclose').onclick=closeDeco;$('decodone').onclick=closeDeco;
+function closeDeco(){if($('decopop').classList.contains('hide'))return;$('decopop').classList.add('hide');if(state==='menu'){$('menu').classList.remove('hide');(PHONE.matches?$('hamb'):$('decobtn')).focus()}}
+$('decobtn').onclick=()=>{closeDrawer();openDeco()};$('decoclose').onclick=closeDeco;$('decodone').onclick=closeDeco;
 $('decopop').addEventListener('click',e=>{if(e.target.id==='decopop')closeDeco()});
 /* ===== 플레이어 (이 기기 안 로그인) ===== */
 function plLoad(){
@@ -2990,6 +3012,17 @@ $('edsave').onclick=async()=>{
  my.charts[rawKey(my)]=raw;my.lv={};await persist(my);preview=fromRaw(raw,my.diff);paintLv();paintShare();
  const got=unlock('maker');m.textContent=`저장했어! ${DN[my.diff]}에서 이 채보로 플레이돼. 자동 채보로 돌아가려면 '채보 새로 만들기'를 눌러`+(got?' · 🏅 업적 달성: 작곡가':'');
 };
+
+// 곡 옆 ⚙️(BPM·배경 영상)이랑 공유 버튼 팝업
+function openSs(){if(!my)return;$('ssmsg').textContent='';$('sspop').classList.remove('hide');setTimeout(()=>$('ssclose').focus(),50)}
+function closeSs(){if($('sspop').classList.contains('hide'))return;$('sspop').classList.add('hide');if(state==='menu')$('ssbtn').focus()}
+function openUp(){if(!my)return;$('upmsg').textContent='';paintShare();$('uppop').classList.remove('hide');setTimeout(()=>$('upclose').focus(),50)}
+function closeUp(){if($('uppop').classList.contains('hide'))return;$('uppop').classList.add('hide');if(state==='menu')$('upbtn').focus()}
+$('ssbtn').onclick=openSs;$('ssclose').onclick=closeSs;$('sspop').addEventListener('click',e=>{if(e.target.id==='sspop')closeSs()});
+$('upbtn').onclick=openUp;$('upclose').onclick=closeUp;$('uppop').addEventListener('click',e=>{if(e.target.id==='uppop')closeUp()});
+// 팝업 열려 있을 때 안내 문구(#anal)를 팝업 안에도 보여줌
+try{new MutationObserver(()=>{const t=$('anal').textContent;if(!$('uppop').classList.contains('hide'))$('upmsg').textContent=t;if(!$('sspop').classList.contains('hide'))$('ssmsg').textContent=t}).observe($('anal'),{childList:true,characterData:true,subtree:true})}catch(e){}
+$('bpmedit').addEventListener('click',()=>$('sspop').classList.add('hide'),true);$('secedit').addEventListener('click',()=>$('sspop').classList.add('hide'),true);
 
 function boot(d){
  try{const s=JSON.parse(localStorage.getItem('nj4k')||'{}');if(s.speed in SPEEDS)speed=s.speed;if(typeof s.off==='number')off=s.off;if(s.bestD&&typeof s.bestD==='object')bestD=s.bestD;else if(typeof s.best==='number'&&s.best>0)bestD={hard:s.best};if(s.rankD&&typeof s.rankD==='object')rankD=s.rankD;if(s.sync&&s.sync.v&&(s.sync.p==='spk'||s.sync.p==='bt'))SYNC={p:s.sync.p,v:{spk:s.sync.v.spk??0,bt:s.sync.v.bt??null}};if(s.pr){if([.5,.75,1].includes(s.pr.r))PR.r=s.pr.r;PR.loop=s.pr.loop!==false}if(s.diff in DIFF)diff=s.diff;AUTO=s.auto===true;RADIAL=s.radial===true;if(Array.isArray(s.keys)&&s.keys.length===4&&new Set(s.keys).size===4&&s.keys.every(k=>typeof k==='string'))setKeys(s.keys);if(s.opt&&s.opt.sk)OPT={...OPT,...s.opt,sk:{...OPT.sk,...s.opt.sk}};if(s.look)LOOK={...LOOK,...s.look};COL=LOOK.col.slice()}catch(e){}
