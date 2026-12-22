@@ -344,8 +344,8 @@ input[type=number]{user-select:text;-webkit-user-select:text;width:100%;min-heig
     <div class="plrow"><button class="mini" id="rkbtn">🏆 온라인 랭킹</button><button class="mini" id="btbtn">⚔️ 실시간 대결</button></div>
     <div class="songbox">
      <b id="songname" class="mq">데모 비트</b>
-     <p class="optlbl">난이도 <small>Lv 숫자가 클수록 어려움 · 어려움까지는 두 손가락으로 칠 수 있음</small></p>
-     <div class="seg full" id="dif"><button data-v="easy">쉬움<em>Lv -</em></button><button data-v="normal">보통<em>Lv -</em></button><button data-v="hard">어려움<em>Lv -</em></button><button data-v="extreme">익스트림<em>Lv -</em></button><button data-v="master">마스터<em>Lv -</em></button></div>
+     <p class="optlbl">난이도 <small>Lv 숫자가 클수록 어려움 · 익스트림까지는 두 손가락으로 칠 수 있음</small></p>
+     <div class="seg full" id="dif"><button data-v="easy">쉬움<em>Lv -</em></button><button data-v="normal">보통<em>Lv -</em></button><button data-v="mid">어려움<em>Lv -</em></button><button data-v="hard">익스트림<em>Lv -</em></button><button data-v="extreme">마스터<em>Lv -</em></button><button data-v="master">그랜드<br>마스터<em>Lv -</em></button></div>
      <div id="demopanel"><p class="info">게임이 실시간으로 합성하는 곡. 끝부분에 BPM이 120에서 140으로 빨라짐</p></div>
      <div id="mypanel" class="hide">
       <p class="optlbl">BPM <b id="bpmv"></b> <small>박자가 안 맞으면 바꿔봐</small></p>
@@ -371,7 +371,7 @@ input[type=number]{user-select:text;-webkit-user-select:text;width:100%;min-heig
     <div class="gim" id="gm">
      <button data-k="hold" style="--c:#9ad0ff" data-tip="롱노트: 꼬리 달린 노트는 끝까지 꾹 누르고 있어야 함. 누르는 동안 반 박마다 콤보가 올라감. 끄면 전부 한 번만 치는 노트로 바뀜"><b>롱노트 <i></i></b></button>
      <button data-k="shuffle" style="--c:#ff8a1f" data-tip="레인 셔플: 판정선이랑 키 위치는 그대로고, 곡 중간에 노트가 원래 레인으로 내려오다가 주황 점선을 지나면서 다른 레인으로 미끄러져 들어감. 노트 색이 도착할 레인 색이라 미리 알 수 있음. 섞이기 전에 배너로 알려줌. 아래에서 섞는 종류를 고를 수 있음"><b>레인 셔플 <i></i></b></button>
-     <button data-k="echo" style="--c:#ffe14d" data-tip="메아리 노트: 메아리 구간에서 내가 친 박자가 2박 뒤에 점선 노트로 돌아옴 (마스터는 반대쪽 레인으로). 난이도가 높을수록 노트가 많아지고 익스트림부터는 메아리랑 겹쳐서 옴. 헛친 것도 돌아오니까 막 누르면 손해"><b>메아리 <i></i></b></button>
+     <button data-k="echo" style="--c:#ffe14d" data-tip="메아리 노트: 메아리 구간에서 내가 친 박자가 2박 뒤에 점선 노트로 돌아옴 (그랜드마스터는 반대쪽 레인으로). 난이도가 높을수록 노트가 많아지고 마스터부터는 메아리랑 겹쳐서 옴. 헛친 것도 돌아오니까 막 누르면 손해"><b>메아리 <i></i></b></button>
      <button data-k="flip" style="--c:#5ff0ff" data-tip="중력 반전: 판정선이 위로 올라가고 노트가 아래에서 위로 올라옴"><b>중력 반전 <i></i></b></button>
      <button data-k="merge" style="--c:#ff5fa8" data-tip="레인 합체: 클라이맥스에 4키가 2키로 합쳐짐. D나 F는 왼쪽, J나 K는 오른쪽"><b>레인 합체 <i></i></b></button>
      <button data-k="bounce" style="--c:#7dffb0" data-tip="플릭 노트: 겹꺾쇠 붙은 노트는 친 다음 바로 꺾쇠 방향으로 쓸어올려야 판정이 들어감. 폰은 친 손가락 그대로 쓸기, PC는 레인 키 + 플릭 키(기본 스페이스), 아니면 같은 레인 키를 빠르게 한 번 더. 0.3초 안에 안 하면 MISS"><b>플릭 노트 <i></i></b></button>
@@ -470,7 +470,7 @@ input[type=number]{user-select:text;-webkit-user-select:text;width:100%;min-heig
      <p class="info" id="rbsum"></p>
      <div id="rbctl">
       <select id="rbsong" aria-label="대결 곡"></select>
-      <div class="seg full" id="rbdif"><button data-v="easy">쉬움</button><button data-v="normal">보통</button><button data-v="hard">어려움</button><button data-v="extreme">익스트림</button><button data-v="master">마스터</button></div>
+      <div class="seg full" id="rbdif"><button data-v="easy">쉬움</button><button data-v="normal">보통</button><button data-v="mid">어려움</button><button data-v="hard">익스트림</button><button data-v="extreme">마스터</button><button data-v="master">그랜드마스터</button></div>
       <div class="chips" id="rbmod"><button data-k="hold">롱노트</button><button data-k="shuffle">셔플</button><button data-k="echo">메아리</button><button data-k="flip">중력 반전</button><button data-k="merge">합체</button><button data-k="bounce">플릭</button><button data-k="radial">원형</button></div>
      </div>
     </div>
@@ -650,8 +650,8 @@ const SK=['pair','mirror','side','random'];
 const ALLON={hold:1,shuffle:1,echo:1,flip:1,merge:1,radial:1,bounce:1,sk:{pair:1,mirror:1,side:1,random:1}};
 const FORCED=d=>d==='extreme'||d==='master';
 // 모디파이어 점수 배율: 켠 것마다 더함 (원형 모드면 셔플·합체·중력 반전은 안 나와서 빠짐)
-const MB={hold:.05,shuffle:.10,echo:.05,flip:.10,merge:.05,bounce:.05,radial:.15};
-function mulNow(){const o=O();let m=1;for(const k of['hold','shuffle','echo','flip','merge','bounce'])if(o[k]&&(k!=='shuffle'||Object.values(o.sk).some(Boolean)))m+=MB[k];if(RADIAL)m+=MB.radial;return Math.round(m*100)/100}
+const MB={hold:.05,shuffle:.10,echo:.05,flip:.10,merge:.05,bounce:.05}; // 원형 모드는 보너스 없음
+function mulNow(){const o=O();let m=1;for(const k of['hold','shuffle','echo','flip','merge','bounce'])if(o[k]&&(k!=='shuffle'||Object.values(o.sk).some(Boolean)))m+=MB[k];return Math.round(m*100)/100}
 let MUL=1;
 let OPF=null,CUR_D=null,RADIAL=false;
 // 원형 모드(곡 전체)가 켜져 있으면 레인 모양이 바뀌는 기믹(셔플·합체·중력 반전)은 빠짐
@@ -728,6 +728,7 @@ function demoDiff(notes,tm,d){
  const keys=[...at.keys()].sort((a,b)=>a-b),isInt=x=>Math.abs(x-Math.round(x))<1e-6;
  let out=[];
  if(d==='easy'){let lb=-9;for(const k of keys){const g=at.get(k),hd=g[0].eb>g[0].sb;if(!isInt(k)||k-lb<(hd?1:2)-1e-6)continue;out.push(g[0]);lb=k}return out}
+ if(d==='mid'){const nm=new Set(demoDiff(notes,tm,'normal'));let alt=0;for(const k of keys){const g=at.get(k);if(g.some(n=>nm.has(n))){out.push(...g.filter(n=>nm.has(n)))}else if(alt++%2===0)out.push(g[0])}return out} // 새 어려움: 보통 노트는 다 남기고, 어려움 원본에만 있는 노트는 하나 건너 하나
  if(d==='normal'){const kept=[];for(const k of keys){const g=at.get(k);if(!isInt(k)&&(kept.some(x=>Math.abs(x-(k-.5))<1e-6)||at.has(k+.5)))continue;out.push(g[0]);if(g.length>1&&isInt(k/4))out.push(g[1]);kept.push(k)}return out}
  out=notes.slice();
  const held=(l,k)=>out.some(m=>m.lanes.includes(l)&&m.eb>m.sb&&m.sb<k+1e-6&&m.eb>k-1e-6);
@@ -751,7 +752,7 @@ function demoDiff(notes,tm,d){
 /* 메아리 구간 난이도: 마디당 노트 수를 난이도에 맞게 채움.
    어려움까지는 앞 2박만 (뒤 2박은 메아리 자리라 두 손가락으로 칠 수 있음),
    익스트림부터는 마디 전체에 노트가 와서 메아리랑 겹침, 마스터는 메아리가 반대쪽 레인으로 돌아옴 */
-const ECH={easy:{n:2,g:1},normal:{n:3,g:.5},hard:{n:4,g:.5},extreme:{n:6,g:.5,full:1},master:{n:7,g:.5,full:1,mir:1}};
+const ECH={easy:{n:2,g:1},normal:{n:3,g:.5},mid:{n:4,g:.5},hard:{n:4,g:.5},extreme:{n:6,g:.5,full:1},master:{n:7,g:.5,full:1,mir:1}};
 function echoTune(notes,events,tm,d){
  const P=ECH[d]||ECH.normal,ons=events.filter(e=>e.type==='echoOn').sort((a,b)=>a.t-b.t),offs=events.filter(e=>e.type==='echoOff');
  for(const e of ons){
@@ -1018,9 +1019,11 @@ function manTempo(man){
  for(let i=1;i<m.length;i++){let b=Math.round(t2b(tm,m[i].t));if(b<=tm[tm.length-1].b)b=tm[tm.length-1].b+1;tm.push({t:m[i].t,spb:60/m[i].bpm,b})}
  return {tm,off:n%4};
 }
-const DIFF={easy:{sub:1,thr:.34,gap:.55,chord:9,hold:.12,bn:.05,kg:.5},normal:{sub:2,thr:.31,gap:.29,chord:1.15,hold:.12,bn:.05,kg:.5},hard:{sub:4,thr:.26,gap:.11,chord:.85,hold:.12,bn:.05,kg:.5},
+const DIFF={easy:{sub:1,thr:.34,gap:.55,chord:9,hold:.12,bn:.05,kg:.5},normal:{sub:2,thr:.31,gap:.29,chord:1.15,hold:.12,bn:.05,kg:.5},mid:{sub:4,thr:.285,gap:.19,chord:1,hold:.12,bn:.05,kg:.5},hard:{sub:4,thr:.26,gap:.11,chord:.85,hold:.12,bn:.05,kg:.5},
  extreme:{sub:4,thr:.22,gap:.085,chord:.7,tri:1.25,hold:.16,bn:.07,kg:.5},master:{sub:4,thr:.15,gap:.065,chord:.5,tri:.85,quad:1.3,obp:.02,hold:.2,bn:.09,kg:0,more:1}};
-const DORD=['easy','normal','hard','extreme','master'],DN={easy:'쉬움',normal:'보통',hard:'어려움',extreme:'익스트림',master:'마스터'};
+// 난이도: 저장된 기록·채보·랭킹이 안 깨지게 안쪽 이름(키)은 그대로 두고 화면 이름만 한 칸씩 올림.
+// mid = 새 어려움, hard = 익스트림(옛 어려움), extreme = 마스터(옛 익스트림), master = 그랜드마스터(옛 마스터)
+const DORD=['easy','normal','mid','hard','extreme','master'],DN={easy:'쉬움',normal:'보통',mid:'어려움',hard:'익스트림',extreme:'마스터',master:'그랜드마스터'};
 const PERMS=[[1,0,3,2],[3,2,1,0],[2,3,0,1],[1,3,0,2]],SLBL=[['레인 셔플!','키 글자 위치를 따라가'],['또 셔플!','좌우 완전 반전'],['셔플!','왼쪽 오른쪽 통째로 교체'],['랜덤 셔플!','뇌정지 주의']];
 const GNAME={shuffle:'셔플',echo:'메아리',flip:'중력 반전',merge:'합체',radial:'원형 모드'};
 const EVL={echoOn:['메아리 노트','친 박자가 2박 뒤에 점선 노트로 돌아옴'],echoOff:['',''],flip:['중력 반전!','노트가 아래에서 올라옴'],unflip:['중력 복구',''],merge:['레인 합체!','D·F = 왼쪽, J·K = 오른쪽'],split:['레인 분리!','다시 4키'],radial:['원형 모드!','D← F↓ J↑ K→ 가운데 원으로 오는 노트를 막아'],unradial:['레인 복귀','']};
@@ -1052,9 +1055,23 @@ function levelOf(ch){
  let pk=0;for(let i=0,j=0;i<hits.length;i++){while(hits[i]-hits[j]>5)j++;pk=Math.max(pk,(i-j+1)/5)}
  let grp=0,chd=0;for(let i=0;i<ns.length;){let k=i;while(k<ns.length&&ns[k].t-ns[i].t<.003)k++;grp++;if(k-i>1)chd+=k-i-1;i=k}
  const hold=ns.filter(n=>n.dur>0).length/ns.length,gim=ch.events.filter(e=>e.label).length,d=.55*pk+.45*avg;
- return Math.max(1,Math.min(20,Math.round(.3+1.4*d+4*chd/grp+1.5*hold+.04*gim)));
+ return Math.max(1,Math.round(.3+1.4*d+4*chd/grp+1.5*hold+.04*gim)); // 20 넘게도 나옴
+}
+// 새 어려움(mid): 보통에 있는 노트는 다 남기고, 익스트림(옛 어려움)에만 있는 노트는 하나 건너 하나 더함 → 노트 수가 딱 둘 사이
+function midRaw(S){
+ const h=genRaw(S,'hard'),nr=genRaw(S,'normal'),o=JSON.parse(JSON.stringify(h)),nc=new Map();
+ for(const x of nr.notes){const k=x.t.toFixed(3);nc.set(k,(nc.get(k)||0)+1)}
+ const by=new Map();for(const n of o.notes){const k=n.t.toFixed(3);if(!by.has(k))by.set(k,[]);by.get(k).push(n)}
+ const out=[];let alt=0;
+ for(const [k,g] of [...by].sort((a,b)=>+a[0]-+b[0])){
+  if(nc.has(k)){out.push(g[0]);if(g.length>1&&nc.get(k)>1)out.push(g[1])}
+  else if(alt++%2===0)out.push(g[0]);
+ }
+ for(const x of nr.notes)if(!by.has(x.t.toFixed(3)))out.push(JSON.parse(JSON.stringify(x))); // 보통에만 있는 노트도 넣음
+ out.sort((a,b)=>a.t-b.t);o.notes=out;return o;
 }
 function genRaw(S,dk=S.diff){
+ if(dk==='mid')return midRaw(S);
  const A=S.A,D=DIFF[dk],key=S.mult;
  S.ph=S.ph||{};const {tm,off}=S.man?(S.ph.m||(S.ph.m=manTempo(S.man))):S.ph[key]&&S.ph[key].tm?S.ph[key]:(S.ph[key]=tempoFor(A,S.mult));
  const spb=tm[0].spb,t0=b2t(tm,0),sp=t=>spbAt(tm,t);
@@ -1062,7 +1079,7 @@ function genRaw(S,dk=S.diff){
  if(!A.loc){const ps=new Float64Array(A.nF+1);for(let i=0;i<A.nF;i++)ps[i+1]=ps[i]+A.on[i];const w=Math.round(1.5/A.hop);A.loc=new Float32Array(A.nF);for(let i=0;i<A.nF;i++){const a=Math.max(0,i-w),b=Math.min(A.nF,i+w+1);A.loc[i]=(ps[b]-ps[a])/(b-a)}}
  const SEC=S.sec||{},inR=(t,arr)=>(arr||[]).some(r=>t>=r.a&&t<r.b),inC=t=>inR(t,SEC.climax),inRest=t=>inR(t,SEC.rest);
  let notes=[],pt=-9,pl=-1;const recent=[];
- const sub=Math.min(4,D.sub*Math.max(1,Math.round(1/S.mult))),stepB=1/sub,lv=DORD.indexOf(dk);
+ const sub=Math.min(4,D.sub*Math.max(1,Math.round(1/S.mult))),stepB=1/sub,lv={easy:0,normal:1,mid:1.5,hard:2,extreme:3,master:4}[dk]??1;
  for(let k=0;;k++){
   const beat=k*stepB,t=b2t(tm,beat);if(t>A.dur-1)break;if(t<1.2)continue;
   const s=peakNear(A.on,A,t,Math.min(.04,sp(t)*stepB*.45)),lm=sampleAt(A.loc,A,t);
@@ -1076,7 +1093,7 @@ function genRaw(S,dk=S.diff){
   if((lane===pl&&t-pt<.35)||recent.filter(l=>l===lane).length>=3)lane=order[1]===pl?order[2]:order[1];
   notes.push(mk(t,[lane]));recent.push(lane);if(recent.length>4)recent.shift();
   const isDown=onBeat&&((Math.round(beat)-off)%4+4)%4===0;
-  const cOk=lv>=4?true:lv===3?(onBeat||s>D.chord*1.4):lv===2?onBeat:isDown;
+  const cOk=lv>=4?true:lv===3?(onBeat||s>D.chord*1.4):lv===2?onBeat:lv===1.5?(onBeat&&s>D.chord*1.2):isDown;
   if(s>D.chord*cb&&cOk&&!inRest(t)){const used=[lane],l2=3-lane;used.push(l2);notes.push(mk(t,[l2]));
    if(D.tri&&s>D.tri&&onBeat){const l3=order.find(l=>!used.includes(l));used.push(l3);notes.push(mk(t,[l3]))}
    if(D.quad&&s>D.quad&&isDown){const l4=[0,1,2,3].find(l=>!used.includes(l));notes.push(mk(t,[l4]))}}
@@ -1666,7 +1683,9 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
 
 /* ===== 설정 ===== */
 function save(){const me=PL.cur==='me';try{if(!me)localStorage.setItem('sb_pb_'+PL.cur,JSON.stringify(bestD));localStorage.setItem('nj4k',JSON.stringify({speed,off,bestD:me?bestD:BDM,rankD,sync:SYNC,pr:{r:PR.r,loop:PR.loop},diff,auto:AUTO,radial:RADIAL,keys:KB,opt:OPT,look:LOOK}))}catch(e){}}
-function lvFor(d){
+// 화면에 보이는 Lv: 위 난이도는 항상 아래 난이도보다 1 이상 높게
+function lvFor(d){let prev=0;for(const x of DORD){const r=lvRaw(x);if(r==null){if(x===d)return null;continue}const v=Math.max(r,prev+1);prev=v;if(x===d)return v}return null}
+function lvRaw(d){
  if(mode==='custom'&&my){const r=my.charts&&my.charts[d+'|'+my.mult];if(!r)return null;my.lv=my.lv||{};const k=d+'|'+my.mult+'|'+RADIAL+JSON.stringify(OPT);if(!(k in my.lv))my.lv[k]=levelOf(fromRaw(r,d));return my.lv[k]}
  const k=d+'|'+RADIAL+JSON.stringify(OPT);if(!(k in demoLv))demoLv[k]=levelOf(buildChart(CHART,d));return demoLv[k];
 }
@@ -1856,7 +1875,7 @@ function gIcon(r,px=48){
 function paintGuide(){try{$('gguide').innerHTML=['AP','FC','SS','S','A','B','C','D'].map(r=>`<div>${gIcon(r,40)}<span><b class="gname g${r}" style="font-size:16px">${GN[r]}</b><small>${GDESC[r]}</small></span></div>`).join('')}catch(e){}}
 paintGuide();
 function grB(L){
- const DO=['easy','normal','hard','extreme','master'];let b=null;
+ const DO=DORD;let b=null;
  for(const [d,r] of L)if(RO[r]&&(!b||RO[r]>RO[b[1]]||(RO[r]===RO[b[1]]&&DO.indexOf(d)>DO.indexOf(b[0]))))b=[d,r];
  return b?`<span class="rgr g${b[1]}" title="최고 등급 ${gName(b[1])} (${DN[b[0]]||''})">${gIcon(b[1],30)}<b>${gName(b[1])}</b><small>${DN[b[0]]||''}</small></span>`:'';
 }

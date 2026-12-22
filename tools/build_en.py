@@ -27,7 +27,7 @@ T = [
 ('aria-label="설정"', 'aria-label="Settings"'),
 ('음악이나 영상 파일 고르면 박자 분석해서 채보 자동 생성', 'Pick a music or video file and the beat is analyzed to build a chart'),
 ('BPM이 중간에 바뀌는 곡도 따라감. 파일은 이 기기에서만 재생되고 어디에도 안 올라감. ★ 누르면 목록에 고정', 'Follows songs that change BPM midway. Files play only on this device and are never uploaded. Tap ★ to pin a song'),
-('<p class="optlbl">난이도 <small>Lv 숫자가 클수록 어려움 · 어려움까지는 두 손가락으로 칠 수 있음</small></p>', '<p class="optlbl">Difficulty <small>Higher Lv = harder · up to Hard is playable with two fingers</small></p>'),
+
 ('게임이 실시간으로 합성하는 곡. 끝부분에 BPM이 120에서 140으로 빨라짐', 'A song the game synthesizes live. Near the end the BPM speeds up from 120 to 140'),
 ('<small>박자가 안 맞으면 바꿔봐</small>', '<small>change it if the beat feels off</small>'),
 ('<button data-v="0.5">절반</button><button data-v="1">자동</button><button data-v="2">두 배</button>', '<button data-v="0.5">Half</button><button data-v="1">Auto</button><button data-v="2">Double</button>'),
@@ -154,7 +154,7 @@ T = [
 ('// 원래 BPM(전체)보다 확실히 잘 맞는 구간만 남기기', '// keep only sections that clearly fit better than the overall BPM'),
 ('// 바뀌는 지점: 앞 구간 박자 + 뒤 구간 박자가 가장 잘 맞는 시각', '// change point: the time where the previous and next section beats fit best'),
 ('/* 직접 고친 BPM: [{t: 구간 시작(초), bpm}] → 박자 지도. 첫 줄 시작은 마디 첫 박으로 봄 */', '/* Edited BPM: [{t: section start (s), bpm}] -> tempo map. The first row start is treated as a bar downbeat */'),
-("DN={easy:'쉬움',normal:'보통',hard:'어려움',extreme:'익스트림',master:'마스터'}", "DN={easy:'Easy',normal:'Normal',hard:'Hard',extreme:'Extreme',master:'Master'}"),
+
 ("SLBL=[['레인 셔플!','키 글자 위치를 따라가'],['또 셔플!','좌우 완전 반전'],['셔플!','왼쪽 오른쪽 통째로 교체'],['랜덤 셔플!','뇌정지 주의']]", "SLBL=[['Lane shuffle!','Follow the key letters'],['Shuffle again!','Fully mirrored'],['Shuffle!','Left and right swap'],['Random shuffle!','Brain freeze warning']]"),
 ("const GNAME={shuffle:'셔플',echo:'메아리',flip:'중력 반전',merge:'합체',radial:'원형 모드'};", "const GNAME={shuffle:'shuffle',echo:'echo',flip:'gravity flip',merge:'merge',radial:'radial'};"),
 ("const EVL={echoOn:['메아리 노트','친 박자가 2박 뒤에 점선 노트로 돌아옴'],echoOff:['',''],flip:['중력 반전!','노트가 아래에서 올라옴'],unflip:['중력 복구',''],merge:['레인 합체!','D·F = 왼쪽, J·K = 오른쪽'],split:['레인 분리!','다시 4키'],radial:['원형 모드!','D← F↓ J↑ K→ 가운데 원으로 오는 노트를 막아'],unradial:['레인 복귀','']};",
@@ -625,11 +625,11 @@ T = [
 
 ('// 많으면 엇박부터 뺌', '// too many: drop off-beats first'),
 ('// 레인 정하기: 2박 전에 친 노트의 메아리가 떨어지는 레인은 피하고, 바로 앞 노트랑 다른 레인 (어려움까진 좌우 번갈아)', '// pick lanes: avoid the lane where the echo of the note 2 beats earlier lands, differ from the previous note (alternate sides up to Hard)'),
-('메아리 노트: 메아리 구간에서 내가 친 박자가 2박 뒤에 점선 노트로 돌아옴 (마스터는 반대쪽 레인으로). 난이도가 높을수록 노트가 많아지고 익스트림부터는 메아리랑 겹쳐서 옴. 헛친 것도 돌아오니까 막 누르면 손해', "Echo notes: in echo sections, whatever you hit comes back 2 beats later as a dotted note (on Master, in the opposite lane). Higher difficulties have more notes, and from Extreme they overlap the echoes. Misses come back too, so don't mash"),
+
 ('플릭 노트: 겹꺾쇠 붙은 노트는 친 다음 바로 꺾쇠 방향으로 쓸어올려야 판정이 들어감. 폰은 친 손가락 그대로 쓸기, PC는 레인 키 + 플릭 키(기본 스페이스), 아니면 같은 레인 키를 빠르게 한 번 더. 0.3초 안에 안 하면 MISS', 'Flick notes: after hitting a note with a double chevron, swipe toward the chevron right away to lock in the judgment. On a phone, swipe with the same finger; on PC, press the lane key + the flick key (Space by default), or tap the same lane key again quickly. Miss it within 0.3 s and it counts as a MISS'),
 ('<p class="optlbl">방 설정 <small id="rbsetwho">방장이 바꾸면 다 같이 바뀌어</small></p>', '<p class="optlbl">Room settings <small id="rbsetwho">When the host changes them, everyone follows</small></p>'),
 ('<select id="rbsong" aria-label="대결 곡"></select>', '<select id="rbsong" aria-label="Battle song"></select>'),
-('<div class="seg full" id="rbdif"><button data-v="easy">쉬움</button><button data-v="normal">보통</button><button data-v="hard">어려움</button><button data-v="extreme">익스트림</button><button data-v="master">마스터</button></div>', '<div class="seg full" id="rbdif"><button data-v="easy">Easy</button><button data-v="normal">Normal</button><button data-v="hard">Hard</button><button data-v="extreme">Extreme</button><button data-v="master">Master</button></div>'),
+
 ('<div class="chips" id="rbmod"><button data-k="hold">롱노트</button><button data-k="shuffle">셔플</button><button data-k="echo">메아리</button><button data-k="flip">중력 반전</button><button data-k="merge">합체</button><button data-k="bounce">플릭</button><button data-k="radial">원형</button></div>', '<div class="chips" id="rbmod"><button data-k="hold">Long notes</button><button data-k="shuffle">Shuffle</button><button data-k="echo">Echo</button><button data-k="flip">Gravity flip</button><button data-k="merge">Merge</button><button data-k="bounce">Flick</button><button data-k="radial">Circle</button></div>'),
 ('// 멈췄다 풀린 직후엔 출력 시각이 옛날 값이라 버림 (안 그러면 노래가 앞으로 튀어서 노트가 전부 MISS)', '// right after unpausing the output timestamp is stale, so ignore it (otherwise the song jumps ahead and every note is a MISS)'),
 ('// 소리가 진짜 다시 나기 시작한 다음에 플레이 재개', '// resume play only once audio is actually running again'),
@@ -654,13 +654,25 @@ T = [
 ("m.textContent='곡 여는 중'", "m.textContent='Opening song'"),
 ("m.textContent='곡 바꿨어'", "m.textContent='Song changed'"),
 ("m.textContent='그 곡을 못 열었어'", "m.textContent='Couldn\\'t open that song'"),
+('<p class="optlbl">난이도 <small>Lv 숫자가 클수록 어려움 · 익스트림까지는 두 손가락으로 칠 수 있음</small></p>', '<p class="optlbl">Difficulty <small>Higher Lv = harder · up to Extreme is playable with two fingers</small></p>'),
+("DN={easy:'쉬움',normal:'보통',mid:'어려움',hard:'익스트림',extreme:'마스터',master:'그랜드마스터'}", "DN={easy:'Easy',normal:'Normal',mid:'Hard',hard:'Extreme',extreme:'Master',master:'Grandmaster'}"),
+('메아리 노트: 메아리 구간에서 내가 친 박자가 2박 뒤에 점선 노트로 돌아옴 (그랜드마스터는 반대쪽 레인으로). 난이도가 높을수록 노트가 많아지고 마스터부터는 메아리랑 겹쳐서 옴. 헛친 것도 돌아오니까 막 누르면 손해', "Echo notes: in echo sections, whatever you hit comes back 2 beats later as a dotted note (on Grandmaster, in the opposite lane). Higher difficulties have more notes, and from Master they overlap the echoes. Misses come back too, so don't mash"),
+('<div class="seg full" id="rbdif"><button data-v="easy">쉬움</button><button data-v="normal">보통</button><button data-v="mid">어려움</button><button data-v="hard">익스트림</button><button data-v="extreme">마스터</button><button data-v="master">그랜드마스터</button></div>', '<div class="seg full" id="rbdif"><button data-v="easy">Easy</button><button data-v="normal">Normal</button><button data-v="mid">Hard</button><button data-v="hard">Extreme</button><button data-v="extreme">Master</button><button data-v="master">Grandmaster</button></div>'),
+('<button data-v="easy">쉬움<em>Lv -</em></button><button data-v="normal">보통<em>Lv -</em></button><button data-v="mid">어려움<em>Lv -</em></button><button data-v="hard">익스트림<em>Lv -</em></button><button data-v="extreme">마스터<em>Lv -</em></button><button data-v="master">그랜드<br>마스터<em>Lv -</em></button>', '<button data-v="easy">Easy<em>Lv -</em></button><button data-v="normal">Normal<em>Lv -</em></button><button data-v="mid">Hard<em>Lv -</em></button><button data-v="hard">Extreme<em>Lv -</em></button><button data-v="extreme">Master<em>Lv -</em></button><button data-v="master">Grand<br>master<em>Lv -</em></button>'),
+('// 난이도: 저장된 기록·채보·랭킹이 안 깨지게 안쪽 이름(키)은 그대로 두고 화면 이름만 한 칸씩 올림.\n// mid = 새 어려움, hard = 익스트림(옛 어려움), extreme = 마스터(옛 익스트림), master = 그랜드마스터(옛 마스터)', '// Difficulty: internal keys stay as they were so saved records, charts and rankings keep working; only the names shown moved up one step.\n// mid = new Hard, hard = Extreme (old Hard), extreme = Master (old Extreme), master = Grandmaster (old Master)'),
+
+('// 20 넘게도 나옴', '// can go above 20'),
+('// 화면에 보이는 Lv: 위 난이도는 항상 아래 난이도보다 1 이상 높게', '// shown Lv: each difficulty is always at least 1 above the one below'),
+('// 원형 모드는 보너스 없음', '// circle mode gives no bonus'),
+('// 새 어려움(mid): 보통에 있는 노트는 다 남기고, 익스트림(옛 어려움)에만 있는 노트는 하나 건너 하나 더함 → 노트 수가 딱 둘 사이', '// new Hard (mid): keep every Normal note and add every other note that only Extreme (old Hard) has, so the count lands in between'),
+('// 보통에만 있는 노트도 넣음', '// also include notes only Normal has'),
+('// 새 어려움: 보통 노트는 다 남기고, 어려움 원본에만 있는 노트는 하나 건너 하나', '// new Hard: keep every Normal note, and every other note that only the original Hard chart has'),
 # leftovers
 ('// 저장 공간 아끼려고 줄여서 JPG로 보관 (사진은 이 기기 밖으로 안 나감)', '// downscaled to JPG to save space (photos never leave this device)'),
 
 ('BPM 직접 고치기', 'Edit BPM'),
 ('채보 새로 만들기', 'Rebuild chart'),
-('<button data-v="easy">쉬움<em>Lv -</em></button><button data-v="normal">보통<em>Lv -</em></button><button data-v="hard">어려움<em>Lv -</em></button><button data-v="extreme">익스트림<em>Lv -</em></button><button data-v="master">마스터<em>Lv -</em></button>',
- '<button data-v="easy">Easy<em>Lv -</em></button><button data-v="normal">Normal<em>Lv -</em></button><button data-v="hard">Hard<em>Lv -</em></button><button data-v="extreme">Extreme<em>Lv -</em></button><button data-v="master">Master<em>Lv -</em></button>'),
+
 ]
 s = open(SRC, encoding='utf-8').read()
 missing = [k for k, v in T if k not in s]

@@ -46,7 +46,7 @@ service cloud.firestore {
         allow read: if true;
         allow create, update: if request.auth != null
           && get(/databases/$(database)/documents/songs/$(id)).data.owner == request.auth.uid
-          && d in ['easy', 'normal', 'hard', 'extreme', 'master']
+          && d in ['easy', 'normal', 'mid', 'hard', 'extreme', 'master']
           && request.resource.data.keys().hasOnly(['raw']) && request.resource.data.raw is map;
         allow delete: if request.auth != null
           && get(/databases/$(database)/documents/songs/$(id)).data.owner == request.auth.uid;
