@@ -396,7 +396,7 @@ input[type=number]{user-select:text;-webkit-user-select:text;width:100%;min-heig
 .olrow .avatar{margin-right:4px}
 .dybox{padding:10px;border-radius:14px;background:rgba(255,255,255,.08);margin:0 0 8px;line-height:1.6}.dybox b{color:#ffe14d}
 #eddif{margin:0 0 6px}
-.edcard{max-width:560px}.edcv{width:100%;border-radius:12px;background:rgba(0,0,0,.3);display:block}
+#edpop canvas{position:relative;inset:auto;height:auto}.edcard{max-width:560px}.edcv{width:100%;border-radius:12px;background:rgba(0,0,0,.3);display:block}
 .edtime{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;margin:6px 0}.edtime b{font:400 18px 'Black Han Sans',sans-serif;min-width:48px}.edtime input{width:100%}
 .edbtns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin:0 0 8px}.edbtns .mini{margin:0;font-size:12px}#edplay.on{background:#ff5fa8;color:#fff}
 .edpads{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 8px}.edpads button{min-height:84px;font:400 26px 'Black Han Sans',sans-serif;background:rgba(255,255,255,.12);color:var(--ink);touch-action:none}.edpads button.on{background:#ffe14d;color:#13208c}
@@ -654,7 +654,7 @@ input[type=number]{user-select:text;-webkit-user-select:text;width:100%;min-heig
    <div class="edrow2"><div class="seg" id="edq"><button data-v="4">1/4박</button><button data-v="2">1/2박</button><button data-v="1">1박</button></div><div class="seg" id="edrate"><button data-v="1">1배</button><button data-v=".75">0.75배</button><button data-v=".5">0.5배</button></div></div>
    <div class="seg full edtab" id="edtab" role="tablist"><button data-v="n" role="tab">🎵 노트</button><button data-v="e" role="tab">🎬 연출</button></div>
    <div id="edpn">
-    <div class="edbtns"><button class="mini" id="edundo">↩ 마지막 노트 지우기</button><button class="mini" id="edclear">🗑 노트 전부 지우기</button></div>
+    <div class="edbtns"><button class="mini" id="edundo">↩ 되돌리기</button><button class="mini" id="edclear">🗑 노트 전부 지우기</button></div>
     <div class="edpads" id="edpads"><button data-l="0">D</button><button data-l="1">F</button><button data-l="2">J</button><button data-l="3">K</button></div>
    </div>
    <div id="edpe" class="hide">
