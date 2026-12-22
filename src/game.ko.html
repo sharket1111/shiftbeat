@@ -221,6 +221,13 @@ details.deco[open]>*:not(summary){animation:rise .3s both}
 #rbdif button,#eddif button,#rkdif button{min-height:46px}
 #dif button em{font-size:clamp(10px,2.8vw,12.5px)!important;opacity:1!important;margin-top:1px}
 #dif button em{font-style:normal;font-size:11px;font-weight:700;opacity:.75}
+/* 탭 BPM */
+.tapbtn{background:#ffe14d!important;color:#13208c!important;font-weight:700}
+.tptime{display:flex;align-items:center;gap:8px;margin:0 0 8px}.tptime input{flex:1}.tptime .mini{margin:0;flex:none}
+.tppad{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;min-height:150px;border:none;border-radius:22px;background:radial-gradient(circle at 50% 40%,#ff7cc0,#ff5fa8 60%,#c2185b);color:#fff;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;box-shadow:0 8px 0 rgba(0,0,0,.25);transition:transform .06s,box-shadow .06s}
+.tppad b{font:400 46px 'Black Han Sans',sans-serif;line-height:1}.tppad small{font-size:13px;opacity:.9;margin-top:6px}
+.tppad.hit{transform:translateY(5px) scale(.98);box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.tprow{display:grid;grid-template-columns:1fr 1fr 2fr 1fr;gap:6px;margin:10px 0 6px}.tprow .mini{margin:0}
 /* ⓘ 정보 아이콘 */
 .ib{display:inline-grid;place-items:center;box-sizing:border-box;width:20px;height:20px;min-width:0!important;min-height:0!important;max-height:22px;margin:0 2px;padding:0;border:none;border-radius:50%;background:rgba(255,255,255,.22);color:var(--ink);font:italic 700 13px Georgia,serif;line-height:1;vertical-align:middle;cursor:pointer;flex:none;transition:transform .15s,background .15s}
 .ib:hover,.ib.on{background:#ffe14d;color:#13208c;transform:scale(1.1)}
@@ -510,6 +517,7 @@ input[type=number]{user-select:text;-webkit-user-select:text;width:100%;min-heig
       <p class="optlbl">BPM <b id="bpmv"></b> <button class="ib" type="button" aria-label="설명" data-i="노트 박자가 노래랑 안 맞으면 절반·두 배로 바꾸거나 직접 고쳐봐">i</button></p>
       <div class="seg full" id="mul"><button data-v="0.5">절반</button><button data-v="1">자동</button><button data-v="2">두 배</button></div>
       <p class="info hide" id="manlbl" style="margin:-2px 0 6px">직접 고친 BPM 쓰는 중</p>
+      <button class="mini wide tapbtn" id="tapopen" type="button">👆 탭해서 BPM 찾기</button>
       <button class="mini wide" id="bpmedit">BPM 직접 고치기</button>
       <button class="mini wide" id="secedit">🎧 노래 들으면서 구간 찍기</button>
       <div class="vidrow"><input type="file" id="vidfile" accept="video/*,.mp4,.webm,.mov,.m4v" hidden><label class="filebtn small" for="vidfile" id="vidlbl">🎬 이 곡 배경 영상 넣기</label><button class="mini hide" id="vidoff">영상 빼기</button></div>
@@ -556,6 +564,19 @@ input[type=number]{user-select:text;-webkit-user-select:text;width:100%;min-heig
  <div class="popcard">
   <div class="pophead"><h2 id="ggh">🌌 등급 안내</h2><button id="ggclose" aria-label="등급 안내 닫기">✕</button></div>
   <div class="popbody"><div class="gguide" id="gguide"></div></div>
+ </div>
+</div>
+<div id="tappop" class="pop hide" role="dialog" aria-modal="true" aria-labelledby="taph">
+ <div class="popcard">
+  <div class="pophead"><h2 id="taph">👆 탭해서 BPM 찾기 <button class="ib" type="button" aria-label="설명" data-i="노래를 틀고 박자(쿵·짝)마다 아래 큰 버튼을 눌러. PC는 아무 키나 눌러도 돼. 마디 첫 박(쿵)에서 시작하면 첫 박 위치도 맞춰져. 8번 넘게 치면 BPM이 나오고, 많이 칠수록 정확해져">i</button></h2><button id="tapclose" aria-label="탭 BPM 닫기">✕</button></div>
+  <div class="popbody">
+   <div class="tptime"><button class="mini" id="tpplay" type="button">▶ 노래 틀기</button><input type="range" id="tpseek" min="0" max="1000" value="0" aria-label="곡 위치"><b id="tpt">0:00</b></div>
+   <button class="tppad" id="tppad" type="button"><b id="tpbpm">TAP</b><small id="tpn">박자마다 눌러</small></button>
+   <div class="tprow"><button class="mini" id="tphalf" type="button">÷2</button><button class="mini" id="tpdbl" type="button">×2</button><button class="mini autob" id="tpint" type="button" aria-pressed="true">정수로 맞추기</button><button class="mini" id="tpreset" type="button">다시</button></div>
+   <button class="mini wide" id="tpcheck" type="button" disabled>🔊 딸깍 소리로 맞는지 듣기</button>
+   <p class="info" id="tpmsg" style="min-height:18px"></p>
+   <button class="big" id="tpok" type="button" disabled>이 BPM으로 채보 만들기</button>
+  </div>
  </div>
 </div>
 <div id="plpop" class="pop hide" role="dialog" aria-modal="true" aria-labelledby="plh">
@@ -1832,6 +1853,7 @@ function finish(){
 
 /* ===== 입력 ===== */
 addEventListener('keydown',e=>{
+ if(!$('tappop').classList.contains('hide')){if(e.code==='Escape')closeTap();else if(!e.repeat&&!/^(Tab|Shift|Control|Alt|Meta)/.test(e.code)&&document.activeElement.tagName!=='INPUT'){e.preventDefault();tpTap()}return}
  if(ED.on){if(e.code==='Escape'){closeEd();return}if(e.code in KEYMAP&&document.activeElement.tagName!=='INPUT'){e.preventDefault();if(!e.repeat)edDown(KEYMAP[e.code])}return}
  if(e.code==='Escape'&&typeof ibFor!=='undefined'&&ibFor){ibClose();return}
  if(!$('dypop').classList.contains('hide')){if(e.code==='Escape')closeDy();return}
@@ -3132,7 +3154,7 @@ $('bpmedit').addEventListener('click',()=>$('sspop').classList.add('hide'),true)
 // 솔로 / 멀티 / 채보 만들기 흐름: 같은 곡 선택·플레이 설정 화면을 같이 씀
 let FLOW='solo';
 // 버전: GitHub 페이지가 옛날 파일을 캐시해서 보여주면 새 버전으로 자동 새로고침
-const BUILD='r43';
+const BUILD='r44';
 try{$('verv').textContent=BUILD}catch(e){}
 if(typeof location!=='undefined'&&/github\.io$/.test(location.hostname)&&window.fetch)fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();if(!/^r\d+$/.test(v)||v===BUILD)return;let tried='';try{tried=sessionStorage.getItem('sb_upd')||''}catch(e){}if(tried===v)return;try{sessionStorage.setItem('sb_upd',v)}catch(e){}location.replace(location.pathname+'?v='+v)}).catch(()=>{});
 function paintFlow(){
@@ -3183,6 +3205,61 @@ const DSVG={
 const dIcon=d=>`<i class="dic" aria-hidden="true"><svg viewBox="0 0 24 24">${DSVG[d]||''}</svg></i>`;
 const dTag=d=>`<span class="dtag" style="--dc:${DCOL[d]||'#fff'}">${dIcon(d)}${DN[d]||''}</span>`;
 try{for(const b of document.querySelectorAll('.dseg button[data-v]'))if(!b.querySelector('.dic'))b.insertAdjacentHTML('afterbegin',dIcon(b.dataset.v))}catch(e){}
+
+// 탭으로 BPM 찾기: 노래 들으면서 박자마다 탭 → 직선 맞추기로 BPM·첫 박 위치 계산
+const TP={src:null,t0:0,pos:0,taps:[],res:null,int:true,ck:null};
+const tpNow=()=>TP.src?TP.pos+Math.max(0,heard()-TP.t0-off/1000):TP.pos;
+function tpStop(){if(TP.src){TP.pos=tpNow();try{TP.src.stop()}catch(e){}TP.src.disconnect();TP.src=null}$('tpplay').textContent='▶ 노래 틀기'}
+function tpClickStop(){if(TP.ck){try{TP.ck.stop()}catch(e){}TP.ck.disconnect();TP.ck=null}}
+function tpPlay(){
+ if(!my||!my.buf)return;tpClickStop();if(TP.src){tpStop();return}if(!ac)initAudio();ac.resume&&ac.resume();if(TP.pos>=my.buf.duration-1)TP.pos=0;
+ const s=ac.createBufferSource();s.buffer=my.buf;s.connect(master);TP.t0=ac.currentTime+.05;s.start(TP.t0,TP.pos);TP.src=s;s.onended=()=>{if(TP.src===s)tpStop()};
+ $('tpplay').textContent='⏸ 멈추기';tpLoop();
+}
+function tpLoop(){if($('tappop').classList.contains('hide'))return;const t=tpNow();$('tpt').textContent=mm(t);if(document.activeElement!==$('tpseek')&&my&&my.buf)$('tpseek').value=Math.round(1000*t/my.buf.duration);if(TP.src)requestAnimationFrame(tpLoop)}
+function tpFit(){
+ const T=TP.taps;if(T.length<4)return null;
+ const iv=[];for(let i=1;i<T.length;i++)iv.push(T[i]-T[i-1]);const s=iv.slice().sort((a,b)=>a-b);let p=s[Math.floor(s.length/2)];if(!(p>.15&&p<2))return null;
+ const k=T.map(t=>Math.round((t-T[0])/p));let n=k.length,sk=0,st=0,skk=0,skt=0;for(let i=0;i<n;i++){sk+=k[i];st+=T[i];skk+=k[i]*k[i];skt+=k[i]*T[i]}
+ const den=n*skk-sk*sk;if(den>0)p=(n*skt-sk*st)/den;
+ let bpm=60/p;if(TP.int&&Math.abs(bpm-Math.round(bpm))<.6)bpm=Math.round(bpm);p=60/bpm;
+ let a=0;for(let i=0;i<n;i++)a+=T[i]-p*k[i];a/=n;
+ let err=0;for(let i=0;i<n;i++)err+=Math.abs(T[i]-(a+p*k[i]));err/=n;
+ return {bpm:Math.round(bpm*100)/100,t:Math.round(a*1000)/1000,err};
+}
+function tpPaint(){
+ const n=TP.taps.length,r=TP.res=n>=8?tpFit():null;if(r&&TP.scaled!==1)r.bpm=Math.round(r.bpm*TP.scaled*100)/100;
+ $('tpbpm').textContent=r?(Number.isInteger(r.bpm)?r.bpm:r.bpm.toFixed(1)):(n?n:'TAP');
+ $('tpn').textContent=r?`BPM · 탭 ${n}번`+(r.err>.04?' · 박자가 좀 흔들려':''):n?`${8-n}번 더`:'박자마다 눌러';
+ $('tpok').disabled=$('tpcheck').disabled=!r;$('tpint').setAttribute('aria-pressed',TP.int);
+}
+function tpTap(){
+ if(!TP.src){$('tpmsg').textContent='먼저 ▶ 노래 틀기를 누르고 박자에 맞춰 쳐줘';return}
+ const t=tpNow(),T=TP.taps;if(T.length&&t-T[T.length-1]>2.5)T.length=0; // 2.5초 넘게 쉬면 새로 시작
+ T.push(t);if(T.length>64)T.shift();$('tpmsg').textContent='';
+ const pd=$('tppad');pd.classList.add('hit');setTimeout(()=>pd.classList.remove('hit'),70);tpPaint();
+}
+function tpScale(f){TP.scaled=Math.min(4,Math.max(.25,TP.scaled*f));tpPaint()} // ×2·÷2: 탭은 그대로 두고 결과만 바꿈
+function openTap(){
+ if(!(mode==='custom'&&my&&my.buf))return;$('sspop').classList.add('hide');TP.taps=[];TP.res=null;TP.scaled=1;TP.pos=0;$('tpmsg').textContent='';
+ $('tappop').classList.remove('hide');tpPaint();tpLoop();setTimeout(()=>$('tpplay').focus(),50);
+}
+function closeTap(){if($('tappop').classList.contains('hide'))return;tpStop();tpClickStop();$('tappop').classList.add('hide');if(state==='menu')$('ssbtn').focus()}
+$('tapopen').onclick=openTap;$('tapclose').onclick=closeTap;$('tappop').addEventListener('click',e=>{if(e.target.id==='tappop')closeTap()});
+$('tpplay').onclick=tpPlay;
+$('tppad').addEventListener('pointerdown',e=>{e.preventDefault();tpTap()});
+$('tpseek').addEventListener('input',e=>{const p=!!TP.src;tpStop();TP.pos=(+e.target.value/1000)*(my&&my.buf?my.buf.duration:0);TP.taps=[];tpPaint();if(p)tpPlay();else tpLoop()});
+$('tphalf').onclick=()=>{tpScale(.5)};$('tpdbl').onclick=()=>{tpScale(2)};
+$('tpint').onclick=()=>{TP.int=!TP.int;tpPaint()};
+$('tpreset').onclick=()=>{TP.taps=[];TP.scaled=1;tpPaint();$('tpmsg').textContent=''};
+$('tpcheck').onclick=()=>{
+ const r=TP.res;if(!r||!my||!my.buf)return;tpStop();tpClickStop();if(!ac)initAudio();
+ const {tm,off:o}=manTempo([{t:r.t,bpm:r.bpm}]),from=Math.max(0,Math.min(TP.pos-4,my.buf.duration-8)),len=Math.min(8,my.buf.duration-from),t0=ac.currentTime+.12;
+ const s=ac.createBufferSource();s.buffer=my.buf;s.connect(master);s.start(t0,from,len);TP.ck=s;
+ for(let b=Math.ceil(t2b(tm,from)-1e-6);b2t(tm,b)<from+len;b++){const t=t0+b2t(tm,b)-from;if(t>=t0)tone(((b-o)%4+4)%4===0?100:93,t,.04,'square',.14)}
+ $('tpmsg').textContent='딸깍 소리가 노래 박자랑 맞으면 아래 버튼 눌러. 안 맞으면 다시 쳐봐';
+};
+$('tpok').onclick=()=>{const r=TP.res;if(!r)return;tpStop();tpClickStop();$('tappop').classList.add('hide');useTempo([{t:Math.max(0,r.t),bpm:r.bpm}])};
 
 function boot(d){
  try{const s=JSON.parse(localStorage.getItem('nj4k')||'{}');if(s.speed in SPEEDS)speed=s.speed;if(typeof s.off==='number')off=s.off;if(s.bestD&&typeof s.bestD==='object')bestD=s.bestD;else if(typeof s.best==='number'&&s.best>0)bestD={hard:s.best};if(s.rankD&&typeof s.rankD==='object')rankD=s.rankD;if(s.sync&&s.sync.v&&(s.sync.p==='spk'||s.sync.p==='bt'))SYNC={p:s.sync.p,v:{spk:s.sync.v.spk??0,bt:s.sync.v.bt??null}};if(s.pr){if([.5,.75,1].includes(s.pr.r))PR.r=s.pr.r;PR.loop=s.pr.loop!==false}if(s.diff in DIFF)diff=s.diff;AUTO=s.auto===true;RADIAL=s.radial===true;if(Array.isArray(s.keys)&&s.keys.length===4&&new Set(s.keys).size===4&&s.keys.every(k=>typeof k==='string'))setKeys(s.keys);if(s.opt&&s.opt.sk)OPT={...OPT,...s.opt,sk:{...OPT.sk,...s.opt.sk}};if(s.look)LOOK={...LOOK,...s.look};COL=LOOK.col.slice()}catch(e){}
