@@ -210,7 +210,7 @@ T = [
 ('/* 최근 불러온 노래: 음악 파일 + 만든 채보를 이 기기(IndexedDB)에만 저장 */', '/* Recent songs: the music file + its charts saved on this device only (IndexedDB) */'),
 ("'저장 공간이 부족해서 이 노래는 최근 목록에 못 넣었어. 지금 플레이는 돼':'이 브라우저에선 최근 목록 저장이 안 돼. 지금 플레이는 돼'", "'Not enough storage to add this song to the list. You can still play it now':'This browser can\\'t save the recent list. You can still play it now'"),
 
-("'<p class=\"rempty\">위에 곡 추가 눌러서 내 노래를 넣어봐. 넣은 곡은 여기 쌓임</p>'", "'<p class=\"rempty\">Tap Add song above to load your own music. Songs you add stack up here</p>'"),
+("'<p class=\"rempty\">+ 곡 추가로 내 노래를 넣어봐</p>'", "'<p class=\"rempty\">Add your own music with + Add song</p>'"),
 
 ("${r.pin?'고정 풀기':'고정하기'}", "${r.pin?'unpin':'pin'}"),
 ('${esc(r.name)} 목록에서 지우기', 'Remove ${esc(r.name)} from list'),
