@@ -3,10 +3,8 @@ service cloud.firestore {
   match /databases/{database}/documents {
     match /users/{uid} {
       allow read: if true;
-      allow write: if request.auth != null && request.auth.uid == uid
-        && request.resource.data.keys().hasOnly(['name', 'at'])
-        && request.resource.data.name is string
-        && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 20;
+      // 프로필: 이름 + 사진(작은 JPEG 글자 데이터) + 칭호 + 이름 색
+      allow write: if request.auth != null && request.auth.uid == uid && okUser();
     }
     match /charts/{chartId} {
       allow read: if true;
@@ -52,6 +50,15 @@ service cloud.firestore {
           && get(/databases/$(database)/documents/songs/$(id)).data.owner == request.auth.uid;
       }
     }
+    function okUser() {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['name', 'at', 'p', 't', 'c'])
+        && d.name is string && d.name.size() > 0 && d.name.size() <= 20
+        && (!('p' in d) || (d.p is string && d.p.size() <= 12000
+            && (d.p.size() == 0 || d.p.matches('^data:image/jpeg;base64,[A-Za-z0-9+/=]+$'))))
+        && (!('t' in d) || (d.t is string && d.t.size() <= 20))
+        && (!('c' in d) || (d.c is string && (d.c.size() == 0 || d.c.matches('^#[0-9a-fA-F]{6}$'))));
+    }
     function okSong() {
       let d = request.resource.data;
       return d.keys().hasOnly(['title', 'owner', 'ownerName', 'size', 'dur', 'mult', 'man', 'sec', 'drive', 'at'])
@@ -65,13 +72,14 @@ service cloud.firestore {
     }
     function okRun() {
       let d = request.resource.data;
-      return d.keys().hasOnly(['name', 'score', 'acc', 'combo', 'rank', 'mul', 'at'])
+      return d.keys().hasOnly(['name', 'score', 'acc', 'combo', 'rank', 'mul', 'g', 'at'])
         && d.name is string && d.name.size() > 0 && d.name.size() <= 20
         && d.score is int && d.score >= 0 && d.score <= 30000000
         && (d.acc is int || d.acc is float) && d.acc >= 0 && d.acc <= 100
         && d.combo is int && d.combo >= 0 && d.combo <= 50000
         && d.rank is string && d.rank.size() <= 3
         && (!('mul' in d) || ((d.mul is int || d.mul is float) && d.mul >= 1 && d.mul <= 2))
+        && (!('g' in d) || (d.g is list && d.g.size() <= 1000))
         && d.at == request.time;
     }
     function okRoom() {

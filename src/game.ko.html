@@ -316,6 +316,22 @@ input[type=number]{user-select:text;-webkit-user-select:text;width:100%;min-heig
 .gim .mb{display:block;font:700 11px 'Noto Sans KR',sans-serif;opacity:.75;margin-top:2px}#radbtn .mb{display:inline;margin-left:6px}.gmmul{color:#ffe14d;font-weight:700}
 .shrow{display:grid;grid-template-columns:1fr auto auto;gap:6px;align-items:center;padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.07);margin:0 0 6px}.shrow b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.shrow small{opacity:.75;font-size:12px}.shrow .mini{margin:0}
 #shbtn{margin:6px 0 0}
+.plrow #dybtn{background:#7dffb0;color:#13208c;font-weight:700}.plrow #pfbtn{background:rgba(255,255,255,.14)}
+#ghv{position:fixed;top:54px;right:12px;font:700 13px 'Noto Sans KR',sans-serif;opacity:.78;pointer-events:none;text-align:right}#ghv.hide{display:none}#ghv.up{color:#7dffb0}#ghv.dn{color:#ff9fcd}
+.hgram{margin:0 0 10px;padding:10px;border-radius:14px;background:rgba(255,255,255,.08);text-align:left}.hgram.hide{display:none}.hgram svg{display:block;width:100%;height:auto}.hgram p{margin:6px 0 0;font-size:13px}.hgram .mini{margin:8px 0 0;width:100%}
+.avatar{width:24px;height:24px;border-radius:50%;object-fit:cover;background:rgba(255,255,255,.2);vertical-align:middle;flex:none}.avatar.lg{width:64px;height:64px}
+.pfhead{display:flex;gap:12px;align-items:center;margin:0 0 8px}.pfhead b{display:block;font-size:18px}.pfhead small{opacity:.85}
+.pfbtns{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 6px}.pfbtns .mini{margin:0;display:flex;align-items:center;justify-content:center}
+.pfchips{padding-left:0}.pfchips button.lock{opacity:.35}.pfchips .sw{width:36px;min-height:36px;padding:0;border:2px solid transparent}.pfchips .sw.on{border-color:#fff}
+.achlist{display:grid;gap:5px}.ach{display:grid;grid-template-columns:28px 1fr;gap:2px 8px;align-items:center;padding:7px 10px;border-radius:12px;background:rgba(255,255,255,.07)}.ach span{font-size:20px;grid-row:span 2;text-align:center}.ach b{font-size:14px}.ach small{opacity:.75;font-size:12px}.ach.lock{opacity:.45}
+.ptitle{font-size:11px;font-weight:700;padding:1px 6px;margin-left:4px;border-radius:99px;background:rgba(255,255,255,.16);white-space:nowrap}
+.olrow .avatar{margin-right:4px}
+.dybox{padding:10px;border-radius:14px;background:rgba(255,255,255,.08);margin:0 0 8px;line-height:1.6}.dybox b{color:#ffe14d}
+.edcard{max-width:560px}.edcv{width:100%;border-radius:12px;background:rgba(0,0,0,.3);display:block}
+.edtime{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;margin:6px 0}.edtime b{font:400 18px 'Black Han Sans',sans-serif;min-width:48px}.edtime input{width:100%}
+.edbtns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin:0 0 8px}.edbtns .mini{margin:0;font-size:12px}#edplay.on{background:#ff5fa8;color:#fff}
+.edpads{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 8px}.edpads button{min-height:84px;font:400 26px 'Black Han Sans',sans-serif;background:rgba(255,255,255,.12);color:var(--ink);touch-action:none}.edpads button.on{background:#ffe14d;color:#13208c}
+.edchk{display:flex;gap:6px;align-items:center;font-size:13px;margin:0 0 4px}
 .rbset{margin:8px 0 4px;padding:10px;border-radius:14px;background:rgba(255,255,255,.07)}.rbset .optlbl{margin:0 0 4px}.rbset .info{margin:0 0 8px}#rbctl{display:grid;gap:8px}#rbsong{min-height:42px;border-radius:12px;border:0;padding:0 10px;font:700 14px 'Noto Sans KR',sans-serif;background:rgba(255,255,255,.92);color:#13208c;max-width:100%}#rbdif button{padding:0 4px;font-size:13px;flex:1}#rbmod{padding-left:0}#rbmod button{min-height:36px}
 .rbcode{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;margin:0 0 8px}.rbcode b{font:400 32px 'Black Han Sans',sans-serif;letter-spacing:4px;color:#ffe14d;text-align:center}.rbcode .mini{margin:0}
 #rbcode{text-transform:uppercase;letter-spacing:3px}
@@ -341,6 +357,7 @@ input[type=number]{user-select:text;-webkit-user-select:text;width:100%;min-heig
 <body>
 <canvas id="cv"></canvas>
 <div id="hud" class="hide"><button id="pz" aria-label="일시정지">II</button><div id="gauge" aria-hidden="true"><div class="gbar" id="gbar"><i id="gfill"></i></div><small id="gtxt"></small></div><div id="sc">0</div></div>
+<small id="ghv" class="hide"></small>
 <div id="cdn" class="hide" aria-live="assertive"></div>
 
 <div id="menu" class="ov mov">
@@ -364,7 +381,7 @@ input[type=number]{user-select:text;-webkit-user-select:text;width:100%;min-heig
     <p class="keys lnote">BPM이 중간에 바뀌는 곡도 따라감. 파일은 이 기기에서만 재생되고 어디에도 안 올라감. ★ 누르면 목록에 고정</p>
    </section>
    <section class="mright" aria-label="설정">
-    <div class="plrow"><button class="mini" id="rkbtn">🏆 온라인 랭킹</button><button class="mini" id="btbtn">⚔️ 실시간 대결</button></div>
+    <div class="plrow"><button class="mini" id="rkbtn">🏆 온라인 랭킹</button><button class="mini" id="btbtn">⚔️ 실시간 대결</button><button class="mini" id="dybtn">📅 데일리 챌린지</button><button class="mini" id="pfbtn">👤 프로필·업적</button></div>
     <div class="songbox">
      <b id="songname" class="mq">데모 비트</b>
      <p class="optlbl">난이도 <small>Lv 숫자가 클수록 어려움 · 익스트림까지는 두 손가락으로 칠 수 있음</small></p>
@@ -387,6 +404,7 @@ input[type=number]{user-select:text;-webkit-user-select:text;width:100%;min-heig
        <p class="info" style="margin:2px 0 0">드라이브에서 공유를 "링크가 있는 모든 사용자"로 바꾼 링크만 돼</p></div>
       <button class="mini wide" id="sharebtn">🌐 온라인에 채보 공유</button>
       <button class="mini wide" id="packbtn">💾 곡 파일로 저장 (친구한테 보내기)</button>
+      <button class="mini wide" id="edbtn">✏️ 채보 직접 만들기</button>
       <button class="filebtn small regen" id="regen">채보 새로 만들기</button>
      </div>
     </div>
@@ -412,6 +430,7 @@ input[type=number]{user-select:text;-webkit-user-select:text;width:100%;min-heig
     <p class="info" id="keymsg" style="min-height:18px;margin:2px 0 8px"></p>
     <button class="ghost decob" id="decobtn">🎨 꾸미기</button>
     <button class="mini wide autob" id="radbtn" aria-pressed="false" data-tip="원형 모드: 레인이 다 사라지고 노트가 4방향에서 가운데 원으로 날아옴. 켜면 곡 전체를 원형 모드로 플레이. 난이도랑 상관없이 켜고 끌 수 있고, 켜면 셔플·합체·중력 반전은 안 나옴">⭕ 원형 모드 (곡 전체) <b id="radv">꺼짐</b></button>
+    <div class="row"><span>👻 고스트 <small>혼자 해도 대결처럼</small></span><div class="seg" id="ghseg"><button data-v="off">끔</button><button data-v="me">내 최고</button><button data-v="top">랭킹 1등</button></div></div>
     <button class="mini wide autob" id="autobtn" aria-pressed="false" data-tip="오토 플레이: 게임이 알아서 전부 쳐줌. 판정은 AUTO로 뜨고 기록은 저장 안 됨">🤖 오토 플레이 <b id="autov">꺼짐</b></button>
     <details class="gguide"><summary>🌌 등급 안내</summary><div id="gguide"></div></details>
     <button class="mini wide autob" id="prbtn" aria-pressed="false" data-tip="연습 모드: 원하는 구간만 골라서 느린 속도로 연습. 연습한 판은 기록이랑 온라인 랭킹에 안 올라감">🔁 연습 모드 <b id="prv">꺼짐</b></button>
@@ -453,13 +472,49 @@ input[type=number]{user-select:text;-webkit-user-select:text;width:100%;min-heig
 
 <div id="acpop" class="pop hide" role="dialog" aria-modal="true" aria-labelledby="ach">
  <div class="popcard">
-  <div class="pophead"><h2 id="ach">🔑 온라인 계정</h2><button id="acclose" aria-label="계정 창 닫기">✕</button></div>
+  <div class="pophead"><h2 id="ach">👤 프로필</h2><button id="acclose" aria-label="프로필 창 닫기">✕</button></div>
   <div class="popbody">
+   <div class="pfhead"><img id="pfimg" class="avatar lg" alt=""><div><b id="pfname" class="pname"></b><small id="pftitle"></small></div></div>
+   <div class="pfbtns"><input type="file" id="pffile" class="vh" accept="image/*"><label class="mini" for="pffile">📷 프로필 사진</label><button class="mini" id="pfdel">사진 빼기</button></div>
+   <p class="optlbl">칭호 <small>업적 깨면 생겨 · 랭킹이랑 대결에서 이름 옆에 보여</small></p><div class="chips pfchips" id="pftitles"></div>
+   <p class="optlbl">이름 색 <small>업적으로 얻는 색</small></p><div class="chips pfchips" id="pfcolors"></div>
+   <p class="optlbl">🏅 업적 <small id="achcount"></small></p><div id="achlist" class="achlist"></div>
    <div class="olbox" style="margin:0;padding:0;border:0"><p class="optlbl">🌐 온라인 계정 <small>구글 로그인하면 내 기록이 랭킹에 올라감</small></p>
     <div id="olout"><button class="big" id="ollogin">구글로 로그인</button></div>
     <div id="olin" class="hide"><div class="pladd"><input id="olname" maxlength="20" placeholder="랭킹에 보일 닉네임" aria-label="랭킹에 보일 닉네임"><button class="mini" id="olsave">저장</button></div><button class="mini wide" id="ollogout">로그아웃</button></div>
     <p class="info" id="olmsg" style="min-height:18px">랭킹엔 구글 이름 말고 여기서 정한 닉네임만 보여</p>
    </div>
+  </div>
+ </div>
+</div>
+
+<div id="dypop" class="pop hide" role="dialog" aria-modal="true" aria-labelledby="dyh">
+ <div class="popcard">
+  <div class="pophead"><h2 id="dyh">📅 데일리 챌린지</h2><button id="dyclose" aria-label="데일리 챌린지 닫기">✕</button></div>
+  <div class="popbody">
+   <p class="info" style="margin:0 0 6px">매일 곡이랑 난이도, 모디파이어가 새로 정해지고 그날 하루짜리 랭킹이 돌아가. 몇 번이든 도전할 수 있고 최고 기록만 올라가</p>
+   <div class="dybox" id="dyinfo"></div>
+   <button class="big" id="dygo">도전하기</button>
+   <p class="info" id="dymsg" style="min-height:18px"></p>
+   <p class="optlbl">🏆 오늘 랭킹</p><div id="dyrank"></div>
+  </div>
+ </div>
+</div>
+
+<div id="edpop" class="pop hide" role="dialog" aria-modal="true" aria-labelledby="edh">
+ <div class="popcard edcard">
+  <div class="pophead"><h2 id="edh">✏️ 채보 에디터</h2><button id="edclose" aria-label="채보 에디터 닫기">✕</button></div>
+  <div class="popbody">
+   <p class="info" style="margin:0 0 6px" id="edinfo">노래 틀어놓고 레인을 누르면 그 자리에 노트가 찍혀. 꾹 누르면 롱노트. PC는 D F J K</p>
+   <canvas id="edcv" class="edcv" height="160"></canvas>
+   <div class="edtime"><b id="edt">0:00</b><input type="range" id="edseek" min="0" max="1000" value="0" aria-label="곡 위치"><span id="edn">노트 0개</span></div>
+   <div class="seg full" id="edq"><button data-v="4">1/4박</button><button data-v="2">1/2박</button><button data-v="1">1박</button></div>
+   <div class="seg full" id="edrate"><button data-v="1">1배속</button><button data-v=".75">0.75배</button><button data-v=".5">0.5배</button></div>
+   <div class="edbtns"><button class="mini" id="edplay">▶ 재생하면서 찍기</button><button class="mini" id="edundo">↩ 마지막 노트 지우기</button><button class="mini" id="edclear">🗑 전부 지우기</button></div>
+   <div class="edpads" id="edpads"><button data-l="0">D</button><button data-l="1">F</button><button data-l="2">J</button><button data-l="3">K</button></div>
+   <label class="edchk"><input type="checkbox" id="edgim" checked> 기믹(셔플·중력 반전 같은 거)은 자동 채보 거 그대로 쓰기</label>
+   <button class="big" id="edsave">이 난이도 채보로 저장</button>
+   <p class="info" id="edmsg" style="min-height:18px"></p>
   </div>
  </div>
 </div>
@@ -593,6 +648,8 @@ input[type=number]{user-select:text;-webkit-user-select:text;width:100%;min-heig
   <div class="rank" id="rk">S</div>
   <div id="rsc" style="font:400 32px 'Black Han Sans',sans-serif">0</div>
   <div class="stats" id="rst"></div>
+  <div class="hgram hide" id="hgram"></div>
+  <div class="btres hide" id="achres"></div>
   <div class="btres hide" id="btres"></div>
   <div class="btres hide" id="olres"></div>
   <button class="big" id="again">다시 하기</button>
@@ -1357,7 +1414,7 @@ function apply(r,n,d,now){
  if(r==='MISS'){stats.m++;combo=0;missAt=now}
  else if(r==='BAD'){stats.b=(stats.b||0)+1;combo=0;missAt=now;score+=Math.round(JS.BAD*MUL)} // BAD: 쳤지만 콤보는 끊김
  else{r==='PERFECT'?stats.p++:r==='GREAT'?stats.gr=(stats.gr||0)+1:stats.g++;combo++;comboAt=now;if(combo%50===0)mile={n:combo,at:now};stats.mc=Math.max(stats.mc,combo);score+=Math.round(JS[r]*cmOf(combo)*MUL)}
- lastJudge={r,at:now,d,auto:AUTO};
+ lastJudge={r,at:now,d,auto:AUTO};if(r!=='MISS'&&n.t!=null&&!AUTO&&typeof d==='number')HITS.push(d);
  $('sc').textContent=score.toLocaleString();paintGauge();
 }
 let holds=[];
@@ -1426,6 +1483,7 @@ function update(now){
  for(const h of holds)while(h.nt!=null&&now>=h.nt&&h.nt<h.t+h.dur-.05){combo++;comboAt=now;stats.tk=(stats.tk||0)+1;if(combo%50===0)mile={n:combo,at:now};stats.mc=Math.max(stats.mc,combo);score+=Math.round(JS.TICK*cmOf(combo)*MUL);$('sc').textContent=score.toLocaleString();paintGauge();h.nt=b2t(cur.tm,t2b(cur.tm,h.nt)+.5)}
  for(const h of holds.slice())if(now>=h.t+h.dur)endHold(h,true,now);
  if(RB&&BT&&BT.kind==='room'&&performance.now()-RB.last>2000)rbPush(); // 실시간 대결: 2초마다 내 점수 올림
+ ghostTick(now);
  if(now>cur.end){if(PRA&&PRA.loop&&!AUTO)start(PRN+1);else finish()} // 연습 모드 반복이면 구간 처음부터
 }
 
@@ -1627,7 +1685,7 @@ function start(loopN,atMs){
  if(PRA){const b=Math.max(PRA.a+1,Math.min(PRA.b,cur.end));cur.notes=cur.notes.filter(n=>n.t>=PRA.a-.02&&n.t<=b);cur.end=b+1;SEG0=PRA.a>0?PRA.a-1.6*RATE:0}
  lo=0;stats={p:0,gr:0,g:0,b:0,m:0,mc:0};combo=0;score=0;lastJudge=null;
  held=[0,0,0,0];flash=[-9,-9,-9,-9];holds=[];FL=[];lastFk=-9;FX=[];comboAt=-9;missAt=-9;mile=null;$('sc').textContent='0';
- MAXS=calcMax(cur);initGauge();paintGauge();startAt=ac.currentTime+(atMs?Math.max(.05,(atMs-Date.now())/1000):.6);nextStep=0;while(SEG0>0&&b2t(cur.tm,nextStep/4)<SEG0)nextStep++;state='play';show(null);$('pz').classList.toggle('hide',noPause());
+ MAXS=calcMax(cur);HITS=[];GHS=[];ghostSetup();initGauge();paintGauge();startAt=ac.currentTime+(atMs?Math.max(.05,(atMs-Date.now())/1000):.6);nextStep=0;while(SEG0>0&&b2t(cur.tm,nextStep/4)<SEG0)nextStep++;state='play';show(null);$('pz').classList.toggle('hide',noPause());
  if(cur.custom){
   src=ac.createBufferSource();src.buffer=my.buf;if(src.playbackRate)src.playbackRate.value=RATE;src.connect(master);if(SEG0>=0)src.start(startAt,SEG0);else src.start(startAt-SEG0/RATE,0);
   for(const e of cur.events)if(e.label){const q=spbAt(cur.tm,e.t-.01),t=startAt+(e.t-2*q-SEG0)/RATE;if(t>ac.currentTime&&e.t<=cur.end)whoosh(t,2*q/RATE,.14)}
@@ -1647,7 +1705,7 @@ function resume(){ // 3초 세고 다시 시작
   Promise.resolve(ac.resume&&ac.resume()).then(go,go)}; // 소리가 진짜 다시 나기 시작한 다음에 플레이 재개
  tick()}
 function stopSrc(){if(src){try{src.stop()}catch(e){}src.disconnect();src=null}}
-function toMenu(){stopSrc();state='menu';cur=preview;if(ac&&ac.state==='suspended')ac.resume();show('menu');renderRecents()}
+function toMenu(){stopSrc();state='menu';dailyEnd();cur=preview;if(ac&&ac.state==='suspended')ac.resume();show('menu');renderRecents()}
 function finish(){
  state='result';frozen=songTime();stopSrc();
  stats.gr=stats.gr||0;stats.b=stats.b||0;const tot=stats.p+stats.gr+stats.g+stats.b+stats.m,acc=accOf(stats);
@@ -1666,11 +1724,13 @@ function finish(){
  const fin=score,t0=performance.now();$('rsc').textContent='0';
  (function cu(){const p=Math.min(1,(performance.now()-t0)/900),e=1-(1-p)**3;$('rsc').textContent=Math.round(fin*e).toLocaleString()+(p>=1&&nb?'  신기록!':'');if(p<1&&state==='result')requestAnimationFrame(cu)})();
  $('rst').innerHTML=[['정확도',acc.toFixed(1)+'%'],['모디파이어 배율','×'+MUL.toFixed(2)],['최대 콤보',stats.mc],['PERFECT',stats.p],['GREAT',stats.gr],['GOOD',stats.g],['BAD',stats.b],['MISS',stats.m],[cur.custom?'이 곡 최고 기록':'최고 기록',shown.toLocaleString()]].concat(plays?[['이 곡 플레이',plays+'판']]:[]).concat(PRA?[['연습 모드',`${RATE}배 · 기록 저장 안 됨`]]:AUTO?[['오토 플레이','기록 저장 안 됨']]:[]).map(([a,b])=>`<div><small>${a}</small><b>${b}</b></div>`).join('');
- show('result');btResult(rk,acc,au);if(!au)olUpload(rk,acc);else $('olres').classList.add('hide');
+ extraResult(rk,acc,au);show('result');btResult(rk,acc,au);if(!au)olUpload(rk,acc);else $('olres').classList.add('hide');
 }
 
 /* ===== 입력 ===== */
 addEventListener('keydown',e=>{
+ if(ED.on){if(e.code==='Escape'){closeEd();return}if(e.code in KEYMAP&&document.activeElement.tagName!=='INPUT'){e.preventDefault();if(!e.repeat)edDown(KEYMAP[e.code])}return}
+ if(!$('dypop').classList.contains('hide')){if(e.code==='Escape')closeDy();return}
  if(state==='cal'){if(!e.repeat&&e.code!=='Escape'){e.preventDefault();calTap()}else if(e.code==='Escape')endCal();return}
  if(kWait>=0){e.preventDefault();if(e.code==='Escape'){kWait=-1;$('keymsg').textContent='';paintSettings();return}
   const j=KB.indexOf(e.code),nk=KB.slice();if(j>=0&&j!==kWait)nk[j]=KB[kWait];nk[kWait]=e.code; // 이미 쓰는 키면 서로 자리 바꿈
@@ -1689,7 +1749,7 @@ addEventListener('keydown',e=>{
  if(e.code==='Escape'){state==='play'||state==='cnt'?pause():state==='pause'&&resume();return}
  if((e.code==='Space'||e.code==='Enter')&&(state==='menu'||state==='result')&&document.activeElement.tagName!=='BUTTON'){e.preventDefault();start()}
 });
-addEventListener('keyup',e=>{if(e.code in KEYMAP){const l=KEYMAP[e.code];held[l]=0;release(l)}});
+addEventListener('keyup',e=>{if(ED.on){if(e.code in KEYMAP)edUp(KEYMAP[e.code]);return}if(e.code in KEYMAP){const l=KEYMAP[e.code];held[l]=0;release(l)}});
 const ptr=new Map(),ptS=new Map();
 cv.addEventListener('pointerdown',e=>{
  if(state!=='play')return;e.preventDefault();
@@ -2457,7 +2517,7 @@ async function rbStart(){
 const rbRows=()=>Object.entries(RB.pl).filter(([,p])=>p.round===RB.round).map(([id,p])=>({id,...p})).sort((a,b)=>b.score-a.score);
 function rbResultPaint(){
  const box=$('btres'),rs=rbRows(),all=rs.length&&rs.every(p=>p.done),top=rs[0],tie=rs.length>1&&rs[1].score===top.score;
- box.classList.remove('hide');
+ box.classList.remove('hide');if(all&&!tie&&rs.length>1&&OL.user&&top.id===OL.user.uid&&unlock('win'))setTimeout(()=>{const a=$('achres');a.innerHTML+=(a.innerHTML?'<br>':'')+'🏅 업적 달성: <b>대결왕</b> · 이름 색도 생겼어';a.classList.remove('hide')},0);
  box.innerHTML=(all?`<div class="win">${tie?'🤝 무승부!':`👑 ${escH(top.name)} 승리!`}</div>`:'<div class="olhead">⏳ 다른 사람 끝나길 기다리는 중</div>')+rs.map((p,i)=>`${i+1}등 ${escH(p.name)} <b>${(p.score||0).toLocaleString()}</b>점`+(p.done?` · ${escH(gName(p.rank))} · ${p.acc}%`:' · 플레이 중')).join('<br>');
  const ag=$('again');if(RB.host){ag.textContent='다시 대결 (다 같이 시작)';ag.disabled=false}else{ag.textContent='방장이 다시 시작하면 같이 시작';ag.disabled=true}
 }
@@ -2481,8 +2541,8 @@ function paintRb(){
  if(!inR)return;
  $('rbc').textContent=RB.code;const R=RB.room||{},rs=Object.entries(RB.pl).map(([id,p])=>({id,...p}));
  $('rbinfo').textContent=(R.title||'')+(R.state==='play'&&RB.round<(R.round||0)?' · 지금 판 진행 중이야. 끝나면 같이 해':'');
- $('rbpl').innerHTML=rs.map(p=>`<div class="olrow${OL.user&&p.id===OL.user.uid?' me':''}"><span>${R.host===p.id?'👑':'·'}</span><b>${escH(p.name||'?')}</b><em>${p.hash===R.h?'✓':'⚠'}</em><small>${p.hash===R.h?'같은 채보':'채보가 달라 (곡 파일 필요)'}</small></div>`).join('');
- paintRbSet(R);
+ $('rbpl').innerHTML=rs.map(p=>`<div class="olrow${OL.user&&p.id===OL.user.uid?' me':''}"><span>${R.host===p.id?'👑':'·'}</span>${pfHTML(p.id,p.name)}<em>${p.hash===R.h?'✓':'⚠'}</em><small>${p.hash===R.h?'같은 채보':'채보가 달라 (곡 파일 필요)'}</small></div>`).join('');
+ paintRbSet(R);loadProfiles(rs.map(p=>p.id),$('rbpl'));
  const gb=$('rbgo');gb.classList.toggle('hide',!RB.host);gb.disabled=rs.length<2;
  $('rbwait').classList.toggle('hide',RB.host);
 }
@@ -2563,7 +2623,9 @@ function fbLoad(){
 const olName=()=>(OL.name||'').trim().slice(0,20)||('Player'+(OL.user?OL.user.uid.slice(0,4):''));
 async function olSyncName(){
  if(!FBS||!OL.user)return;const F=FBS.F,ref=F.doc(FBS.db,'users',OL.user.uid);
- try{const r=await F.getDoc(ref);if(r.exists()&&!OL.name){OL.name=r.data().name||'';try{localStorage.setItem('sb_olname',OL.name)}catch(e){}paintOl()}else await F.setDoc(ref,{name:olName(),at:F.serverTimestamp()})}catch(e){}
+ try{const r=await F.getDoc(ref),d=r.exists()?r.data():{};if(r.exists()&&!OL.name){OL.name=d.name||'';try{localStorage.setItem('sb_olname',OL.name)}catch(e){}paintOl()}
+  let ch=0;if(!PF.p&&typeof d.p==='string'){PF.p=d.p;ch=1}if(!PF.t&&typeof d.t==='string'&&tOk(d.t)){PF.t=d.t;ch=1}if(!PF.c&&typeof d.c==='string'&&colorOk(d.c)){PF.c=d.c;ch=1}if(ch){pfSave();paintProfile()}
+  if(!r.exists()||d.p!==PF.p||d.t!==PF.t||d.c!==PF.c||d.name!==olName())await pfUpload()}catch(e){}
 }
 function paintOl(){
  const on=!!OL.user,ab=$('acbtn');ab.textContent=on?'👤 '+olName():'🔑 로그인';ab.classList.toggle('on',on);if(typeof paintRb==='function')paintRb();if(typeof paintDrawer==='function')paintDrawer();
@@ -2581,14 +2643,14 @@ async function olLogin(){
 $('ollogin').onclick=olLogin;
 $('ollogout').onclick=async()=>{try{if(FBS)await FBS.U.signOut(FBS.auth)}catch(e){}try{localStorage.removeItem('sb_ol')}catch(e){}$('olmsg').textContent='로그아웃했어';paintOl()};
 $('olsave').onclick=async()=>{const v=$('olname').value.trim().slice(0,20);if(!v){$('olmsg').textContent='닉네임을 써줘';return}OL.name=v;try{localStorage.setItem('sb_olname',v)}catch(e){}paintOl();
- if(FBS&&OL.user){try{await FBS.F.setDoc(FBS.F.doc(FBS.db,'users',OL.user.uid),{name:v,at:FBS.F.serverTimestamp()});$('olmsg').textContent=`닉네임 ${v}(으)로 저장했어. 다음 기록부터 이 이름으로 올라감`}catch(e){$('olmsg').textContent='닉네임을 서버에 못 올렸어. 다시 해봐'}}};
+ if(FBS&&OL.user){try{await pfUpload();paintProfile();$('olmsg').textContent=`닉네임 ${v}(으)로 저장했어. 다음 기록부터 이 이름으로 올라감`}catch(e){$('olmsg').textContent='닉네임을 서버에 못 올렸어. 다시 해봐'}}};
 // 채보 이름표: 곡 + 난이도 + 노트 지문 (모디파이어·BPM이 다르면 노트가 달라서 다른 랭킹)
 const songFp=()=>mode==='custom'&&my&&my.rec?'s'+(my.rec.size||0).toString(36)+'-'+Math.round(my.rec.dur||0).toString(36):'demo';
 // 랭킹은 데모 곡이랑 공유된 채보만. 개인 채보는 '' (랭킹 없음)
-const chartKey=ch=>{const sp=mode==='custom'&&my?(isShared(my)?'sh'+my.rec.shared.id:''):'demo';return sp?`${sp}_${ch.diff||diff}`.replace(/[^A-Za-z0-9_-]/g,'').slice(0,100):''}; // 모디파이어가 달라도 같은 랭킹 (배율 반영 점수로 비교)
-const chartTitle=ch=>((mode==='custom'&&my?my.name:'데모 비트')+' · '+DN[ch.diff||diff]).slice(0,120);
+const chartKey=ch=>{if(DAILY.on&&(mode!=='custom'||isShared(my)))return 'daily'+DAILY.key;const sp=mode==='custom'&&my?(isShared(my)?'sh'+my.rec.shared.id:''):'demo';return sp?`${sp}_${ch.diff||diff}`.replace(/[^A-Za-z0-9_-]/g,'').slice(0,100):''}; // 모디파이어가 달라도 같은 랭킹 (배율 반영 점수로 비교)
+const chartTitle=ch=>DAILY.on?('📅 데일리 '+DAILY.key.slice(4,6)+'/'+DAILY.key.slice(6,8)+' · '+(mode==='custom'&&my?my.name:'데모 비트')+' · '+DN[ch.diff||diff]).slice(0,120):((mode==='custom'&&my?my.name:'데모 비트')+' · '+DN[ch.diff||diff]).slice(0,120);
 async function olTop(id,n){const F=FBS.F,s=await F.getDocs(F.query(F.collection(FBS.db,'charts',id,'runs'),F.orderBy('score','desc'),F.limit(n)));return s.docs.map(d=>({uid:d.id,...d.data()}))}
-const olRows=rs=>rs.length?rs.map((x,i)=>`<div class="olrow${OL.user&&x.uid===OL.user.uid?' me':''}"><span>${i+1}</span><b>${escH(x.name||'?')}</b><em>${(x.score||0).toLocaleString()}</em><small>${GN[x.rank]?gIcon(x.rank,16):''}${escH(gName(x.rank))} · ${x.acc}%${x.mul?' · ×'+Number(x.mul).toFixed(2):''}</small></div>`).join(''):'<p class="info">아직 기록이 없어. 첫 번째로 올려봐!</p>';
+const olRows=rs=>(rs.length&&setTimeout(()=>loadProfiles(rs.map(x=>x.uid),document),0),rs.length?rs.map((x,i)=>`<div class="olrow${OL.user&&x.uid===OL.user.uid?' me':''}"><span>${i+1}</span>${pfHTML(x.uid,x.name)}<em>${(x.score||0).toLocaleString()}</em><small>${GN[x.rank]?gIcon(x.rank,16):''}${escH(gName(x.rank))} · ${x.acc}%${x.mul?' · ×'+Number(x.mul).toFixed(2):''}</small></div>`).join(''):'<p class="info">아직 기록이 없어. 첫 번째로 올려봐!</p>');
 async function olUpload(rk,acc){
  const box=$('olres');box.classList.remove('hide');
  if(!curKey){box.innerHTML='<small>🏆 개인 채보라 온라인 랭킹은 없어. 🌐 온라인에 채보 공유를 하면 랭킹이 생겨</small>';return}
@@ -2598,7 +2660,7 @@ async function olUpload(rk,acc){
  try{
   await F.setDoc(F.doc(FBS.db,'charts',id),{title:chartTitle(cur),diff:cur.diff||diff,at:F.serverTimestamp()});
   const ref=F.doc(FBS.db,'charts',id,'runs',uid),old=await F.getDoc(ref),os=old.exists()?old.data().score:-1;
-  if(sc>os)await F.setDoc(ref,{name:olName(),score:sc,acc:+acc.toFixed(1),combo:stats.mc,rank:rk,mul:MUL,at:F.serverTimestamp()});
+  if(sc>os){const row={name:olName(),score:sc,acc:+acc.toFixed(1),combo:stats.mc,rank:rk,mul:MUL,at:F.serverTimestamp()};try{await F.setDoc(ref,{...row,g:ghostOut()})}catch(e){await F.setDoc(ref,row)}}
   const top=await olTop(id,10),me=top.findIndex(x=>x.uid===uid);
   box.innerHTML=`<p class="olhead">🏆 온라인 랭킹 ${sc>os?(os<0?'· 첫 기록 올렸어!':'· 내 최고 기록 갱신!'):'· 내 최고 기록은 그대로'}${me>=0?` · 지금 ${me+1}등`:''}</p>`+olRows(top);
  }catch(e){box.textContent='🏆 온라인 기록을 못 올렸어. 인터넷이 되는지 확인해줘'}
@@ -2615,7 +2677,7 @@ async function loadRk(){
  catch(e){L.innerHTML='<p class="info">온라인 랭킹을 못 불러왔어. 인터넷이 되는지 확인하거나 GitHub 페이지 버전(sharket1111.github.io/shiftbeat)에서 열어봐</p>'}
 }
 $('rkbtn').onclick=openRk;
-function openAc(){paintOl();$('acpop').classList.remove('hide');setTimeout(()=>$('acclose').focus(),50)}
+function openAc(){paintOl();paintProfile();$('acpop').classList.remove('hide');setTimeout(()=>$('acclose').focus(),50)}
 function closeAc(){if($('acpop').classList.contains('hide'))return;$('acpop').classList.add('hide');if(state==='menu')$('acbtn').focus()}
 $('acbtn').onclick=openAc;$('acclose').onclick=closeAc;$('acpop').addEventListener('click',e=>{if(e.target.id==='acpop')closeAc()});$('rkclose').onclick=closeRk;
 $('rkpop').addEventListener('click',e=>{if(e.target.id==='rkpop')closeRk()});
@@ -2664,7 +2726,7 @@ async function shareSong(){
   const meta={title:S.name.slice(0,120),owner:OL.user.uid,ownerName:olName(),size:S.rec.size,dur:+(S.rec.dur||0).toFixed(2),mult:S.mult,man:clean(S.man||null),sec:clean(S.sec||null),at:F.serverTimestamp()};if(did)meta.drive=did;
   if(id)await F.setDoc(F.doc(FBS.db,'songs',id),meta);else id=(await F.addDoc(F.collection(FBS.db,'songs'),meta)).id;
   for(const d of DORD)await F.setDoc(F.doc(FBS.db,'songs',id,'charts',d),{raw:clean(S.charts[pk(d)])});
-  markShared(S.rec,S.charts,S.mult,id,true);S.rec.drive=did||'';await persist(S);paintShare();
+  markShared(S.rec,S.charts,S.mult,id,true);S.rec.drive=did||'';await persist(S);paintShare();unlock('share');
   st.textContent=did?'🌐 온라인에 공유했어! 드라이브 노래도 같이 걸어놨어. 친구는 🌐 공유 채보에서 받기만 누르면 돼':'🌐 온라인에 공유했어! 이제 이 채보로 랭킹이 생겨. 같은 곡 파일 있는 친구는 🌐 공유 채보에서 받으면 돼';
  }catch(e){st.textContent='공유 못 했어. 파이어베이스 규칙을 새로 붙여넣었는지 확인해줘'}
 }
@@ -2678,8 +2740,8 @@ async function loadSh(){
    return `<div class="shrow"><div style="min-width:0"><b class="mq">${escH(d.title||'?')}</b><small>${escH(d.ownerName||'?')} · ${mm(d.dur||0)} · ${have?'✓ 내 목록에 있음':d.drive?'🔗 드라이브에서 노래까지 받기':near?'비슷한 곡 있음':'곡 파일 필요'}</small></div><button class="mini" data-get="${escH(d.id)}">받기</button>${mine?`<button class="mini" data-sdel="${escH(d.id)}" aria-label="${escH(d.title||'')} 공유 지우기">✕</button>`:''}</div>`}).join(''):'<p class="info">아직 공유된 채보가 없어. 내 곡 열고 🌐 온라인에 채보 공유를 눌러봐!</p>';setTimeout(marq,30);
  }catch(e){L.innerHTML='<p class="info">공유 채보를 못 불러왔어. 인터넷이 되는지 확인하거나 GitHub 페이지 버전(sharket1111.github.io/shiftbeat)에서 열어봐</p>'}
 }
-async function getShared(id){
- const m=$('shmsg'),F=FBS.F;m.textContent='채보 받는 중';
+async function getShared(id,mEl){
+ const m=mEl||$('shmsg'),F=FBS.F;m.textContent='채보 받는 중';
  try{
   const s=await F.getDoc(F.doc(FBS.db,'songs',id));if(!s.exists()){m.textContent='지워진 채보야';return}
   const d=s.data();let r=recents.find(x=>x.size===d.size),warn='';
@@ -2702,6 +2764,7 @@ async function getShared(id){
   full.mult=d.mult||1;full.man=d.man||null;full.sec=d.sec||null;full.drive=did||'';markShared(full,full.charts,full.mult,id,OL.user&&d.owner===OL.user.uid);
   await tx('readwrite',x=>x.put(full));await loadRecents();await openRec(full);closeSh();
   $('anal').textContent=`🌐 "${d.title}" 공유 채보 받았어! 이 채보는 온라인 랭킹이 있어.`+warn;
+ return true;
  }catch(e){m.textContent='채보를 못 받았어. 다시 해봐'}
 }
 async function delShared(id){
@@ -2715,6 +2778,218 @@ function openSh(){$('shmsg').textContent='';$('shpop').classList.remove('hide');
 function closeSh(){if($('shpop').classList.contains('hide'))return;$('shpop').classList.add('hide');if(state==='menu')$('shbtn').focus()}
 $('shbtn').onclick=openSh;$('shclose').onclick=closeSh;
 $('shpop').addEventListener('click',e=>{if(e.target.id==='shpop'){closeSh();return}const b=e.target.closest('button');if(!b)return;if(b.dataset.get)getShared(b.dataset.get);else if(b.dataset.sdel)delShared(b.dataset.sdel)});
+
+/* ===== 37차: 판정 그래프 · 고스트 · 데일리 챌린지 · 업적/칭호/프로필 · 채보 에디터 ===== */
+let HITS=[],GHS=[],GHO=null,GHT=0;
+// --- 판정 분포 그래프 + 싱크 추천 ---
+function paintHgram(au){
+ const box=$('hgram'),n=HITS.length;if(n<10||au){box.classList.add('hide');return}
+ const B=15,W=20,cnt=new Array(B).fill(0);for(const d of HITS){const ms=d*1000;const i=Math.max(0,Math.min(B-1,Math.floor((ms+150)/W)));cnt[i]++}
+ const mx=Math.max(...cnt),col=i=>{const c=Math.abs(-150+W*(i+.5));return c<=45?'#ffe14d':c<=75?'#5ff0ff':c<=110?'#7dffb0':'#ff8a1f'};
+ const bars=cnt.map((c,i)=>`<rect x="${i*20+1}" y="${60-Math.round(54*c/mx)}" width="18" height="${Math.round(54*c/mx)}" rx="3" fill="${col(i)}"/>`).join('');
+ const s=HITS.map(d=>d*1000).sort((a,b)=>a-b),med=s[Math.floor(n/2)],avg=s.reduce((a,b)=>a+b,0)/n,early=s.filter(x=>x<-10).length,late=s.filter(x=>x>10).length;
+ const sg=x=>(x>0?'+':'')+Math.round(x);
+ let rec='';const nv=Math.max(-300,Math.min(300,Math.round((off+med)/5)*5));
+ if(n>=20&&Math.abs(med)>=8&&!PRA&&nv!==off)rec=`<p>${med>0?'조금 늦게':'조금 빨리'}치는 편이야. 싱크를 ${sg(off)}ms → <b>${sg(nv)}ms</b>로 바꾸면 딱 맞을 거야</p><button class="mini" id="hgset" data-v="${nv}">추천대로 싱크 바꾸기</button>`;
+ else rec='<p>타이밍 딱 좋아. 싱크는 지금 그대로 둬도 돼</p>';
+ box.innerHTML=`<b>🎯 판정 분포</b><svg viewBox="0 0 300 74" role="img" aria-label="빨리 친 것과 늦게 친 것 분포"><line x1="150" y1="0" x2="150" y2="62" stroke="rgba(255,255,255,.5)" stroke-dasharray="3 3"/>${bars}<text x="0" y="73" fill="rgba(255,255,255,.7)" font-size="9">빠름 -150ms</text><text x="300" y="73" text-anchor="end" fill="rgba(255,255,255,.7)" font-size="9">+150ms 늦음</text></svg><p>평균 ${sg(avg)}ms · 빨리 친 거 ${Math.round(100*early/n)}% · 늦게 친 거 ${Math.round(100*late/n)}%</p>${rec}`;
+ box.classList.remove('hide');
+ const b=$('hgset');if(b)b.onclick=()=>{off=+b.dataset.v;SYNC.v[SYNC.p]=off;save();paintSettings();b.textContent='싱크 바꿨어';b.disabled=true};
+}
+// --- 고스트: 1초마다 점수 기록, 내 최고 기록이나 랭킹 1등 점수 흐름을 같이 보여줌 ---
+let GHOST='off';try{const v=localStorage.getItem('sb_ghost');if(v==='me'||v==='top')GHOST=v}catch(e){}
+const ghKey=()=>curKey||('loc_'+(cur&&cur.custom&&my&&my.rec?my.rec.id:'demo')+'_'+(cur&&cur.diff||diff)+'_'+(my&&cur&&cur.custom?my.mult:1));
+function ghLocal(k){try{const o=JSON.parse(localStorage.getItem('sb_gh_'+k)||'null');return o&&Array.isArray(o.g)?o:null}catch(e){return null}}
+function ghostSetup(){
+ GHO=null;GHT=0;$('ghv').classList.add('hide');
+ if(GHOST==='off'||BT||PRA||AUTO)return;
+ const k=ghKey(),me=ghLocal(k);
+ if(me)GHO={g:me.g,s:me.s,who:'내 최고'};
+ if(GHOST==='top'&&curKey&&FBS&&OL){const id=curKey;olTop(id,1).then(t=>{const x=t[0];if(x&&Array.isArray(x.g)&&x.g.length&&state==='play'&&curKey===id)GHO={g:x.g,s:x.score,who:'1등 '+String(x.name||'').slice(0,8)}}).catch(()=>{})}
+}
+function ghostAt(t){const g=GHO.g;if(t<=0)return 0;const i=Math.floor(t);if(i>=g.length-1)return g[g.length-1];return Math.round(g[i]+(g[i+1]-g[i])*(t-i))}
+function ghostTick(now){
+ if(now>=0){const s=Math.floor(now);while(GHS.length<=s)GHS.push(score)}
+ if(!GHO||performance.now()-GHT<200)return;GHT=performance.now();
+ const gs=ghostAt(now),df=score-gs,el=$('ghv');
+ el.textContent=`👻 ${GHO.who} ${gs.toLocaleString()} (${df>=0?'+':''}${df.toLocaleString()})`;el.className=df>=0?'up':'dn';
+}
+const ghostOut=()=>{const g=GHS.slice(0,900);g.push(score);return g};
+function ghostSave(au){if(au||PRA||BT)return;const k=ghKey(),o=ghLocal(k);if(!o||score>o.s){try{localStorage.setItem('sb_gh_'+k,JSON.stringify({s:score,g:ghostOut()}))}catch(e){}}}
+function paintGhSeg(){for(const b of $('ghseg').children)b.classList.toggle('on',b.dataset.v===GHOST)}
+$('ghseg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;GHOST=b.dataset.v;try{localStorage.setItem('sb_ghost',GHOST)}catch(err){}paintGhSeg()});
+paintGhSeg();
+// --- 업적 · 칭호 · 이름 색 · 프로필 ---
+const ACHS=[
+ ['first','🎵','새내기','아무 곡이나 한 판 끝내기'],['p10','🔁','단골','10판 플레이'],['p100','🔥','중독자','100판 플레이','#ff8a1f'],
+ ['c100','⛓️','콤보 장인','한 판에 콤보 100'],['c500','💥','콤보 괴물','한 판에 콤보 500'],
+ ['fc','🌌','갤럭시 탐험가','GALAXY 받기 (GOOD 이상 풀콤보)','#5ff0ff'],['ap','🌈','우주 그 자체','UNIVERSE 받기 (올퍼펙트)','#ffe14d'],
+ ['flip','🙃','중력 무시','중력 반전 켜고 SUPERNOVA 이상'],['echo','🔁','메아리 장인','메아리 켜고 SUPERNOVA 이상'],['allmod','🧠','뇌정지 극복','모디파이어 전부 켜고 NOVA 이상'],
+ ['radial','⭕','빙글빙글','원형 모드로 STAR 이상'],['gm','👑','그랜드마스터','그랜드마스터 난이도 STAR 이상','#b49bff'],
+ ['daily','📅','출석 체크','데일리 챌린지 도전'],['daily7','🗓️','개근상','데일리 챌린지 7일 도전','#7dffb0'],
+ ['win','⚔️','대결왕','실시간 대결에서 1등','#ff5fa8'],['ghost','👻','나를 넘어서','고스트 이기기'],['maker','✏️','작곡가','채보 에디터로 채보 저장'],['share','🌐','나눔왕','채보 공유하기']
+];
+let ACH={u:{},plays:0,days:[]},PF={p:'',t:'',c:''};
+try{const a=JSON.parse(localStorage.getItem('sb_ach')||'null');if(a&&a.u)ACH={u:a.u,plays:a.plays||0,days:Array.isArray(a.days)?a.days:[]}}catch(e){}
+try{const p=JSON.parse(localStorage.getItem('sb_pf')||'null');if(p)PF={p:typeof p.p==='string'?p.p:'',t:typeof p.t==='string'?p.t:'',c:typeof p.c==='string'?p.c:''}}catch(e){}
+const achSave=()=>{try{localStorage.setItem('sb_ach',JSON.stringify(ACH))}catch(e){}};
+const pfSave=()=>{try{localStorage.setItem('sb_pf',JSON.stringify(PF))}catch(e){}};
+const achName=id=>{const a=ACHS.find(x=>x[0]===id);return a?a[2]:''};
+function unlock(id){if(ACH.u[id])return false;ACH.u[id]=Date.now();achSave();if(!$('acpop').classList.contains('hide'))paintProfile();return true}
+const COLORS=[['','기본 흰색'],...ACHS.filter(a=>a[4]).map(a=>[a[4],a[2]+' 색'])];
+const colorOk=c=>!c||ACHS.some(a=>a[4]===c&&ACH.u[a[0]]);
+function achCheck(rk,au){
+ if(au||PRA)return [];const got=[],u=id=>{if(unlock(id))got.push(id)},o=O(),R=RO[rk]||0;
+ ACH.plays=(ACH.plays||0)+1;achSave();u('first');if(ACH.plays>=10)u('p10');if(ACH.plays>=100)u('p100');
+ if(stats.mc>=100)u('c100');if(stats.mc>=500)u('c500');if(rk==='FC'||rk==='AP')u('fc');if(rk==='AP')u('ap');
+ if(o.flip&&R>=RO.SS)u('flip');if(o.echo&&R>=RO.SS)u('echo');
+ if(['hold','shuffle','echo','flip','merge','bounce'].every(k=>o[k])&&R>=RO.S)u('allmod');
+ if(RADIAL&&R>=RO.A)u('radial');if((cur.diff||diff)==='master'&&R>=RO.A)u('gm');
+ if(DAILY.on){if(!ACH.days.includes(DAILY.key)){ACH.days.push(DAILY.key);ACH.days=ACH.days.slice(-60);achSave()}u('daily');if(ACH.days.length>=7)u('daily7')}
+ if(GHO&&score>GHO.s)u('ghost');
+ return got;
+}
+function extraResult(rk,acc,au){
+ paintHgram(au);
+ const won=GHO&&!au&&score>GHO.s,lost=GHO&&!au&&score<=GHO.s;ghostSave(au);
+ const got=achCheck(rk,au),box=$('achres');
+ const lines=[];if(won)lines.push(`👻 고스트(${escH(GHO.who)}) ${GHO.s.toLocaleString()}점을 이겼어!`);else if(lost)lines.push(`👻 고스트(${escH(GHO.who)}) ${GHO.s.toLocaleString()}점까지 ${(GHO.s-score+1).toLocaleString()}점 모자라`);
+ for(const id of got){const a=ACHS.find(x=>x[0]===id);lines.push(`🏅 업적 달성: <b>${escH(a[2])}</b> · ${escH(a[3])}${a[4]?' · 이름 색도 생겼어':''}`)}
+ box.innerHTML=lines.join('<br>');box.classList.toggle('hide',!lines.length);
+}
+// 프로필(이름·사진·칭호·이름 색): 온라인이면 users 문서에 저장해서 랭킹·대결에서 다른 사람한테도 보임
+const PROF={};
+function profOf(uid){if(OL.user&&uid===OL.user.uid)return{name:olName(),p:PF.p,t:PF.t,c:PF.c};return PROF[uid]||null}
+const tOk=t=>!t||ACHS.some(a=>a[2]===t&&ACH.u[a[0]]);
+function pfHTML(uid,name){const p=profOf(uid)||{};const c=/^#[0-9a-fA-F]{6}$/.test(p.c||'')?p.c:'';
+ return `<img class="avatar" data-uid="${escH(uid)}" alt=""${p.p?` src="${escH(p.p)}"`:''}><b class="pname" data-uid="${escH(uid)}"${c?` style="color:${c}"`:''}>${escH(name||p.name||'?')}</b>${p.t?`<span class="ptitle" data-uid="${escH(uid)}">${escH(p.t)}</span>`:''}`}
+const qsEsc=u=>String(u).replace(/["\\]/g,'\\$&');
+async function loadProfiles(uids,root){
+ if(!FBS||!OL.user)return;const F=FBS.F,need=[...new Set(uids)].filter(u=>u&&!(u in PROF)&&u!==OL.user.uid);
+ await Promise.all(need.map(async u=>{try{const s=await F.getDoc(F.doc(FBS.db,'users',u));PROF[u]=s.exists()?s.data():{}}catch(e){PROF[u]={}}}));
+ if(!root||!need.length||!root.querySelectorAll)return;
+ try{for(const u of need){const p=PROF[u]||{},c=/^#[0-9a-fA-F]{6}$/.test(p.c||'')?p.c:'';
+  root.querySelectorAll(`img.avatar[data-uid="${qsEsc(u)}"]`).forEach(im=>{if(p.p&&/^data:image\//.test(p.p))im.src=p.p});
+  root.querySelectorAll(`b.pname[data-uid="${qsEsc(u)}"]`).forEach(b=>{if(c)b.style.color=c;if(p.t&&!b.nextElementSibling?.classList?.contains('ptitle'))b.insertAdjacentHTML('afterend',`<span class="ptitle">${escH(String(p.t).slice(0,20))}</span>`)})}}catch(e){}
+}
+async function pfUpload(){
+ if(!FBS||!OL.user)return;const F=FBS.F,ref=F.doc(FBS.db,'users',OL.user.uid),base={name:olName(),at:F.serverTimestamp()};
+ try{await F.setDoc(ref,{...base,p:PF.p||'',t:tOk(PF.t)?PF.t:'',c:colorOk(PF.c)?PF.c:''})}catch(e){try{await F.setDoc(ref,base)}catch(err){}$('olmsg').textContent='프로필 사진·칭호·이름 색은 새 파이어베이스 규칙을 붙여넣어야 다른 사람한테 보여'}
+}
+function paintProfile(){
+ const im=$('pfimg');if(PF.p)im.src=PF.p;else im.removeAttribute('src');
+ const n=$('pfname');n.textContent=olName();n.style.color=colorOk(PF.c)&&PF.c?PF.c:'';
+ $('pftitle').textContent=tOk(PF.t)&&PF.t?'🏷️ '+PF.t:'칭호 없음';
+ const un=ACHS.filter(a=>ACH.u[a[0]]);
+ $('pftitles').innerHTML=`<button data-t=""${!PF.t?' class="on"':''}>없음</button>`+un.map(a=>`<button data-t="${escH(a[2])}"${PF.t===a[2]?' class="on"':''}>${escH(a[2])}</button>`).join('');
+ $('pfcolors').innerHTML=COLORS.map(([c,nm])=>{const ok=colorOk(c);return `<button class="sw${(PF.c||'')===c?' on':''}${ok?'':' lock'}" data-c="${c}" title="${escH(nm)}${ok?'':' (업적 필요)'}" aria-label="${escH(nm)}${ok?'':' 잠김'}" style="background:${c||'#ffffff'}"${ok?'':' disabled'}></button>`}).join('');
+ $('achcount').textContent=`${un.length}/${ACHS.length} · ${ACH.plays||0}판`;
+ $('achlist').innerHTML=ACHS.map(a=>`<div class="ach${ACH.u[a[0]]?'':' lock'}"><span>${ACH.u[a[0]]?a[1]:'🔒'}</span><b>${escH(a[2])}${a[4]?` <i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${a[4]}"></i>`:''}</b><small>${escH(a[3])}</small></div>`).join('');
+}
+$('pftitles').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;PF.t=b.dataset.t;pfSave();paintProfile();pfUpload();if(typeof paintRb==='function')paintRb()});
+$('pfcolors').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;PF.c=b.dataset.c;pfSave();paintProfile();pfUpload()});
+$('pffile').addEventListener('change',async e=>{
+ const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
+ try{const url=URL.createObjectURL(f),img=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=url});
+  const c=document.createElement('canvas');c.width=c.height=72;const x=c.getContext('2d'),s=Math.min(img.width,img.height);
+  x.drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,72,72);URL.revokeObjectURL(url);
+  let d=c.toDataURL('image/jpeg',.8);if(d.length>11000)d=c.toDataURL('image/jpeg',.5);
+  PF.p=d;pfSave();paintProfile();pfUpload();$('olmsg').textContent='프로필 사진 바꿨어 (작게 줄여서 저장해)';
+ }catch(err){$('olmsg').textContent='그 사진은 못 읽었어'}
+});
+$('pfdel').onclick=()=>{PF.p='';pfSave();paintProfile();pfUpload()};
+$('pfbtn').onclick=()=>{if(typeof openAc==='function')openAc()};
+// --- 데일리 챌린지: 한국 날짜 기준으로 모두 같은 곡·난이도·모디파이어 ---
+const DAILY={on:false,key:'',cfg:null,prev:null};
+const dayKey=()=>new Date(Date.now()+9*3600e3).toISOString().slice(0,10).replace(/-/g,'');
+async function dailyCfg(){
+ const key=dayKey();try{const c=JSON.parse(localStorage.getItem('sb_daily')||'null');if(c&&c.key===key)return c}catch(e){}
+ const r=srand(+key),pick=a=>a[Math.floor(r()*a.length)];
+ const d=pick(['normal','mid','mid','hard','hard','extreme','master']),o={hold:1,shuffle:0,echo:0,flip:0,merge:0,radial:1,bounce:0,sk:{pair:1,mirror:1,side:1,random:1}};
+ for(const k of['shuffle','echo','flip','merge','bounce'])o[k]=r()<.55?1:0;if(['shuffle','echo','flip','merge','bounce'].filter(k=>o[k]).length<2){o.echo=1;o.flip=1}if(FORCED(d))for(const k of['shuffle','echo','flip','merge','bounce'])o[k]=1;
+ let song={id:'demo',title:'데모 비트'};const R=r()<.15?1:0;
+ try{ // 공유된 곡 중 드라이브 링크 있는 곡에서 하나 (그날 0시 전에 올라온 것만, 모두 같은 곡이 나오게)
+  await fbLoad();const F=FBS.F,start=new Date(Date.UTC(+key.slice(0,4),+key.slice(4,6)-1,+key.slice(6,8))-9*3600e3);
+  const s=await F.getDocs(F.query(F.collection(FBS.db,'songs'),F.where('at','<',start),F.orderBy('at','desc'),F.limit(60)));
+  const L=s.docs.map(x=>({id:x.id,...x.data()})).filter(x=>x.drive).sort((a,b)=>a.id<b.id?-1:1);
+  if(L.length){const x=L[Math.floor(r()*L.length)];song={id:x.id,title:String(x.title||'').slice(0,60)}}
+ }catch(e){}
+ const c={key,diff:d,o,R:song.id==='demo'?R:0,song};try{localStorage.setItem('sb_daily',JSON.stringify(c))}catch(e){}return c;
+}
+const MODN={hold:'롱노트',shuffle:'셔플',echo:'메아리',flip:'중력 반전',merge:'합체',bounce:'플릭'};
+async function openDy(){
+ $('dymsg').textContent='';$('dypop').classList.remove('hide');setTimeout(()=>$('dyclose').focus(),50);$('dyinfo').textContent='오늘의 챌린지 고르는 중';
+ const c=await dailyCfg();DAILY.cfg=c;const ds=`${c.key.slice(4,6)}/${c.key.slice(6,8)}`;
+ const mods=Object.keys(MODN).filter(k=>c.o[k]&&!(c.R&&['shuffle','merge','flip'].includes(k))).map(k=>MODN[k]).concat(c.R?['원형 모드']:[]);
+ $('dyinfo').innerHTML=`📅 <b>${ds}</b> 오늘의 챌린지<br>🎵 곡: <b>${escH(c.song.title)}</b><br>🎚️ 난이도: <b>${DN[c.diff]}</b><br>🧩 모디파이어: <b>${mods.join(', ')||'없음'}</b>${ACH.days.includes(c.key)?'<br>✅ 오늘 도전 완료 · 더 해서 기록 올려봐':''}`;
+ const L=$('dyrank');L.innerHTML='<p class="info">랭킹 불러오는 중</p>';
+ try{await fbLoad();const rs=await olTop('daily'+c.key,10);L.innerHTML=olRows(rs);loadProfiles(rs.map(x=>x.uid),L)}catch(e){L.innerHTML='<p class="info">온라인 랭킹은 GitHub 페이지 버전에서 로그인하면 보여</p>'}
+}
+function closeDy(){if($('dypop').classList.contains('hide'))return;$('dypop').classList.add('hide');if(state==='menu')$('dybtn').focus()}
+async function dyStart(){
+ const c=DAILY.cfg;if(!c)return;const m=$('dymsg');
+ if(RB){m.textContent='실시간 대결 방에 있을 땐 데일리 챌린지를 못 해. 방에서 먼저 나와줘';return}
+ DAILY.prev=DAILY.on?DAILY.prev:{diff,opt:cl(OPT),radial:RADIAL};
+ try{
+  if(c.song.id==='demo'){if(mode!=='demo')setMode('demo')}
+  else if(!(mode==='custom'&&my&&isShared(my)&&my.rec.shared.id===c.song.id)){m.textContent='오늘의 곡 받는 중';const ok=await getShared(c.song.id,m);if(!ok)return}
+  diff=c.diff;if(my)my.diff=diff;OPT={...OPT,...c.o,sk:{...c.o.sk}};RADIAL=!!c.R;DAILY.on=true;DAILY.key=c.key;
+  paintSettings();if(mode==='custom'&&my){await refreshMine();if(!(my.charts&&my.charts[rawKey(my)])){m.textContent='채보 만드는 중이야. 잠깐 있다가 다시 눌러줘';return}}else{preview=buildChart(CHART);cur=preview}
+  closeDy();start();
+ }catch(e){m.textContent='데일리 챌린지를 못 열었어. 다시 해봐'}
+}
+function dailyEnd(){if(!DAILY.on)return;DAILY.on=false;const p=DAILY.prev;DAILY.prev=null;if(p){diff=p.diff;OPT=p.opt;RADIAL=p.radial;if(my)my.diff=diff}save();paintSettings();if(mode==='custom'&&my)refreshMine();else{preview=buildChart(CHART);if(state==='menu')cur=preview}}
+$('dybtn').onclick=openDy;$('dyclose').onclick=closeDy;$('dygo').onclick=dyStart;$('dypop').addEventListener('click',e=>{if(e.target.id==='dypop')closeDy()});
+// --- 채보 에디터: 노래 들으면서 레인 눌러서 노트 찍기 (내 노래만) ---
+const ED={on:false,notes:[],q:4,rate:1,src:null,t0:0,pos:0,down:{},raw:null};
+const edNow=()=>ED.src?ED.pos+Math.max(0,heard()-ED.t0-off/1000)*ED.rate:ED.pos; // 귀에 들리는 위치 (싱크 설정 반영)
+function edQ(t){const tm=ED.raw.tm,b=t2b(tm,t),q=1/ED.q;return b2t(tm,Math.round(b/q)*q)}
+function openEd(){
+ if(!(mode==='custom'&&my&&my.buf)){$('anal').textContent='채보 에디터는 내가 넣은 곡에서만 돼';return}
+ const r=my.charts&&my.charts[rawKey(my)];if(!r){$('anal').textContent='자동 채보가 먼저 만들어져야 해. 잠깐만!';return}
+ if(!ac)initAudio();ED.raw=r;ED.notes=r.ed?r.notes.map(n=>({...n})):[];ED.pos=0;ED.on=true;ED.down={};
+ $('edinfo').textContent=`"${my.name}" · ${DN[my.diff]} 채보를 직접 만들어. 레인을 누르면 그 자리에 노트가 찍히고, 꾹 누르면 롱노트. PC는 ${KEYS.join(' ')}`;[...$('edpads').children].forEach((b,i)=>b.textContent=KEYS[i]);
+ $('edpop').classList.remove('hide');$('menu').classList.add('hide');state='edit';edPaint();setTimeout(()=>$('edclose').focus(),50);edLoop();
+}
+function edStop(){if(ED.src){ED.pos=edNow();try{ED.src.stop()}catch(e){}ED.src.disconnect();ED.src=null}$('edplay').classList.remove('on');$('edplay').textContent='▶ 재생하면서 찍기'}
+function edPlay(){
+ if(ED.src){edStop();return}ac.resume&&ac.resume();if(ED.pos>=my.buf.duration-.2)ED.pos=0;
+ const s=ac.createBufferSource();s.buffer=my.buf;if(s.playbackRate)s.playbackRate.value=ED.rate;s.connect(master);ED.t0=ac.currentTime+.05;s.start(ED.t0,ED.pos);ED.src=s;s.onended=()=>{if(ED.src===s)edStop()};
+ $('edplay').classList.add('on');$('edplay').textContent='⏸ 멈추기';
+}
+function closeEd(){if(!ED.on)return;edStop();ED.on=false;$('edpop').classList.add('hide');state='menu';show('menu');setTimeout(()=>$('edbtn').focus(),50)}
+function edDown(l){if(!ED.on||ED.down[l]!=null)return;const t=edNow();ED.down[l]=t;$('edpads').children[l].classList.add('on');hitSnd(l,'PERFECT')}
+function edUp(l){
+ if(!ED.on||ED.down[l]==null)return;const t0=ED.down[l],t1=edNow();delete ED.down[l];$('edpads').children[l].classList.remove('on');
+ const tm=ED.raw.tm,a=edQ(t0),hb=t2b(tm,t1)-t2b(tm,a);let d=0;if(hb>=.75)d=b2t(tm,t2b(tm,a)+Math.round(hb*2)/2)-a; // 0.75박 넘게 누르면 롱노트
+ if(a<0||a>my.buf.duration)return;
+ ED.notes=ED.notes.filter(n=>!(Math.abs(n.t-a)<.01&&n.l.includes(l)));ED.notes.push({t:+a.toFixed(4),l:[l],d:+d.toFixed(4)});ED.notes.sort((x,y)=>x.t-y.t);edPaint();
+}
+function edPaint(){
+ const n=ED.notes.length;$('edn').textContent=`노트 ${n}개`;const t=edNow(),D=my&&my.buf?my.buf.duration:1;
+ $('edt').textContent=`${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,'0')}`;if(document.activeElement!==$('edseek'))$('edseek').value=Math.round(1000*t/D);
+ for(const b of $('edq').children)b.classList.toggle('on',+b.dataset.v===ED.q);for(const b of $('edrate').children)b.classList.toggle('on',+b.dataset.v===ED.rate);
+ const cv=$('edcv'),w=cv.clientWidth||300;if(cv.width!==w)cv.width=w;const x=cv.getContext('2d'),H=cv.height,lh=H/4,px=w/6,cx=w/3; // 1초 = w/6, 지금 위치는 왼쪽 1/3
+ x.clearRect(0,0,w,H);x.fillStyle='rgba(255,255,255,.06)';for(let i=0;i<4;i+=2)x.fillRect(0,i*lh,w,lh);
+ const tm=ED.raw.tm;x.strokeStyle='rgba(255,255,255,.12)';for(let b=Math.ceil(t2b(tm,t-2));b2t(tm,b)<t+4;b++){const X=cx+(b2t(tm,b)-t)*px;x.beginPath();x.moveTo(X,0);x.lineTo(X,H);x.stroke()}
+ for(const o of ED.notes){if(o.t+o.d<t-2.2||o.t>t+4.2)continue;const X=cx+(o.t-t)*px,l=o.l[0];x.fillStyle=COL[l];if(o.d>0){x.globalAlpha=.45;x.fillRect(X,l*lh+lh*.3,o.d*px,lh*.4);x.globalAlpha=1}x.fillRect(X-3,l*lh+4,6,lh-8)}
+ x.fillStyle='#fff';x.fillRect(cx-1,0,2,H);
+}
+function edLoop(){if(!ED.on)return;edPaint();requestAnimationFrame(edLoop)}
+$('edbtn').onclick=openEd;$('edclose').onclick=closeEd;$('edplay').onclick=edPlay;
+$('edundo').onclick=()=>{ED.notes.pop();edPaint()};
+$('edclear').onclick=()=>{if(!ED.notes.length)return;if(confirm('찍은 노트를 전부 지울까?')){ED.notes=[];edPaint()}};
+$('edq').addEventListener('click',e=>{const b=e.target.closest('button');if(b){ED.q=+b.dataset.v;edPaint()}});
+$('edrate').addEventListener('click',e=>{const b=e.target.closest('button');if(b){const p=!!ED.src;edStop();ED.rate=+b.dataset.v;if(p)edPlay();edPaint()}});
+$('edseek').addEventListener('input',e=>{const p=!!ED.src;edStop();ED.pos=(+e.target.value/1000)*(my&&my.buf?my.buf.duration:0);if(p)edPlay();edPaint()});
+for(const [i,b] of [...$('edpads').children].entries()){b.addEventListener('pointerdown',e=>{e.preventDefault();edDown(i)});for(const k of['pointerup','pointerleave','pointercancel'])b.addEventListener(k,()=>edUp(i))}
+$('edsave').onclick=async()=>{
+ const m=$('edmsg');if(ED.notes.length<4){m.textContent='노트를 조금 더 찍어줘 (4개 이상)';return}
+ const r=ED.raw,last=ED.notes[ED.notes.length-1],keep=$('edgim').checked;
+ const raw={...r,notes:ED.notes.map(n=>({...n})),ev:keep?r.ev:r.ev.filter(e=>e.type==='bpm'),used:keep?r.used:[],end:Math.max(r.end||0,last.t+last.d+2),ed:1};
+ my.charts[rawKey(my)]=raw;my.lv={};await persist(my);preview=fromRaw(raw,my.diff);paintLv();paintShare();
+ const got=unlock('maker');m.textContent=`저장했어! ${DN[my.diff]}에서 이 채보로 플레이돼. 자동 채보로 돌아가려면 '채보 새로 만들기'를 눌러`+(got?' · 🏅 업적 달성: 작곡가':'');
+};
 
 function boot(d){
  try{const s=JSON.parse(localStorage.getItem('nj4k')||'{}');if(s.speed in SPEEDS)speed=s.speed;if(typeof s.off==='number')off=s.off;if(s.bestD&&typeof s.bestD==='object')bestD=s.bestD;else if(typeof s.best==='number'&&s.best>0)bestD={hard:s.best};if(s.rankD&&typeof s.rankD==='object')rankD=s.rankD;if(s.sync&&s.sync.v&&(s.sync.p==='spk'||s.sync.p==='bt'))SYNC={p:s.sync.p,v:{spk:s.sync.v.spk??0,bt:s.sync.v.bt??null}};if(s.pr){if([.5,.75,1].includes(s.pr.r))PR.r=s.pr.r;PR.loop=s.pr.loop!==false}if(s.diff in DIFF)diff=s.diff;AUTO=s.auto===true;RADIAL=s.radial===true;if(Array.isArray(s.keys)&&s.keys.length===4&&new Set(s.keys).size===4&&s.keys.every(k=>typeof k==='string'))setKeys(s.keys);if(s.opt&&s.opt.sk)OPT={...OPT,...s.opt,sk:{...OPT.sk,...s.opt.sk}};if(s.look)LOOK={...LOOK,...s.look};COL=LOOK.col.slice()}catch(e){}
@@ -2734,7 +3009,7 @@ function resize(){dpr=Math.min(devicePixelRatio||1,2);cv.width=innerWidth*dpr;cv
 addEventListener('resize',resize);resize();
 function frame(){
  if(state==='play'){const now=songTime();update(now);if(state==='play')draw(now+VIS,true)}
- else if(state==='menu'||state==='cal')draw(previewT(),false);
+ else if(state==='menu'||state==='cal'||state==='edit')draw(previewT(),false);
  else draw(frozen,state==='pause'||state==='cnt');
  requestAnimationFrame(frame);
 }
