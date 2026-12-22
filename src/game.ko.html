@@ -280,6 +280,22 @@ input[type=number]{user-select:text;-webkit-user-select:text;width:100%;min-heig
  .seg.full button{font-size:14px}
  .mright .row{flex-direction:column;align-items:stretch;gap:2px}.mright input[type=range]{width:100%}
 }
+/* 폰 비율: 곡 목록은 왼쪽 햄버거 메뉴로, 로그인·언어·꾸미기·싱크도 그 안으로 */
+.hamb,.dhead{display:none}
+@media (max-width:560px),(max-width:760px) and (orientation:portrait){
+ .hamb{display:flex;position:absolute;left:0;top:4px;z-index:5;width:44px;height:40px;align-items:center;justify-content:center;padding:0;border:none;border-radius:12px;background:rgba(255,255,255,.14);color:var(--ink);font-size:22px;cursor:pointer}
+ .hbtns{display:none}.mtop{padding-top:6px}.mtop h1{padding:0 46px}
+ .mgrid{grid-template-columns:1fr}
+ .mleft{position:fixed;z-index:15;left:0;top:0;bottom:0;width:min(86vw,360px);border-radius:0 18px 18px 0;background:rgba(19,32,140,.98);transform:translateX(-105%);transition:transform .25s ease;animation:none;padding:max(10px,env(safe-area-inset-top)) 10px max(10px,env(safe-area-inset-bottom))}
+ .mleft.open{transform:none;box-shadow:8px 0 30px rgba(0,0,0,.45)}
+ #dback:not(.hide){position:fixed;inset:0;z-index:14;background:rgba(8,14,70,.5);animation:fadein .2s}
+ .dhead{display:block;margin:0 0 10px}
+ .drow{display:flex;gap:6px;align-items:center;margin:0 0 6px}.drow .acct{flex:1;max-width:none}.drow .lang{position:static}
+ .dx{min-width:44px;min-height:36px;padding:0;border:none;border-radius:99px;background:rgba(255,255,255,.14);color:var(--ink);font-size:16px;cursor:pointer}
+ .dsub{display:grid;gap:4px;padding:6px;border-radius:12px;background:rgba(255,255,255,.07)}.dsub.hide{display:none}
+ .lhead{position:static;margin:0 0 8px;padding:0;background:none}
+ #calbtn,#decobtn{display:none}
+}
 @media (max-height:520px){.mtop .sub{display:none}.mtop h1{font-size:30px}.gobar .keys{display:none}.gobar .big{min-height:46px;font-size:22px}}
 /* ===== 꾸미기 팝업 ===== */
 .pop{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:16px;background:rgba(8,14,70,.45);animation:fadein .2s;touch-action:pan-y}
@@ -328,10 +344,16 @@ input[type=number]{user-select:text;-webkit-user-select:text;width:100%;min-heig
 <div id="cdn" class="hide" aria-live="assertive"></div>
 
 <div id="menu" class="ov mov">
+ <div id="dback" class="hide"></div>
  <div class="mwrap">
-  <header class="mtop"><div class="hbtns"><button class="acct" id="acbtn" type="button">🔑 로그인</button><button class="lang" id="langbtn" type="button" lang="en">EN</button></div><h1>SHIFT<span>BEAT</span></h1><p class="sub">4키 리듬게임인데 판이 가만히 안 있음</p></header>
+  <header class="mtop"><button class="hamb" id="hamb" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mleft">☰</button><div class="hbtns"><button class="acct" id="acbtn" type="button">🔑 로그인</button><button class="lang" id="langbtn" type="button" lang="en">EN</button></div><h1>SHIFT<span>BEAT</span></h1><p class="sub">4키 리듬게임인데 판이 가만히 안 있음</p></header>
   <div class="mgrid">
-   <section class="mleft" aria-label="곡 목록">
+   <section class="mleft" id="mleft" aria-label="곡 목록">
+    <div class="dhead">
+     <div class="drow"><button class="acct" id="dacct" type="button">🔑 로그인</button><button class="lang" id="dlang" type="button">EN</button><button class="dx" id="dclose" type="button" aria-label="메뉴 닫기">✕</button></div>
+     <button class="mini wide" id="dset" type="button" aria-expanded="false" aria-controls="dsub">⚙️ 설정</button>
+     <div class="dsub hide" id="dsub"><button class="mini wide" id="ddeco" type="button">🎨 꾸미기</button><button class="mini wide" id="dcal" type="button">🎯 싱크 맞추기</button></div>
+    </div>
     <div class="lhead">
      <input type="file" id="file" class="vh" accept="audio/*,video/*,.mp3,.m4a,.wav,.ogg,.flac,.aac,.mp4,.webm,.mov,.m4v,.zip,application/zip">
      <label class="filebtn add" for="file" id="filelbl">+ 곡 추가</label>
@@ -447,7 +469,7 @@ input[type=number]{user-select:text;-webkit-user-select:text;width:100%;min-heig
   <div class="pophead"><h2 id="rkh">🏆 온라인 랭킹</h2><button id="rkclose" aria-label="랭킹 창 닫기">✕</button></div>
   <p class="info" style="margin:0 0 8px"><b id="rktitle"></b><br>곡·난이도별 랭킹이야. 모디파이어를 꺼도 같은 랭킹에 들어가고, 켠 만큼 점수 배율이 붙어</p>
   <div class="popbody"><div id="rklist"></div>
-   <p class="info">랭킹에 기록을 올리려면 오른쪽 위 🔑 로그인 버튼으로 구글 로그인해줘</p>
+   <p class="info">랭킹에 기록을 올리려면 🔑 로그인 버튼(폰은 ☰ 메뉴 안)으로 구글 로그인해줘</p>
   </div>
  </div>
 </div>
@@ -1655,6 +1677,7 @@ addEventListener('keydown',e=>{
   setKeys(nk);$('keymsg').textContent=(kWait===4?'플릭 키':`${kWait+1}번 레인`)+` = ${kLabel(e.code)}`+(j>=0&&j!==kWait?` (원래 그 키 쓰던 레인이랑 바꿨어)`:'');kWait=-1;save();paintSettings();return}
  if(e.code in KEYMAP){e.preventDefault();if(e.repeat)return;const L=KEYMAP[e.code];if(state==='play'&&!AUTO&&FL.some(f=>f.lane===L)){held[L]=1;flash[L]=songTime();flick(L);return}press(L);return} // PC: 플릭 노트는 같은 키를 빠르게 한 번 더 눌러도 됨
  if(e.code===KB[4]&&state==='play'){e.preventDefault();if(!e.repeat)flick(null);return}
+ if(e.code==='Escape'&&$('mleft').classList.contains('open')&&$('decopop').classList.contains('hide')){closeDrawer();return}
  if(!$('decopop').classList.contains('hide')){if(e.code==='Escape')closeDeco();return}
  if(!$('plpop').classList.contains('hide')){if(e.code==='Escape')closePl();return}
  if(!$('btpop').classList.contains('hide')){if(e.code==='Escape')closeBt();return}
@@ -2229,6 +2252,20 @@ $('secrows').addEventListener('change',()=>{syncSec();paintSecTime()});
 $('secclear').onclick=()=>{secRows=[];$('secmsg').textContent='다 지웠어. 이대로 채보 만들면 자동으로 돌아감';paintSec()};
 /* 꾸미기 팝업: 열면 메뉴를 숨겨서 뒤 화면(미리보기)에 바로 적용되는 걸 볼 수 있게 */
 function openDeco(){$('decopop').classList.remove('hide');$('menu').classList.add('hide');setTimeout(()=>$('decoclose').focus(),50)}
+// 폰 햄버거 메뉴
+const PHONE=typeof matchMedia==='function'?matchMedia('(max-width:560px),(max-width:760px) and (orientation:portrait)'):{matches:false};
+const drOpen=()=>$('mleft').classList.contains('open');
+function paintDrawer(){try{const a=$('acbtn'),d=$('dacct');d.textContent=a.textContent;d.classList.toggle('on',a.classList.contains('on'));$('dlang').textContent=$('langbtn').textContent;$('mleft').inert=PHONE.matches&&!drOpen()}catch(e){}}
+function openDrawer(){$('mleft').classList.add('open');$('dback').classList.remove('hide');$('hamb').setAttribute('aria-expanded','true');paintDrawer();setTimeout(()=>$('dclose').focus(),60)}
+function closeDrawer(){if(!drOpen())return;$('mleft').classList.remove('open');$('dback').classList.add('hide');$('hamb').setAttribute('aria-expanded','false');paintDrawer();if(state==='menu')$('hamb').focus()}
+$('hamb').onclick=()=>drOpen()?closeDrawer():openDrawer();$('dclose').onclick=closeDrawer;$('dback').onclick=closeDrawer;
+$('dacct').onclick=()=>{closeDrawer();$('acbtn').click()};$('dlang').onclick=()=>$('langbtn').click();
+$('dset').onclick=()=>{const h=$('dsub').classList.toggle('hide');$('dset').setAttribute('aria-expanded',String(!h))};
+$('ddeco').onclick=()=>{closeDrawer();openDeco()};$('dcal').onclick=()=>{closeDrawer();openCal()};
+$('rlist').addEventListener('click',e=>{if(PHONE.matches&&drOpen()&&e.target.closest&&e.target.closest('.rplay'))setTimeout(closeDrawer,120)}); // 곡 고르면 메뉴 닫힘
+$('shbtn').addEventListener('click',()=>{if(PHONE.matches)closeDrawer()});
+if(PHONE.addEventListener)PHONE.addEventListener('change',()=>{if(!PHONE.matches)closeDrawer();paintDrawer()});
+paintDrawer();
 function closeDeco(){if($('decopop').classList.contains('hide'))return;$('decopop').classList.add('hide');if(state==='menu'){$('menu').classList.remove('hide');$('decobtn').focus()}}
 $('decobtn').onclick=openDeco;$('decoclose').onclick=closeDeco;$('decodone').onclick=closeDeco;
 $('decopop').addEventListener('click',e=>{if(e.target.id==='decopop')closeDeco()});
@@ -2479,7 +2516,7 @@ $('btbtn').onclick=openBt;$('btclose').onclick=closeBt;
 $('btpop').addEventListener('click',e=>{if(e.target.id==='btpop')closeBt()});
 $('rblogin').onclick=()=>{closeBt();openAc()};
 $('rbmake').onclick=async()=>{
- const m=$('btmsg');warmAudio();if(!OL.user||!FBS){m.textContent='먼저 오른쪽 위에서 구글 로그인해줘';return}
+ const m=$('btmsg');warmAudio();if(!OL.user||!FBS){m.textContent='먼저 🔑 로그인 버튼(폰은 ☰ 메뉴 안)으로 구글 로그인해줘';return}
  if(mode==='custom'&&my&&!(my.charts&&my.charts[rawKey(my)])){m.textContent='아직 채보 만드는 중이야. 잠깐만!';return}
  m.textContent='방 만드는 중';
  try{
@@ -2491,7 +2528,7 @@ $('rbmake').onclick=async()=>{
  }catch(e){m.textContent='방을 못 만들었어. 파이어베이스 규칙을 새로 붙여넣었는지 확인해줘'}
 };
 $('rbjoin').onclick=async()=>{
- const m=$('btmsg');warmAudio();if(!OL.user||!FBS){m.textContent='먼저 오른쪽 위에서 구글 로그인해줘';return}
+ const m=$('btmsg');warmAudio();if(!OL.user||!FBS){m.textContent='먼저 🔑 로그인 버튼(폰은 ☰ 메뉴 안)으로 구글 로그인해줘';return}
  const code=$('rbcode').value.trim().toUpperCase().replace(/[^A-Z0-9]/g,'');if(code.length!==6){m.textContent='방 코드 6자리를 넣어줘';return}
  m.textContent='방 찾는 중';const prev={diff,opt:cl(OPT),radial:RADIAL,mult:my?my.mult:null};
  try{
@@ -2529,7 +2566,7 @@ async function olSyncName(){
  try{const r=await F.getDoc(ref);if(r.exists()&&!OL.name){OL.name=r.data().name||'';try{localStorage.setItem('sb_olname',OL.name)}catch(e){}paintOl()}else await F.setDoc(ref,{name:olName(),at:F.serverTimestamp()})}catch(e){}
 }
 function paintOl(){
- const on=!!OL.user,ab=$('acbtn');ab.textContent=on?'👤 '+olName():'🔑 로그인';ab.classList.toggle('on',on);if(typeof paintRb==='function')paintRb();
+ const on=!!OL.user,ab=$('acbtn');ab.textContent=on?'👤 '+olName():'🔑 로그인';ab.classList.toggle('on',on);if(typeof paintRb==='function')paintRb();if(typeof paintDrawer==='function')paintDrawer();
  $('olout').classList.toggle('hide',on);$('olin').classList.toggle('hide',!on);
  if(on&&document.activeElement!==$('olname'))$('olname').value=olName();
 }
@@ -2555,7 +2592,7 @@ const olRows=rs=>rs.length?rs.map((x,i)=>`<div class="olrow${OL.user&&x.uid===OL
 async function olUpload(rk,acc){
  const box=$('olres');box.classList.remove('hide');
  if(!curKey){box.innerHTML='<small>🏆 개인 채보라 온라인 랭킹은 없어. 🌐 온라인에 채보 공유를 하면 랭킹이 생겨</small>';return}
- if(!OL.user||!FBS){box.innerHTML='<small>🏆 오른쪽 위 🔑 로그인 버튼으로 구글 로그인하면 이 기록이 온라인 랭킹에 올라감</small>';return}
+ if(!OL.user||!FBS){box.innerHTML='<small>🏆 🔑 로그인 버튼(폰은 ☰ 메뉴 안)으로 구글 로그인하면 이 기록이 온라인 랭킹에 올라감</small>';return}
  if(!curKey){box.innerHTML='<small>🏆 개인 채보라 온라인 랭킹은 없어. 🌐 온라인에 채보 공유를 하면 랭킹이 생겨</small>';return}
  const id=curKey,F=FBS.F,uid=OL.user.uid,sc=score;box.textContent='🏆 온라인 기록 올리는 중';
  try{
@@ -2612,7 +2649,7 @@ async function driveFetch(id,onp){
 function paintDrv(){try{const own=my&&my.rec&&my.rec.shared&&my.rec.shared.own,sh=my&&isShared(my);$('drvbox').classList.toggle('hide',!my||(sh&&!own));if(my&&my.rec&&$('drvlink')._for!==my.rec.id){$('drvlink')._for=my.rec.id;$('drvlink').value=my.rec.drive?driveView(my.rec.drive):'';$('drvok').checked=!!my.rec.drive}}catch(e){}}
 async function shareSong(){
  const st=$('anal'),S=my;if(!S||!S.rec)return;
- if(!OL.user||!FBS){st.textContent='공유하려면 오른쪽 위 🔑 로그인 버튼으로 구글 로그인해줘';return}
+ if(!OL.user||!FBS){st.textContent='공유하려면 🔑 로그인 버튼(폰은 ☰ 메뉴 안)으로 구글 로그인해줘';return}
  const pk=d=>d+'|'+S.mult,F=FBS.F,clean=o=>JSON.parse(JSON.stringify(o));
  const dv=$('drvlink').value.trim(),did=driveId(dv);
  if(dv&&!did){st.textContent='드라이브 링크를 못 알아봤어. 드라이브에서 "링크 복사"한 주소를 그대로 붙여넣어줘';return}
