@@ -280,26 +280,61 @@ input[type=number]{user-select:text;-webkit-user-select:text;width:100%;min-heig
  .seg.full button{font-size:14px}
  .mright .row{flex-direction:column;align-items:stretch;gap:2px}.mright input[type=range]{width:100%}
 }
-/* 폰 비율: 곡 목록은 왼쪽 햄버거 메뉴로, 로그인·언어·꾸미기·싱크도 그 안으로 */
-.hamb,.drow{display:none}
-.dhead{display:block;margin:0 0 10px}
-.dsub{display:grid;gap:4px;padding:8px;border-radius:12px;background:rgba(255,255,255,.07);margin-top:6px}.dsub.hide{display:none}
-.dsub .optlbl{margin:6px 0 2px}.dsub .row{display:flex;flex-direction:column;align-items:stretch;gap:2px;margin:4px 0}.dsub input[type=range]{width:100%}.dsub .keyset{margin:0}
 .snrow{display:flex;align-items:center;gap:6px;margin:0 0 6px}.snrow #songname{flex:1;min-width:0;margin:0}
 .ibtn{flex:none;width:38px;height:38px;display:grid;place-items:center;padding:0;border:none;border-radius:12px;background:rgba(255,255,255,.14);color:var(--ink);font-size:18px;cursor:pointer}.ibtn:hover{background:rgba(255,255,255,.24)}.ibtn.hide{display:none}
 .gorow{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}.gorow .autob{margin:0;min-height:38px;font-size:14px;padding:4px 6px}
-@media (max-width:560px),(max-width:760px) and (orientation:portrait){
- .hamb{display:flex;position:absolute;left:0;top:4px;z-index:5;width:44px;height:40px;align-items:center;justify-content:center;padding:0;border:none;border-radius:12px;background:rgba(255,255,255,.14);color:var(--ink);font-size:22px;cursor:pointer}
- .hbtns{display:none}.mtop{padding-top:6px}.mtop h1{padding:0 46px}
- .mgrid{grid-template-columns:1fr}
- .mleft{position:fixed;z-index:15;left:0;top:0;bottom:0;width:min(86vw,360px);border-radius:0 18px 18px 0;background:rgba(19,32,140,.98);transform:translateX(-105%);transition:transform .25s ease;animation:none;padding:max(10px,env(safe-area-inset-top)) 10px max(10px,env(safe-area-inset-bottom))}
- .mleft.open{transform:none;box-shadow:8px 0 30px rgba(0,0,0,.45)}
- #dback:not(.hide){position:fixed;inset:0;z-index:14;background:rgba(8,14,70,.5);animation:fadein .2s}
- .dhead{display:block;margin:0 0 10px}
- .drow{display:flex;gap:6px;align-items:center;margin:0 0 6px}.drow .acct{flex:1;max-width:none}.drow .lang{position:static}
- .dx{min-width:44px;min-height:36px;padding:0;border:none;border-radius:99px;background:rgba(255,255,255,.14);color:var(--ink);font-size:16px;cursor:pointer}
- .lhead{position:static;margin:0 0 8px;padding:0;background:none}
-}
+/* 단계별 화면: 시작 → 곡 선택 → 플레이 설정 (설정은 시작 화면에서) */
+.mwrap{position:relative;max-width:680px;overflow:hidden}
+.scr{position:absolute;inset:max(10px,env(safe-area-inset-top)) 10px max(10px,env(safe-area-inset-bottom));display:none;flex-direction:column;min-height:0}
+.scr.on,.scr.leave{display:flex}
+.scr.leave{pointer-events:none}
+.scr.on.fwd{animation:scrInR .42s cubic-bezier(.2,.9,.3,1.05) both}.scr.on.bwd{animation:scrInL .42s cubic-bezier(.2,.9,.3,1.05) both}
+.scr.leave.fwd{animation:scrOutL .32s ease-in both}.scr.leave.bwd{animation:scrOutR .32s ease-in both}
+@keyframes scrInR{from{opacity:0;transform:translateX(60px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes scrInL{from{opacity:0;transform:translateX(-60px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes scrOutL{to{opacity:0;transform:translateX(-50px) scale(.96)}}
+@keyframes scrOutR{to{opacity:0;transform:translateX(50px) scale(.96)}}
+.shead{flex:none;display:flex;align-items:center;gap:8px;margin:0 0 8px;min-height:44px}
+.shead h2{flex:1;margin:0;font:400 24px 'Black Han Sans',sans-serif;letter-spacing:.5px;text-align:left;animation:rise .4s .05s both}
+.shead .mini{margin:0;width:auto;flex:none;padding:6px 12px}
+.back{flex:none;width:44px;height:44px;border:none;border-radius:14px;background:rgba(255,255,255,.14);color:var(--ink);font-size:22px;cursor:pointer;transition:transform .15s,background .15s}
+.back:hover{background:rgba(255,255,255,.24);transform:translateX(-3px)}.back:active{transform:scale(.9)}
+.sbody{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;background:rgba(0,0,0,.18);border-radius:16px;padding:10px;text-align:left}
+.scr.on .sbody>*{animation:rise .42s both}
+.scr.on .sbody>*:nth-child(2){animation-delay:.04s}.scr.on .sbody>*:nth-child(3){animation-delay:.08s}.scr.on .sbody>*:nth-child(4){animation-delay:.12s}.scr.on .sbody>*:nth-child(5){animation-delay:.16s}.scr.on .sbody>*:nth-child(n+6){animation-delay:.2s}
+.mleft,.mright{animation:none}
+.setbody{display:grid;gap:4px;align-content:start}.setbody .optlbl{margin:8px 0 2px}.setbody .row{display:flex;flex-direction:column;align-items:stretch;gap:2px;margin:4px 0}.setbody input[type=range]{width:100%}.setbody .keyset{margin:0}.setbody #decobtn{margin-top:8px}
+/* 시작 화면 */
+#sHome{justify-content:center;gap:14px}
+#sHome .hbtns{position:absolute;top:0;right:0}
+.hero{padding-top:20px}
+.logo{animation:logoIn .7s cubic-bezier(.2,1.4,.4,1) both,beat 1s 1s ease-in-out infinite}
+@keyframes logoIn{from{opacity:0;transform:scale(.6) rotate(-4deg)}to{opacity:1;transform:none}}
+@keyframes beat{0%,100%{transform:scale(1)}12%{transform:scale(1.045)}30%{transform:scale(1)}}
+.eq{display:flex;justify-content:center;gap:6px;height:26px;align-items:flex-end;margin:6px 0 0}
+.eq i{width:10px;border-radius:4px;background:#ffe14d;animation:eqb 1s ease-in-out infinite}
+.eq i:nth-child(2){background:#ff5fa8;animation-delay:.25s}.eq i:nth-child(3){background:#5ff0ff;animation-delay:.5s}.eq i:nth-child(4){background:#7dffb0;animation-delay:.75s}
+@keyframes eqb{0%,100%{height:6px}50%{height:26px}}
+.hmenu{display:grid;gap:10px;width:100%;max-width:440px;margin:0 auto}
+.hbig{position:relative;overflow:hidden;display:flex;align-items:center;gap:12px;width:100%;min-height:74px;padding:10px 16px;border:none;border-radius:20px;cursor:pointer;text-align:left;color:#13208c;font-family:inherit;box-shadow:0 6px 0 rgba(0,0,0,.22);transition:transform .15s,box-shadow .15s;animation:hpop .5s cubic-bezier(.2,1.4,.4,1) both}
+.hbig.solo{background:#ffe14d;animation-delay:.15s}.hbig.multi{background:#ff5fa8;animation-delay:.25s}.hbig.sett{background:#5ff0ff;animation-delay:.35s}
+.hbig:hover{transform:translateY(-3px)}.hbig:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.22)}
+.hbig::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:shine 3.2s 1.2s ease-in-out infinite}
+.hbig.multi::after{animation-delay:1.6s}.hbig.sett::after{animation-delay:2s}
+@keyframes shine{0%,70%{left:-60%}100%{left:130%}}
+@keyframes hpop{from{opacity:0;transform:translateY(24px) scale(.9)}to{opacity:1;transform:none}}
+.hi{font-size:32px;flex:none;animation:float 2.4s ease-in-out infinite}
+.hbig.multi .hi{animation-delay:.4s}.hbig.sett .hi{animation-delay:.8s}
+@keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-4px) rotate(-6deg)}}
+.ht{flex:1;min-width:0}.ht b{display:block;font:400 24px 'Black Han Sans',sans-serif}.ht small{display:block;font-size:13px;opacity:.8}
+.ha{font-size:30px;font-weight:700;opacity:.6;transition:transform .2s}.hbig:hover .ha{transform:translateX(4px)}
+.hsub{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;max-width:440px;margin:0 auto;animation:rise .5s .45s both}.hsub .mini{margin:0}
+.hsub #dybtn{background:#7dffb0;color:#13208c;font-weight:700}
+.mini,.big,.filebtn{transition:transform .12s}.mini:active,.big:active,.filebtn:active{transform:scale(.96)}
+#go{animation:goPulse 2s ease-in-out infinite}
+@keyframes goPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,95,168,.55)}50%{box-shadow:0 0 0 10px rgba(255,95,168,0)}}
+@media (max-width:560px){.hero{padding-top:44px}.ht b{font-size:22px}.hbig{min-height:68px}}
+@media (prefers-reduced-motion:reduce){.scr.on.fwd,.scr.on.bwd,.scr.leave,.logo,.eq i,.hbig,.hbig::after,.hi,#go,.scr.on .sbody>*{animation:none!important}}
 @media (max-height:520px){.mtop .sub{display:none}.mtop h1{font-size:30px}.gobar .keys{display:none}.gobar .big{min-height:46px;font-size:22px}}
 /* ===== 꾸미기 팝업 ===== */
 .pop{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:16px;background:rgba(8,14,70,.45);animation:fadein .2s;touch-action:pan-y}
@@ -365,15 +400,20 @@ input[type=number]{user-select:text;-webkit-user-select:text;width:100%;min-heig
 <div id="cdn" class="hide" aria-live="assertive"></div>
 
 <div id="menu" class="ov mov">
- <div id="dback" class="hide"></div>
- <div class="mwrap">
-  <header class="mtop"><button class="hamb" id="hamb" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mleft">☰</button><div class="hbtns"><button class="acct" id="acbtn" type="button">🔑 로그인</button><button class="lang" id="langbtn" type="button" lang="en">EN</button></div><h1>SHIFT<span>BEAT</span></h1><p class="sub">4키 리듬게임인데 판이 가만히 안 있음</p></header>
-  <div class="mgrid">
-   <section class="mleft" id="mleft" aria-label="곡 목록">
-    <div class="dhead">
-     <div class="drow"><button class="acct" id="dacct" type="button">🔑 로그인</button><button class="lang" id="dlang" type="button">EN</button><button class="dx" id="dclose" type="button" aria-label="메뉴 닫기">✕</button></div>
-     <button class="mini wide" id="dset" type="button" aria-expanded="false" aria-controls="dsub">⚙️ 설정</button>
-     <div class="dsub hide" id="dsub">
+ <div class="mwrap" id="mwrap">
+  <section class="scr on" id="sHome" aria-label="시작 화면">
+   <div class="hbtns"><button class="acct" id="acbtn" type="button">🔑 로그인</button><button class="lang" id="langbtn" type="button" lang="en">EN</button></div>
+   <header class="mtop hero"><h1 class="logo">SHIFT<span>BEAT</span></h1><p class="sub">4키 리듬게임인데 판이 가만히 안 있음</p><div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></div></header>
+   <nav class="hmenu" aria-label="메인 메뉴">
+    <button class="hbig solo" id="solobtn" type="button"><span class="hi">🎵</span><span class="ht"><b>솔로 플레이</b><small>곡 골라서 혼자 하기</small></span><span class="ha">›</span></button>
+    <button class="hbig multi" id="btbtn" type="button"><span class="hi">⚔️</span><span class="ht"><b>멀티 플레이</b><small>같은 기기 대결 · 온라인 대결방</small></span><span class="ha">›</span></button>
+    <button class="hbig sett" id="setbtn" type="button"><span class="hi">⚙️</span><span class="ht"><b>설정</b><small>노트 속도 · 싱크 · 키 · 꾸미기</small></span><span class="ha">›</span></button>
+   </nav>
+   <div class="hsub"><button class="mini" id="dybtn">📅 데일리 챌린지</button><button class="mini" id="pfbtn">👤 프로필·업적</button></div>
+  </section>
+  <section class="scr" id="sSet" aria-label="설정">
+   <div class="shead"><button class="back" type="button" data-back aria-label="뒤로">←</button><h2>⚙️ 설정</h2></div>
+   <div class="sbody setbody">
     <p class="optlbl">노트 속도</p>
     <div class="seg full" id="spd"><button data-v="slow">느림</button><button data-v="mid">보통</button><button data-v="fast">빠름</button></div>
     <div class="row"><label for="off">싱크 <b id="offv">0</b>ms<br><small>늦게 오면 −쪽</small></label><input type="range" id="off" min="-300" max="300" step="5" value="0"></div>
@@ -383,19 +423,25 @@ input[type=number]{user-select:text;-webkit-user-select:text;width:100%;min-heig
     <div class="keyset" id="keyset"><button data-i="0">D</button><button data-i="1">F</button><button data-i="2">J</button><button data-i="3">K</button><button data-i="4" class="kfl">플릭 ␣</button><button class="kreset" id="kreset">기본값</button></div>
     <p class="info" id="keymsg" style="min-height:18px;margin:2px 0 8px"></p>
       <button class="mini wide" id="decobtn" type="button">🎨 꾸미기</button>
-     </div>
-    </div>
+   </div>
+  </section>
+  <section class="scr" id="sSong" aria-label="곡 선택">
+   <div class="shead"><button class="back" type="button" data-back aria-label="뒤로">←</button><h2>🎵 곡 선택</h2></div>
+   <div class="sbody mleft" id="mleft">
     <div class="lhead">
      <input type="file" id="file" class="vh" accept="audio/*,video/*,.mp3,.m4a,.wav,.ogg,.flac,.aac,.mp4,.webm,.mov,.m4v,.zip,application/zip">
      <label class="filebtn add" for="file" id="filelbl">+ 곡 추가</label>
      <button class="mini wide" id="shbtn">🌐 공유 채보 둘러보기</button>
      <p class="keys" id="anal">음악이나 영상 파일 고르면 박자 분석해서 채보 자동 생성. 친구가 보낸 곡 파일(.shiftbeat.zip)도 여기로 넣으면 됨</p>
     </div>
+
     <div class="recent" id="recent"><div id="rlist"></div></div>
     <p class="keys lnote">BPM이 중간에 바뀌는 곡도 따라감. 파일은 이 기기에서만 재생되고 어디에도 안 올라감. ★ 누르면 목록에 고정</p>
-   </section>
-   <section class="mright" aria-label="설정">
-    <div class="plrow"><button class="mini" id="rkbtn">🏆 온라인 랭킹</button><button class="mini" id="btbtn">⚔️ 실시간 대결</button><button class="mini" id="dybtn">📅 데일리 챌린지</button><button class="mini" id="pfbtn">👤 프로필·업적</button></div>
+   </div>
+  </section>
+  <section class="scr" id="sPlay" aria-label="플레이 설정">
+   <div class="shead"><button class="back" type="button" data-back aria-label="뒤로">←</button><h2>🎚️ 플레이 설정</h2><button class="mini" id="rkbtn">🏆 온라인 랭킹</button></div>
+   <div class="sbody mright">
     <div class="songbox">
      <div class="snrow"><b id="songname" class="mq">데모 비트</b><button class="ibtn hide" id="ssbtn" type="button" aria-label="곡 설정 (BPM·배경)" title="곡 설정 (BPM·배경)">⚙️</button><button class="ibtn hide" id="upbtn" type="button" aria-label="채보 공유" title="채보 공유"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 15V4m0 0L7.5 8.5M12 4l4.5 4.5M5 14v4.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
      <p class="optlbl">난이도 <small>Lv 숫자가 클수록 어려움 · 익스트림까지는 두 손가락으로 칠 수 있음</small></p>
@@ -437,11 +483,10 @@ input[type=number]{user-select:text;-webkit-user-select:text;width:100%;min-heig
      <div class="gorow"><button class="mini autob" id="autobtn" aria-pressed="false" data-tip="오토 플레이: 게임이 알아서 전부 쳐줌. 판정은 AUTO로 뜨고 기록은 저장 안 됨">🤖 오토 플레이 <b id="autov">꺼짐</b></button><button class="mini autob" id="prbtn" aria-pressed="false" data-tip="연습 모드: 원하는 구간만 골라서 느린 속도로 연습. 연습한 판은 기록이랑 온라인 랭킹에 안 올라감">🔁 연습 모드 <b id="prv">꺼짐</b></button></div>
      <p class="keys">PC: <span id="keyhint">D F J K</span> · 폰: 레인 터치 · Esc 일시정지<br>데모 <span id="bestd">보통</span> 최고 기록 <b id="bestv">-</b></p>
     </div>
-   </section>
-  </div>
+   </div>
+  </section>
  </div>
 </div>
-
 <div id="sspop" class="pop hide" role="dialog" aria-modal="true" aria-labelledby="ssh">
  <div class="popcard">
   <div class="pophead"><h2 id="ssh">⚙️ 곡 설정</h2><button id="ssclose" aria-label="곡 설정 닫기">✕</button></div>
@@ -1757,7 +1802,6 @@ addEventListener('keydown',e=>{
   setKeys(nk);$('keymsg').textContent=(kWait===4?'플릭 키':`${kWait+1}번 레인`)+` = ${kLabel(e.code)}`+(j>=0&&j!==kWait?` (원래 그 키 쓰던 레인이랑 바꿨어)`:'');kWait=-1;save();paintSettings();return}
  if(e.code in KEYMAP){e.preventDefault();if(e.repeat)return;const L=KEYMAP[e.code];if(state==='play'&&!AUTO&&FL.some(f=>f.lane===L)){held[L]=1;flash[L]=songTime();flick(L);return}press(L);return} // PC: 플릭 노트는 같은 키를 빠르게 한 번 더 눌러도 됨
  if(e.code===KB[4]&&state==='play'){e.preventDefault();if(!e.repeat)flick(null);return}
- if(e.code==='Escape'&&$('mleft').classList.contains('open')&&$('decopop').classList.contains('hide')){closeDrawer();return}
  if(!$('decopop').classList.contains('hide')){if(e.code==='Escape')closeDeco();return}
  if(!$('plpop').classList.contains('hide')){if(e.code==='Escape')closePl();return}
  if(!$('btpop').classList.contains('hide')){if(e.code==='Escape')closeBt();return}
@@ -1768,8 +1812,8 @@ addEventListener('keydown',e=>{
  if(!$('secpop').classList.contains('hide')){if(e.code==='Escape')closeSec();return}
  if(!$('sspop').classList.contains('hide')){if(e.code==='Escape')closeSs();return}
  if(!$('uppop').classList.contains('hide')){if(e.code==='Escape')closeUp();return}
- if(e.code==='Escape'){state==='play'||state==='cnt'?pause():state==='pause'&&resume();return}
- if((e.code==='Space'||e.code==='Enter')&&(state==='menu'||state==='result')&&document.activeElement.tagName!=='BUTTON'){e.preventDefault();start()}
+ if(e.code==='Escape'){if(state==='menu'){goBack();return}state==='play'||state==='cnt'?pause():state==='pause'&&resume();return}
+ if((e.code==='Space'||e.code==='Enter')&&((state==='menu'&&scr==='play')||state==='result')&&document.activeElement.tagName!=='BUTTON'){e.preventDefault();start()}
 });
 addEventListener('keyup',e=>{if(ED.on){if(e.code in KEYMAP)edUp(KEYMAP[e.code]);return}if(e.code in KEYMAP){const l=KEYMAP[e.code];held[l]=0;release(l)}});
 const ptr=new Map(),ptS=new Map();
@@ -1894,7 +1938,7 @@ $('vidfile').addEventListener('change',e=>{
 });
 $('vidoff').onclick=()=>{if(!my)return;my.video=null;my.vself=false;delete my.rec.vblob;delete my.rec.vid;delete my.rec.vtype;setVid(null,null);paintVid();persist(my)};
 function setMode(m){
- mode=m;setTimeout(renderRecents,0);const c=m==='custom'&&my;
+ mode=m;setTimeout(renderRecents,0);if(scr==='song'&&state==='menu')setTimeout(()=>goScr('play'),120);const c=m==='custom'&&my;
  $('mypanel').classList.toggle('hide',!c);$('ssbtn').classList.toggle('hide',!c);$('upbtn').classList.toggle('hide',!c);$('demopanel').classList.toggle('hide',!!c);
  $('songname').textContent=c?my.name:'데모 비트';setTimeout(marq,0);
  if(c&&my.video)setVid(my.video,my.rec&&my.rec.id+(my.vself?'s':'b'));if(c)paintVid();
@@ -2336,19 +2380,27 @@ $('secclear').onclick=()=>{secRows=[];$('secmsg').textContent='다 지웠어. �
 function openDeco(){$('decopop').classList.remove('hide');$('menu').classList.add('hide');setTimeout(()=>$('decoclose').focus(),50)}
 // 폰 햄버거 메뉴
 const PHONE=typeof matchMedia==='function'?matchMedia('(max-width:560px),(max-width:760px) and (orientation:portrait)'):{matches:false};
-const drOpen=()=>$('mleft').classList.contains('open');
-function paintDrawer(){try{const a=$('acbtn'),d=$('dacct');d.textContent=a.textContent;d.classList.toggle('on',a.classList.contains('on'));$('dlang').textContent=$('langbtn').textContent;$('mleft').inert=PHONE.matches&&!drOpen()}catch(e){}}
-function openDrawer(){$('mleft').classList.add('open');$('dback').classList.remove('hide');$('hamb').setAttribute('aria-expanded','true');paintDrawer();setTimeout(()=>$('dclose').focus(),60)}
-function closeDrawer(){if(!drOpen())return;$('mleft').classList.remove('open');$('dback').classList.add('hide');$('hamb').setAttribute('aria-expanded','false');paintDrawer();if(state==='menu')$('hamb').focus()}
-$('hamb').onclick=()=>drOpen()?closeDrawer():openDrawer();$('dclose').onclick=closeDrawer;$('dback').onclick=closeDrawer;
-$('dacct').onclick=()=>{closeDrawer();$('acbtn').click()};$('dlang').onclick=()=>$('langbtn').click();
-$('dset').onclick=()=>{const h=$('dsub').classList.toggle('hide');$('dset').setAttribute('aria-expanded',String(!h))};
-
-$('rlist').addEventListener('click',e=>{if(PHONE.matches&&drOpen()&&e.target.closest&&e.target.closest('.rplay'))setTimeout(closeDrawer,120)}); // 곡 고르면 메뉴 닫힘
-$('shbtn').addEventListener('click',()=>{if(PHONE.matches)closeDrawer()});
-if(PHONE.addEventListener)PHONE.addEventListener('change',()=>{if(!PHONE.matches)closeDrawer();paintDrawer()});
-paintDrawer();
-function closeDeco(){if($('decopop').classList.contains('hide'))return;$('decopop').classList.add('hide');if(state==='menu'){$('menu').classList.remove('hide');(PHONE.matches?$('hamb'):$('decobtn')).focus()}}
+function paintDrawer(){}function closeDrawer(){} // (예전 햄버거 메뉴 자리)
+/* 단계별 화면 전환 */
+const SCRS={home:'sHome',set:'sSet',song:'sSong',play:'sPlay'},SBACK={set:'home',song:'home',play:'song'};let scr='home';
+function goScr(id,back,noHist){
+ if(!SCRS[id]||id===scr)return;const a=$(SCRS[scr]),b=$(SCRS[id]),dir=back?'bwd':'fwd';
+ for(const el of [a,b])el.classList.remove('fwd','bwd','leave','on');
+ a.classList.add('leave',dir);b.classList.add('on',dir);
+ const done=()=>{a.classList.remove('leave','fwd','bwd')};a.addEventListener('animationend',done,{once:true});setTimeout(done,450);
+ scr=id;if(!back&&!noHist)try{history.pushState({sb:id},'')}catch(e){}
+ if(id==='song')renderRecents();setTimeout(marq,60);
+ setTimeout(()=>{const f=b.querySelector('[data-back]')||$('solobtn');if(f&&state==='menu')f.focus({preventScroll:true})},80);
+}
+function goBack(){const t=SBACK[scr];if(!t)return;try{if(history.state&&history.state.sb===scr){history.back();return}}catch(e){}goScr(t,true)}
+addEventListener('popstate',e=>{const t=(e.state&&e.state.sb)||'home';if(state!=='menu'){try{history.pushState({sb:scr},'')}catch(err){}if(state==='play'||state==='cnt')pause();return}
+ for(const p of document.querySelectorAll('.pop:not(.hide)')){const c=p.querySelector('.pophead button');if(c){c.click();try{history.pushState({sb:scr},'')}catch(err){}return}}
+ if(t!==scr)goScr(t,SBACK[scr]===t||t==='home',true)});
+try{history.replaceState({sb:'home'},'')}catch(e){}
+$('solobtn').onclick=()=>goScr('song');$('setbtn').onclick=()=>goScr('set');
+try{for(const b of document.querySelectorAll('[data-back]'))b.onclick=goBack}catch(e){}
+$('rlist').addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.rplay');if(b&&b.classList&&b.classList.contains('now'))setTimeout(()=>goScr('play'),60)}); // 이미 고른 곡 다시 누르면 바로 다음 화면
+function closeDeco(){if($('decopop').classList.contains('hide'))return;$('decopop').classList.add('hide');if(state==='menu'){$('menu').classList.remove('hide');$('decobtn').focus()}}
 $('decobtn').onclick=()=>{closeDrawer();openDeco()};$('decoclose').onclick=closeDeco;$('decodone').onclick=closeDeco;
 $('decopop').addEventListener('click',e=>{if(e.target.id==='decopop')closeDeco()});
 /* ===== 플레이어 (이 기기 안 로그인) ===== */

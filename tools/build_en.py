@@ -23,7 +23,7 @@ T = [
 # ---- HTML ----
 ('aria-label="일시정지"', 'aria-label="Pause"'),
 ('<p class="sub">4키 리듬게임인데 판이 가만히 안 있음</p>', '<p class="sub">A 4-key rhythm game where the board won\'t sit still</p>'),
-('aria-label="곡 목록"', 'aria-label="Song list"'),
+
 ('aria-label="설정"', 'aria-label="Settings"'),
 ('음악이나 영상 파일 고르면 박자 분석해서 채보 자동 생성', 'Pick a music or video file and the beat is analyzed to build a chart'),
 ('BPM이 중간에 바뀌는 곡도 따라감. 파일은 이 기기에서만 재생되고 어디에도 안 올라감. ★ 누르면 목록에 고정', 'Follows songs that change BPM midway. Files play only on this device and are never uploaded. Tap ★ to pin a song'),
@@ -448,7 +448,7 @@ T = [
 ('\'<p class="info">온라인 랭킹을 못 불러왔어. 인터넷이 되는지 확인하거나 GitHub 페이지 버전(sharket1111.github.io/shiftbeat)에서 열어봐</p>\'', '\'<p class="info">Could not load the online ranking. Check your internet connection or open the GitHub Pages version (sharket1111.github.io/shiftbeat)</p>\''),
 (' // 전에 로그인했으면 세션 복구', ' // restore the session if signed in before'),
 ('<button class="acct" id="acbtn" type="button">🔑 로그인</button>', '<button class="acct" id="acbtn" type="button">🔑 Sign in</button>'),
-('<button class="mini" id="rkbtn">🏆 온라인 랭킹</button><button class="mini" id="btbtn">⚔️ 실시간 대결</button>', '<button class="mini" id="rkbtn">🏆 Online ranking</button><button class="mini" id="btbtn">⚔️ Live battle</button>'),
+
 
 ('랭킹에 기록을 올리려면 🔑 로그인 버튼(폰은 ☰ 메뉴 안)으로 구글 로그인해줘', 'To put your records on the ranking, sign in with Google using the 🔑 Sign in button (in the ☰ menu on phones)'),
 ('<h2 id="bth">⚔️ 실시간 대결</h2>', '<h2 id="bth">⚔️ Live battle</h2>'),
@@ -667,13 +667,13 @@ T = [
 ('// 새 어려움(mid): 보통에 있는 노트는 다 남기고, 익스트림(옛 어려움)에만 있는 노트는 하나 건너 하나 더함 → 노트 수가 딱 둘 사이', '// new Hard (mid): keep every Normal note and add every other note that only Extreme (old Hard) has, so the count lands in between'),
 ('// 보통에만 있는 노트도 넣음', '// also include notes only Normal has'),
 ('// 새 어려움: 보통 노트는 다 남기고, 어려움 원본에만 있는 노트는 하나 건너 하나', '// new Hard: keep every Normal note, and every other note that only the original Hard chart has'),
-('/* 폰 비율: 곡 목록은 왼쪽 햄버거 메뉴로, 로그인·언어·꾸미기·싱크도 그 안으로 */', '/* phone layout: song list goes into the left hamburger menu, along with login, language, customize and sync */'),
-('aria-label="메뉴 열기"', 'aria-label="Open menu"'),
-('<button class="acct" id="dacct" type="button">🔑 로그인</button><button class="lang" id="dlang" type="button">EN</button><button class="dx" id="dclose" type="button" aria-label="메뉴 닫기">✕</button>', '<button class="acct" id="dacct" type="button">🔑 Sign in</button><button class="lang" id="dlang" type="button">한국어</button><button class="dx" id="dclose" type="button" aria-label="Close menu">✕</button>'),
-('aria-controls="dsub">⚙️ 설정</button>', 'aria-controls="dsub">⚙️ Settings</button>'),
+
+
+
+
 
 ('// 폰 햄버거 메뉴', '// phone hamburger menu'),
-('// 곡 고르면 메뉴 닫힘', '// picking a song closes the menu'),
+
 ('<h2 id="ach">👤 프로필</h2><button id="acclose" aria-label="프로필 창 닫기">', '<h2 id="ach">👤 Profile</h2><button id="acclose" aria-label="Close profile">'),
 ('<button class="mini" id="dybtn">📅 데일리 챌린지</button><button class="mini" id="pfbtn">👤 프로필·업적</button>', '<button class="mini" id="dybtn">📅 Daily challenge</button><button class="mini" id="pfbtn">👤 Profile & badges</button>'),
 ('id="edbtn">✏️ 채보 직접 만들기</button>', 'id="edbtn">✏️ Make your own chart</button>'),
@@ -760,6 +760,22 @@ T = [
 ('id="decobtn" type="button">🎨 꾸미기</button>', 'id="decobtn" type="button">🎨 Customize</button>'),
 ('// 곡 옆 ⚙️(BPM·배경 영상)이랑 공유 버튼 팝업', '// popups for the ⚙️ (BPM, background video) and share buttons next to the song name'),
 ('// 팝업 열려 있을 때 안내 문구(#anal)를 팝업 안에도 보여줌', '// while a popup is open, mirror the status line (#anal) inside it'),
+('/* 단계별 화면: 시작 → 곡 선택 → 플레이 설정 (설정은 시작 화면에서) */', '/* staged screens: home → song select → play setup (settings from home) */'),
+('/* 시작 화면 */', '/* home screen */'),
+('aria-label="시작 화면"', 'aria-label="Home"'),
+('aria-label="메인 메뉴"', 'aria-label="Main menu"'),
+('<b>솔로 플레이</b><small>곡 골라서 혼자 하기</small>', '<b>Solo play</b><small>Pick a song and play alone</small>'),
+('<b>멀티 플레이</b><small>같은 기기 대결 · 온라인 대결방</small>', '<b>Multiplayer</b><small>Same-device battle · online rooms</small>'),
+('<b>설정</b><small>노트 속도 · 싱크 · 키 · 꾸미기</small>', '<b>Settings</b><small>Note speed · sync · keys · customize</small>'),
+('data-back aria-label="뒤로">←</button><h2>⚙️ 설정</h2>', 'data-back aria-label="Back">←</button><h2>⚙️ Settings</h2>'),
+('aria-label="곡 선택">', 'aria-label="Song select">'),
+('data-back aria-label="뒤로">←</button><h2>🎵 곡 선택</h2>', 'data-back aria-label="Back">←</button><h2>🎵 Song select</h2>'),
+('aria-label="플레이 설정">', 'aria-label="Play setup">'),
+('data-back aria-label="뒤로">←</button><h2>🎚️ 플레이 설정</h2><button class="mini" id="rkbtn">🏆 온라인 랭킹</button>', 'data-back aria-label="Back">←</button><h2>🎚️ Play setup</h2><button class="mini" id="rkbtn">🏆 Ranking</button>'),
+('<button class="mini" id="dybtn">📅 데일리 챌린지</button><button class="mini" id="pfbtn">👤 프로필·업적</button>', '<button class="mini" id="dybtn">📅 Daily challenge</button><button class="mini" id="pfbtn">👤 Profile & badges</button>'),
+(' // (예전 햄버거 메뉴 자리)', ' // (where the old hamburger menu was)'),
+('/* 단계별 화면 전환 */', '/* staged screen transitions */'),
+(' // 이미 고른 곡 다시 누르면 바로 다음 화면', ' // tapping the already-picked song goes straight to the next screen'),
 # leftovers
 ('// 저장 공간 아끼려고 줄여서 JPG로 보관 (사진은 이 기기 밖으로 안 나감)', '// downscaled to JPG to save space (photos never leave this device)'),
 
