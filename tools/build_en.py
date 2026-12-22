@@ -9,9 +9,9 @@ T = [
 # ---- head / language ----
 ('<html lang="ko">', '<html lang="en">'),
 ('<button class="lang" id="langbtn" type="button" lang="en">EN</button>', '<button class="lang" id="langbtn" type="button" lang="ko">한국어</button>'),
-('🤖 오토 플레이 <b id="autov">꺼짐</b>', '🤖 Autoplay <b id="autov">off</b>'),
-('오토 플레이: 게임이 알아서 전부 쳐줌. 판정은 AUTO로 뜨고 기록은 저장 안 됨', 'Autoplay: the game hits every note for you. Judgments show AUTO and records are not saved'),
-("$('autov').textContent=AUTO?'켜짐':'꺼짐';", "$('autov').textContent=AUTO?'on':'off';"),
+
+
+
 
 ('// 오토 플레이: 노트 시각이 되면 대신 눌러줌 (롱노트는 끝까지 누르고 있다가 뗌)', '// autoplay: presses each note on time for you (holds are held to the end)'),
 ('SHIFTBEAT: 브라우저에서 바로 하는 4키 리듬게임 프로토타입. D F J K 키나 화면 터치로 떨어지는 노트를 판정선에서 치고, 곡 중간에 레인 셔플, 메아리 노트, 레인 합체, 중력 반전 기믹이 나온다. 코발트 블루 바탕에 주황, 노랑, 하늘, 분홍 레인. 리듬게임, 노트 게임, 건반 게임.',
@@ -418,7 +418,7 @@ T = [
 ('// 압축 안 한 zip(저장 방식)으로 묶음: shiftbeat.json + 음악 파일', '// packed as an uncompressed (stored) zip: shiftbeat.json + the music file'),
 ('// 아티팩트 안에서는 플랫폼 저장 기능으로, 밖(GitHub 페이지)에서는 폰 공유창이나 다운로드로', '// inside the artifact viewer use its save feature; outside (GitHub Pages) use the share sheet or a download'),
 
-('<h2 id="rkh">🏆 온라인 랭킹</h2>', '<h2 id="rkh">🏆 Online ranking</h2>'),
+
 ('aria-label="랭킹 창 닫기"', 'aria-label="Close ranking"'),
 
 
@@ -546,7 +546,7 @@ T = [
 ("[['정확도',acc.toFixed(1)+'%'],['모디파이어 배율','×'+MUL.toFixed(2)],['최대 콤보',stats.mc],['PERFECT',stats.p],['GREAT',stats.gr],['GOOD',stats.g],['BAD',stats.b],['MISS',stats.m],[cur.custom?'이 곡 최고 기록':'최고 기록',shown.toLocaleString()]].concat(plays?[['이 곡 플레이',plays+'판']]:[])", "[['Accuracy',acc.toFixed(1)+'%'],['Modifier multiplier','×'+MUL.toFixed(2)],['Max combo',stats.mc],['PERFECT',stats.p],['GREAT',stats.gr],['GOOD',stats.g],['BAD',stats.b],['MISS',stats.m],[cur.custom?'Best on this song':'Best',shown.toLocaleString()]].concat(plays?[['Plays on this song',plays]]:[])"),
 ('<button data-p="spk">🔊 스피커</button><button data-p="bt">🎧 이어폰</button>', '<button data-p="spk">🔊 Speaker</button><button data-p="bt">🎧 Earphones</button>'),
 ('🎯 싱크 맞추기 화면', '🎯 Sync screen'),
-('data-tip="연습 모드: 원하는 구간만 골라서 느린 속도로 연습. 연습한 판은 기록이랑 온라인 랭킹에 안 올라감">🔁 연습 모드 <b id="prv">꺼짐</b>', 'data-tip="Practice: pick just the part you want and play it slower. Practice runs don\'t count for records or the online ranking">🔁 Practice <b id="prv">off</b>'),
+
 ('<p class="optlbl">연습 구간 <b id="prlbl">', '<p class="optlbl">Practice part <b id="prlbl">'),
 ('<small>시작</small><input type="range" id="pra" min="0" max="60" step="0.5" value="0" aria-label="연습 구간 시작">', '<small>From</small><input type="range" id="pra" min="0" max="60" step="0.5" value="0" aria-label="Practice part start">'),
 ('<small>끝</small><input type="range" id="prb" min="0" max="60" step="0.5" value="60" aria-label="연습 구간 끝">', '<small>To</small><input type="range" id="prb" min="0" max="60" step="0.5" value="60" aria-label="Practice part end">'),
@@ -577,7 +577,7 @@ T = [
 ("$('calgo').textContent='처음부터 다시 재기';$('ccancel').textContent='저장하고 닫기';", "$('calgo').textContent='Measure again from scratch';$('ccancel').textContent='Save and close';"),
 ("x.fillText('딸깍 = 노트가 선에 닿는 순간'", "x.fillText('click = note touches the line'"),
 ('/* 연습 모드 패널 */', '/* practice panel */'),
-("$('prv').textContent=PR.on?`켜짐 · ${PR.r}배`:'꺼짐';", "$('prv').textContent=PR.on?`on · ${PR.r}×`:'off';"),
+
 ("$('prlv').textContent=PR.loop?'켜짐':'꺼짐';", "$('prlv').textContent=PR.loop?'on':'off';"),
 ('(all?`<div class="win">${tie?\'🤝 무승부!\':`👑 ${escH(top.name)} 승리!`}</div>`:\'<div class="olhead">⏳ 다른 사람 끝나길 기다리는 중</div>\')+rs.map((p,i)=>`${i+1}등 ${escH(p.name)} <b>${(p.score||0).toLocaleString()}</b>점`+(p.done?` · ${escH(gName(p.rank))} · ${p.acc}%`:\' · 플레이 중\'))', '(all?`<div class="win">${tie?\'🤝 Draw!\':`👑 ${escH(top.name)} wins!`}</div>`:\'<div class="olhead">⏳ Waiting for the others to finish</div>\')+rs.map((p,i)=>`#${i+1} ${escH(p.name)} <b>${(p.score||0).toLocaleString()}</b> pts`+(p.done?` · ${escH(gName(p.rank))} · ${p.acc}%`:\' · playing\'))'),
 ('`${DN[my.diff]} 최고 기록: ${gName(o.rank)} · ${o.score.toLocaleString()}점 · 콤보 ${o.combo} · 정확도 ${o.acc}% · ${o.plays}판`:`${DN[my.diff]} 기록 없음. 한 판 하면 여기 저장돼`', "`${DN[my.diff]} best: ${gName(o.rank)} · ${o.score.toLocaleString()} pts · combo ${o.combo} · accuracy ${o.acc}% · ${o.plays} play${o.plays===1?'':'s'}`:`No ${DN[my.diff]} record yet. Play once and it's saved here`"),
@@ -585,7 +585,7 @@ T = [
 
 ('// 등급 이름: 저장값(SS~D)은 그대로, 화면에만 우주 이름', '// grade names: stored codes (SS to D) stay, only the screen shows the space names'),
 ('/* 등급 아이콘: 직접 그린 SVG. 위 등급일수록 빛(후광)이 세짐 */', '/* grade icons: hand-drawn SVG, higher grades glow more */'),
-('<summary>🌌 등급 안내</summary>', '<summary>🌌 Grades</summary>'),
+
 
 
 ('// 등급 기준: 이 판 만점 대비 점수 비율 (GALAXY는 풀콤)', "// grade thresholds: score as a share of this run's max score (GALAXY is a full combo)"),
@@ -846,6 +846,17 @@ T = [
 ('aria-label="공유 채보 창 닫기"', 'aria-label="Close shared charts"'),
 ('aria-label="데일리 챌린지 닫기"', 'aria-label="Close daily challenge"'),
 ('aria-label="채보 에디터 닫기"', 'aria-label="Close chart editor"'),
+('id="ggbtn" type="button">🌌 등급 안내</button>', 'id="ggbtn" type="button">🌌 Grade guide</button>'),
+('id="autobtn" type="button">🤖 오토 시작</button>', 'id="autobtn" type="button">🤖 Auto play</button>'),
+('id="prbtn" type="button">🔁 연습 시작</button>', 'id="prbtn" type="button">🔁 Practice</button>'),
+('aria-label="연습 설정" title="연습 설정"', 'aria-label="Practice settings" title="Practice settings"'),
+('<h2 id="prh">🔁 연습 설정 ', '<h2 id="prh">🔁 Practice settings '),
+('data-i="원하는 구간만 골라서 느린 속도로 연습해. 연습한 판은 기록이랑 온라인 랭킹에 안 올라가"', 'data-i="Pick just the part you want and practice it slower. Practice runs don\'t count for records or the online ranking"'),
+('aria-label="연습 설정 닫기"', 'aria-label="Close practice settings"'),
+('id="prgo" type="button">🔁 이 설정으로 연습 시작</button>', 'id="prgo" type="button">🔁 Practice with these settings</button>'),
+('<h2 id="ggh">🌌 등급 안내</h2><button id="ggclose" aria-label="등급 안내 닫기">', '<h2 id="ggh">🌌 Grade guide</h2><button id="ggclose" aria-label="Close grade guide">'),
+('<h2 id="rkh">🏆 온라인 랭킹 ', '<h2 id="rkh">🏆 Online ranking '),
+(' // 오토·연습은 버튼 누를 때만 그 판에 켜짐', ' // auto and practice are only on for the run their button starts'),
 # leftovers
 ('// 저장 공간 아끼려고 줄여서 JPG로 보관 (사진은 이 기기 밖으로 안 나감)', '// downscaled to JPG to save space (photos never leave this device)'),
 
