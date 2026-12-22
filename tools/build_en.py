@@ -1123,6 +1123,11 @@ T = [
 ('cnMsgT(`"${CN.def.name}" 불러왔어`)', 'cnMsgT(`Loaded "${CN.def.name}"`)'),
 ('confirm(`"${CNLIB[id].name}" 노트를 보관함에서 지울까? (이미 찍은 채보에는 남아 있어)`)', 'confirm(`Delete "${CNLIB[id].name}" from saved notes? (Charts that already use it keep it)`)'),
 ("d.appendChild(mkEl('div','cnelse','아니면'))", "d.appendChild(mkEl('div','cnelse','Else'))"),
+('// 곡 맨 앞부터 (노래 시작 전에 첫 노트가 내려오니까 초반도 칠 수 있음)', '// from the very start of the song (notes fall before the music starts, so the opening is playable)'),
+('// 조용한 전주라 앞쪽이 비어 있으면 박자에 맞춰 가볍게 채움 (소리가 거의 없는 곳은 빼고)', '// if a quiet intro leaves the start empty, fill it lightly on the beat (skipping near-silent spots)'),
+('// 노래 나오기 전', '// before the music starts'),
+('// 노래 시작 전: 첫 노트가 위에서 내려오는 동안은 조용하다가 노트가 판정선에 닿을 때쯤 노래 시작 (대결은 다 같은 시간)', '// before the song: silent while the first note falls, music starts as it reaches the judge line (same timing for everyone in battles)'),
+('// 옛날 자동 채보(초반 비어 있던 것)는 새로 만듦. 직접 고친 채보·받은 채보는 그대로', '// old auto charts (empty opening) get rebuilt. Edited and downloaded charts stay as they are'),
 # leftovers
 ('// 저장 공간 아끼려고 줄여서 JPG로 보관 (사진은 이 기기 밖으로 안 나감)', '// downscaled to JPG to save space (photos never leave this device)'),
 

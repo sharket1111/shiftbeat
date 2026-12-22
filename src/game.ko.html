@@ -1487,8 +1487,8 @@ function genRaw(S,dk=S.diff){
  const SEC=S.sec||{},inR=(t,arr)=>(arr||[]).some(r=>t>=r.a&&t<r.b),inC=t=>inR(t,SEC.climax),inRest=t=>inR(t,SEC.rest);
  let notes=[],pt=-9,pl=-1;const recent=[];
  const sub=Math.min(4,D.sub*Math.max(1,Math.round(1/S.mult))),stepB=1/sub,lv={easy:0,normal:1,mid:1.5,hard:2,extreme:3,master:4}[dk]??1;
- for(let k=0;;k++){
-  const beat=k*stepB,t=b2t(tm,beat);if(t>A.dur-1)break;if(t<1.2)continue;
+ for(let k=Math.ceil(t2b(tm,.3)/stepB-1e-9);;k++){ // 곡 맨 앞부터 (노래 시작 전에 첫 노트가 내려오니까 초반도 칠 수 있음)
+  const beat=k*stepB,t=b2t(tm,beat);if(t>A.dur-1)break;if(t<.3)continue;
   const s=peakNear(A.on,A,t,Math.min(.04,sp(t)*stepB*.45)),lm=sampleAt(A.loc,A,t);
   const onBeat=Math.abs(beat-Math.round(beat))<1e-6;
   const cb=inC(t)?.82:1; // 클라이맥스: 노트 조금 더
@@ -1506,6 +1506,11 @@ function genRaw(S,dk=S.diff){
    if(D.quad&&s>D.quad&&isDown){const l4=[0,1,2,3].find(l=>!used.includes(l));notes.push(mk(t,[l4]))}}
   pt=t;pl=lane;
  }
+ // 조용한 전주라 앞쪽이 비어 있으면 박자에 맞춰 가볍게 채움 (소리가 거의 없는 곳은 빼고)
+ {const f0=notes.length?notes[0].t:A.dur-1,stI=lv<1?2:lv<2?1:.5,rs=Array.from(A.rms).sort((a,b)=>a-b),floor=(rs[Math.floor(rs.length*.5)]||0)*.12,add=[];let pl2=-1,j=0;
+  for(let b=Math.ceil(t2b(tm,.4)/stI-1e-9)*stI,q=0;q<400;b+=stI,q++){const t=b2t(tm,b);if(t>f0-sp(t)*.99||t>A.dur-1)break;if(sampleAt(A.rms,A,t)<floor)continue;
+   const bs=[0,1,2,3].map(x=>peakNear(A.bandN[x],A,t,.035));let lane=bs.indexOf(Math.max(...bs));if(lane===pl2)lane=(lane+1+(j++%3))%4;add.push(mk(t,[lane]));pl2=lane}
+  if(add.length)notes=add.concat(notes)}
  // 마디 단위 에너지 → 기믹 자리
  const barT=b=>b2t(tm,off+4*b);let nB=0;while(barT(nB+1)<=A.dur)nB++;
  const E=[];for(let b=0;b<nB;b++){const a=Math.max(0,Math.round((barT(b)-A.lag)/A.hop)),z=Math.min(A.nF,Math.round((barT(b+1)-A.lag)/A.hop));let s=0;for(let i=a;i<z;i++)s+=A.rms[i];E.push(z>a?s/(z-a):0)}
@@ -1578,7 +1583,7 @@ function genRaw(S,dk=S.diff){
  for(let i=0;i<bc.length&&nb>0;i++){const n=bc[Math.floor(i*bc.length/nb)];if(!n||i>=nb)break;if(n.t-lastB<4*sp(n.t))continue;n.bounce=true;lastB=n.t}
  const last=notes.length?Math.max(...notes.map(n=>n.t+n.dur)):5;
  notes.sort((a,b)=>a.t-b.t);
- return {spb,t0,tm,off,end:Math.min(A.dur+.2,last+3),notes:notes.map(n=>{const o={t:+n.t.toFixed(4),l:n.lanes,d:+n.dur.toFixed(4)};if(n.bounce)o.b=1;return o}),ev,used:used.map(u=>({type:u.type,t:B(u.b)}))};
+ return {gv:2,spb,t0,tm,off,end:Math.min(A.dur+.2,last+3),notes:notes.map(n=>{const o={t:+n.t.toFixed(4),l:n.lanes,d:+n.dur.toFixed(4)};if(n.bounce)o.b=1;return o}),ev,used:used.map(u=>({type:u.type,t:B(u.b)}))};
 }
 
 function interp(tr,now,dur){
@@ -2020,6 +2025,7 @@ function draw(now,live){
  if(live&&MUL>1){g.save();g.textAlign='right';g.font=`700 13px ${FB}`;g.fillStyle='rgba(255,225,77,.85)';g.fillText('×'+MUL.toFixed(2),W-14,72);g.restore()}
  if(live&&PRA){g.save();g.textAlign='right';g.font=`700 13px ${FB}`;g.fillStyle='rgba(125,255,176,.9)';g.fillText(`연습 ${RATE}배 · ${PRN}회차`,W-14,92);g.restore()
   if(now<PRA.a&&PRA.a>0){g.save();g.globalAlpha=.9;g.fillStyle='#fff7e6';g.font=`40px ${FT}`;g.fillText(PRN>1?`${PRN}회차`:'연습 시작',W/2,mid);g.restore()}}
+ if(live&&now<0&&SEG0<0){g.save();g.globalAlpha=.8*clamp(-now/.4);g.fillStyle='#fff7e6';g.font=`36px ${FT}`;g.fillText('READY',W/2,mid);g.restore()} // 노래 나오기 전
 }
 
 /* ===== 게임 흐름 ===== */
@@ -2032,6 +2038,7 @@ function start(loopN,atMs){
  cur=BT?cl(BT.chart):chartNow();curHash=chartHash(cur);curKey=chartKey(cur);MUL=AUTO?1:mulNow();
  PRA=PR.on&&!BT?{a:PR.a,b:PR.b,r:PR.r,loop:PR.loop}:null;RATE=PRA?PRA.r:1;SEG0=0;
  if(PRA){const b=Math.max(PRA.a+1,Math.min(PRA.b,cur.end));cur.notes=cur.notes.filter(n=>n.t>=PRA.a-.02&&n.t<=b);cur.end=b+1;SEG0=PRA.a>0?PRA.a-1.6*RATE:0}
+ if(!PRA||PRA.a<=0){const f=cur.notes.reduce((a,n)=>Math.min(a,n.t),1e9),ap=(BT||RB?SPEEDS.slow:SPEEDS[speed])/(cur.vmin||1);if(f<1e9)SEG0=Math.min(0,+(f-ap-.5).toFixed(3))} // 노래 시작 전: 첫 노트가 위에서 내려오는 동안은 조용하다가 노트가 판정선에 닿을 때쯤 노래 시작 (대결은 다 같은 시간)
  lo=0;stats={p:0,gr:0,g:0,b:0,m:0,mc:0};combo=0;score=0;lastJudge=null;
  held=[0,0,0,0];flash=[-9,-9,-9,-9];holds=[];FL=[];lastFk=-9;FX=[];RFX=[];RTX=[];RKICK=[];comboAt=-9;missAt=-9;mile=null;$('sc').textContent='0';
  MAXS=calcMax(cur);HITS=[];GHS=[];ghostSetup();initGauge();paintGauge();startAt=ac.currentTime+(atMs?Math.max(.05,(atMs-Date.now())/1000):.6);nextStep=0;while(SEG0>0&&b2t(cur.tm,nextStep/4)<SEG0)nextStep++;state='play';show(null);$('pz').classList.toggle('hide',noPause());
@@ -2175,6 +2182,7 @@ const mm=t=>`${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,'0')}`;
 let busy=false;
 async function refreshMine(){
  if(!my)return;const S=my;S.charts=S.charts||{};
+ if(!(S.rec&&S.rec.shared))for(const k in S.charts){const r=S.charts[k];if(r&&!r.ed&&!r.gv){delete S.charts[k];S.lv={}}} // 옛날 자동 채보(초반 비어 있던 것)는 새로 만듦. 직접 고친 채보·받은 채보는 그대로
  if(!S.charts[rawKey(S)]){
   if(!S.A){
    if(busy)return;busy=true;const st=$('anal');
@@ -3972,7 +3980,7 @@ $('bpmedit').addEventListener('click',()=>$('sspop').classList.add('hide'),true)
 // 솔로 / 멀티 / 채보 만들기 흐름: 같은 곡 선택·플레이 설정 화면을 같이 씀
 let FLOW='solo';
 // 버전: GitHub 페이지가 옛날 파일을 캐시해서 보여주면 새 버전으로 자동 새로고침
-const BUILD='r48';
+const BUILD='r49';
 try{$('verv').textContent=BUILD}catch(e){}
 if(typeof location!=='undefined'&&/github\.io$/.test(location.hostname)&&window.fetch)fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();if(!/^r\d+$/.test(v)||v===BUILD)return;let tried='';try{tried=sessionStorage.getItem('sb_upd')||''}catch(e){}if(tried===v)return;try{sessionStorage.setItem('sb_upd',v)}catch(e){}location.replace(location.pathname+'?v='+v)}).catch(()=>{});
 function paintFlow(){
