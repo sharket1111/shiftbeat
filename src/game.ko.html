@@ -219,8 +219,23 @@ details.deco[open]>*:not(summary){animation:rise .3s both}
 #dif,#rbdif{display:grid;grid-template-columns:repeat(3,1fr)}
 #dif button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:48px;padding:0 2px;font-size:13px;line-height:1.15;word-break:keep-all}
 #dif button em{font-style:normal;font-size:11px;font-weight:700;opacity:.75}
-#dif button[data-v=extreme] em,#dif button[data-v=master] em{color:#ff5fa8;opacity:1}
-#dif button.on[data-v=extreme] em,#dif button.on[data-v=master] em{color:#c2185b}
+/* ⓘ 정보 아이콘 */
+.ib{display:inline-grid;place-items:center;width:20px;height:20px;margin:0 2px;padding:0;border:none;border-radius:50%;background:rgba(255,255,255,.22);color:var(--ink);font:italic 700 13px Georgia,serif;line-height:1;vertical-align:middle;cursor:pointer;flex:none;transition:transform .15s,background .15s}
+.ib:hover,.ib.on{background:#ffe14d;color:#13208c;transform:scale(1.1)}
+h2 .ib{width:22px;height:22px;font-size:14px;vertical-align:4px}
+#ibox{position:fixed;z-index:60;max-width:min(320px,calc(100vw - 20px));padding:10px 12px;border-radius:14px;background:#fff6e0;color:#13208c;font-size:13px;line-height:1.45;box-shadow:0 10px 30px rgba(0,0,0,.4);animation:pop .22s cubic-bezier(.2,1.3,.4,1) both;text-align:left}
+#ibox.hide{display:none}
+.addrow{display:flex;align-items:center;gap:6px}.addrow .filebtn{flex:1}.addrow .ib{width:30px;height:30px;font-size:16px}
+/* 난이도 색·아이콘 */
+.dseg button[data-v=easy]{--dc:#7dffb0}.dseg button[data-v=normal]{--dc:#5ff0ff}.dseg button[data-v=mid]{--dc:#ffe14d}.dseg button[data-v=hard]{--dc:#ff8a1f}.dseg button[data-v=extreme]{--dc:#ff5fa8}.dseg button[data-v=master]{--dc:#b49bff}
+.dseg button{color:var(--dc);font-weight:700;box-shadow:inset 0 -3px 0 color-mix(in srgb,var(--dc) 55%,transparent)}
+.dseg button.on{background:var(--dc)!important;color:#13208c!important;box-shadow:0 0 14px color-mix(in srgb,var(--dc) 70%,transparent)}
+.dseg button em{color:inherit!important;opacity:.85}
+.dic{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin-right:3px}.dic svg{width:100%;height:100%;display:block}
+#dif .dic{width:20px;height:20px;margin:0 0 1px}
+.dseg button.on .dic{animation:dicPop .4s cubic-bezier(.2,1.5,.4,1)}
+@keyframes dicPop{from{transform:scale(.4) rotate(-20deg)}to{transform:none}}
+.dtag{display:inline-flex;align-items:center;gap:2px;font-weight:700;color:var(--dc)}
 .gim.forced>button{cursor:not-allowed}
 .autob[aria-pressed=true]{background:#b49bff;color:#13208c;font-weight:700}
 .keyset{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto auto;gap:6px}.keyset .kfl{font:700 13px 'Noto Sans KR',sans-serif;padding:0 10px}
@@ -411,10 +426,10 @@ input[type=number]{user-select:text;-webkit-user-select:text;width:100%;min-heig
    <div class="hbtns"><button class="acct" id="acbtn" type="button">🔑 로그인</button><button class="lang" id="langbtn" type="button" lang="en">EN</button></div>
    <header class="mtop hero"><h1 class="logo">SHIFT<span>BEAT</span></h1><p class="sub">4키 리듬게임인데 판이 가만히 안 있음</p><div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></div></header>
    <nav class="hmenu" aria-label="메인 메뉴">
-    <button class="hbig solo" id="solobtn" type="button"><span class="hi">🎵</span><span class="ht"><b>솔로 플레이</b><small>곡 골라서 혼자 하기</small></span><span class="ha">›</span></button>
-    <button class="hbig multi" id="btbtn" type="button"><span class="hi">⚔️</span><span class="ht"><b>멀티 플레이</b><small>친구랑 방 코드로 실시간 대결</small></span><span class="ha">›</span></button>
-    <button class="hbig edit" id="edbtn" type="button"><span class="hi">✏️</span><span class="ht"><b>채보 직접 만들기</b><small>내 곡에 노트를 직접 찍기</small></span><span class="ha">›</span></button>
-    <button class="hbig sett" id="setbtn" type="button"><span class="hi">⚙️</span><span class="ht"><b>설정</b><small>노트 속도 · 싱크 · 키 · 꾸미기</small></span><span class="ha">›</span></button>
+    <button class="hbig solo" id="solobtn" type="button"><span class="hi">🎵</span><span class="ht"><b>솔로 플레이</b></span><span class="ha">›</span></button>
+    <button class="hbig multi" id="btbtn" type="button"><span class="hi">⚔️</span><span class="ht"><b>멀티 플레이</b></span><span class="ha">›</span></button>
+    <button class="hbig edit" id="edbtn" type="button"><span class="hi">✏️</span><span class="ht"><b>채보 직접 만들기</b></span><span class="ha">›</span></button>
+    <button class="hbig sett" id="setbtn" type="button"><span class="hi">⚙️</span><span class="ht"><b>설정</b></span><span class="ha">›</span></button>
    </nav>
    <div class="hsub"><button class="mini" id="dybtn">📅 데일리 챌린지</button><button class="mini" id="pfbtn">👤 프로필·업적</button></div>
   </section>
@@ -423,10 +438,10 @@ input[type=number]{user-select:text;-webkit-user-select:text;width:100%;min-heig
    <div class="sbody setbody">
     <p class="optlbl">노트 속도</p>
     <div class="seg full" id="spd"><button data-v="slow">느림</button><button data-v="mid">보통</button><button data-v="fast">빠름</button></div>
-    <div class="row"><label for="off">싱크 <b id="offv">0</b>ms<br><small>늦게 오면 −쪽</small></label><input type="range" id="off" min="-300" max="300" step="5" value="0"></div>
+    <div class="row"><label for="off">싱크 <b id="offv">0</b>ms <button class="ib" type="button" aria-label="설명" data-i="노트가 소리보다 늦게 오면 − 쪽으로, 빨리 오면 + 쪽으로 옮겨. 🎯 싱크 맞추기 화면에서 자동으로 맞출 수도 있어">i</button></label><input type="range" id="off" min="-300" max="300" step="5" value="0"></div>
     <div class="seg full sprof" id="sprof"><button data-p="spk">🔊 스피커</button><button data-p="bt">🎧 이어폰</button></div>
     <button class="mini wide" id="calbtn">🎯 싱크 맞추기 화면</button>
-    <p class="optlbl" style="margin-top:12px">⌨️ PC 키 설정 <small>(버튼 누르고 쓸 키를 누르기)</small></p>
+    <p class="optlbl" style="margin-top:12px">⌨️ PC 키 설정 <button class="ib" type="button" aria-label="설명" data-i="바꿀 버튼을 누르고 쓸 키를 누르면 돼. 플레이 중엔 Esc로 일시정지">i</button></p>
     <div class="keyset" id="keyset"><button data-i="0">D</button><button data-i="1">F</button><button data-i="2">J</button><button data-i="3">K</button><button data-i="4" class="kfl">플릭 ␣</button><button class="kreset" id="kreset">기본값</button></div>
     <p class="info" id="keymsg" style="min-height:18px;margin:2px 0 8px"></p>
       <button class="mini wide" id="decobtn" type="button">🎨 꾸미기</button>
@@ -435,17 +450,16 @@ input[type=number]{user-select:text;-webkit-user-select:text;width:100%;min-heig
   <section class="scr" id="sSong" aria-label="곡 선택">
    <div class="shead"><button class="back" type="button" data-back aria-label="뒤로">←</button><h2 id="songh">🎵 곡 선택</h2></div>
    <div class="sbody mleft" id="mleft">
-    <div class="mjoin hide" id="mjoin"><p><b>⚔️ 방 만들기:</b> 대결할 곡을 고르면 난이도·모디파이어 정하고 방을 만들어</p><button class="mini wide" id="mjbtn" type="button">🚪 친구 방에 코드로 들어가기</button></div>
-    <div class="mjoin hide" id="mjedit"><p><b>✏️ 채보 직접 만들기:</b> 내가 넣은 곡을 골라줘. 없으면 + 곡 추가로 먼저 넣어</p></div>
+    <div class="mjoin hide" id="mjoin"><button class="mini wide" id="mjbtn" type="button">🚪 친구 방에 코드로 들어가기</button></div>
+    <div class="mjoin hide" id="mjedit"><p>✏️ 내가 넣은 곡을 골라줘</p></div>
     <div class="lhead">
      <input type="file" id="file" class="vh" accept="audio/*,video/*,.mp3,.m4a,.wav,.ogg,.flac,.aac,.mp4,.webm,.mov,.m4v,.zip,application/zip">
-     <label class="filebtn add" for="file" id="filelbl">+ 곡 추가</label>
+     <div class="addrow"><label class="filebtn add" for="file" id="filelbl">+ 곡 추가</label><button class="ib" type="button" aria-label="설명" data-i="음악이나 영상 파일을 고르면 박자를 분석해서 채보를 자동으로 만들어. 친구가 보낸 곡 파일(.shiftbeat.zip)도 여기로 넣으면 돼. BPM이 중간에 바뀌는 곡도 따라가고, 파일은 이 기기에서만 재생돼. ★ 누르면 목록 위에 고정">i</button></div>
      <button class="mini wide" id="shbtn">🌐 공유 채보 둘러보기</button>
-     <p class="keys" id="anal">음악이나 영상 파일 고르면 박자 분석해서 채보 자동 생성. 친구가 보낸 곡 파일(.shiftbeat.zip)도 여기로 넣으면 됨</p>
+     <p class="keys" id="anal"></p>
     </div>
 
     <div class="recent" id="recent"><div id="rlist"></div></div>
-    <p class="keys lnote">BPM이 중간에 바뀌는 곡도 따라감. 파일은 이 기기에서만 재생되고 어디에도 안 올라감. ★ 누르면 목록에 고정</p>
    </div>
   </section>
   <section class="scr" id="sPlay" aria-label="플레이 설정">
@@ -453,15 +467,15 @@ input[type=number]{user-select:text;-webkit-user-select:text;width:100%;min-heig
    <div class="sbody mright">
     <div class="songbox">
      <div class="snrow"><b id="songname" class="mq">데모 비트</b><button class="ibtn" id="ssbtn" type="button" aria-label="곡 설정 (원형 모드·BPM·배경)" title="곡 설정 (원형 모드·BPM·배경)">⚙️</button><button class="ibtn hide" id="upbtn" type="button" aria-label="채보 공유" title="채보 공유"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 15V4m0 0L7.5 8.5M12 4l4.5 4.5M5 14v4.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
-     <p class="optlbl">난이도 <small>Lv 숫자가 클수록 어려움 · 익스트림까지는 두 손가락으로 칠 수 있음</small></p>
-     <div class="seg full" id="dif"><button data-v="easy">쉬움<em>Lv -</em></button><button data-v="normal">보통<em>Lv -</em></button><button data-v="mid">어려움<em>Lv -</em></button><button data-v="hard">익스트림<em>Lv -</em></button><button data-v="extreme">마스터<em>Lv -</em></button><button data-v="master">그랜드마스터<em>Lv -</em></button></div>
-     <div id="demopanel"><p class="info">게임이 실시간으로 합성하는 곡. 끝부분에 BPM이 120에서 140으로 빨라짐</p></div>
+     <p class="optlbl">난이도 <button class="ib" type="button" aria-label="설명" data-i="Lv 숫자가 클수록 어려워. 익스트림까지는 두 손가락으로 칠 수 있고, 마스터부터는 모디파이어가 전부 켜져">i</button></p>
+     <div class="seg full dseg" id="dif"><button data-v="easy">쉬움<em>Lv -</em></button><button data-v="normal">보통<em>Lv -</em></button><button data-v="mid">어려움<em>Lv -</em></button><button data-v="hard">익스트림<em>Lv -</em></button><button data-v="extreme">마스터<em>Lv -</em></button><button data-v="master">그랜드마스터<em>Lv -</em></button></div>
+     <div id="demopanel"></div>
      <div id="mypanel" class="hide">
       <p class="info" id="chinfo"></p>
       <p class="info" id="myrec"></p>
      </div>
     </div>
-    <p class="optlbl">모디파이어 <small id="gmhint">(눌러서 켜기/끄기)</small><small id="gmmul" class="gmmul"></small></p>
+    <p class="optlbl">모디파이어 <button class="ib" type="button" aria-label="설명" data-i="눌러서 켜고 끄기. 켤수록 점수 배율이 올라가. 버튼을 꾹 누르면(PC는 마우스 올리면) 각각 설명이 나와">i</button><small id="gmmul" class="gmmul"></small></p>
     <div class="gim" id="gm">
      <button data-k="hold" style="--c:#9ad0ff" data-tip="롱노트: 꼬리 달린 노트는 끝까지 꾹 누르고 있어야 함. 누르는 동안 반 박마다 콤보가 올라감. 끄면 전부 한 번만 치는 노트로 바뀜"><b>롱노트 <i></i></b></button>
      <button data-k="shuffle" style="--c:#ff8a1f" data-tip="레인 셔플: 판정선이랑 키 위치는 그대로고, 곡 중간에 노트가 원래 레인으로 내려오다가 주황 점선을 지나면서 다른 레인으로 미끄러져 들어감. 노트 색이 도착할 레인 색이라 미리 알 수 있음. 섞이기 전에 배너로 알려줌. 아래에서 섞는 종류를 고를 수 있음"><b>레인 셔플 <i></i></b></button>
@@ -471,9 +485,8 @@ input[type=number]{user-select:text;-webkit-user-select:text;width:100%;min-heig
      <button data-k="bounce" style="--c:#7dffb0" data-tip="플릭 노트: 겹꺾쇠 붙은 노트는 친 다음 바로 꺾쇠 방향으로 쓸어올려야 판정이 들어감. 폰은 친 손가락 그대로 쓸기, PC는 레인 키 + 플릭 키(기본 스페이스), 아니면 같은 레인 키를 빠르게 한 번 더. 0.3초 안에 안 하면 MISS"><b>플릭 노트 <i></i></b></button>
      <div class="chips" id="sk"><span>셔플 종류</span><button data-k="pair" data-tip="짝 바꾸기: D↔F, J↔K처럼 옆 레인 노트끼리 자리 바꿈">짝 바꾸기</button><button data-k="mirror" data-tip="좌우 반전: D 노트가 K로, F 노트가 J로 내려오는 식으로 좌우가 뒤집힘">좌우 반전</button><button data-k="side" data-tip="양쪽 교체: 왼쪽 두 줄이랑 오른쪽 두 줄이 통째로 자리 바꿈">양쪽 교체</button><button data-k="random" data-tip="랜덤: 아무렇게나 섞임">랜덤</button></div>
     </div>
-    <p class="keys" style="margin:0 0 12px">PC는 마우스 올리면, 폰은 꾹 누르면 설명이 나옴</p>
     <div id="tip" class="tip hide" role="tooltip"></div>
-    <div class="row"><span>👻 고스트 <small>혼자 해도 대결처럼</small></span><div class="seg" id="ghseg"><button data-v="off">끔</button><button data-v="me">내 최고</button><button data-v="top">랭킹 1등</button></div></div>
+    <div class="row"><span>👻 고스트 <button class="ib" type="button" aria-label="설명" data-i="내 최고 기록이나 랭킹 1등의 점수 흐름이랑 같이 달려. 플레이 중 위에 앞서는지 뒤지는지 떠">i</button></span><div class="seg" id="ghseg"><button data-v="off">끔</button><button data-v="me">내 최고</button><button data-v="top">랭킹 1등</button></div></div>
     <details class="gguide"><summary>🌌 등급 안내</summary><div id="gguide"></div></details>
     <div class="prpanel hide" id="prpanel">
      <p class="optlbl">연습 구간 <b id="prlbl">0:00 ~ 0:00</b></p>
@@ -487,7 +500,7 @@ input[type=number]{user-select:text;-webkit-user-select:text;width:100%;min-heig
     <div class="gobar">
      <button class="big" id="go">시작</button>
      <div class="gorow"><button class="mini autob" id="autobtn" aria-pressed="false" data-tip="오토 플레이: 게임이 알아서 전부 쳐줌. 판정은 AUTO로 뜨고 기록은 저장 안 됨">🤖 오토 플레이 <b id="autov">꺼짐</b></button><button class="mini autob" id="prbtn" aria-pressed="false" data-tip="연습 모드: 원하는 구간만 골라서 느린 속도로 연습. 연습한 판은 기록이랑 온라인 랭킹에 안 올라감">🔁 연습 모드 <b id="prv">꺼짐</b></button></div>
-     <p class="keys">PC: <span id="keyhint">D F J K</span> · 폰: 레인 터치 · Esc 일시정지<br>데모 <span id="bestd">보통</span> 최고 기록 <b id="bestv">-</b></p>
+     <p class="keys"><span id="keyhint" hidden>D F J K</span>데모 <span id="bestd">보통</span> 최고 기록 <b id="bestv">-</b></p>
     </div>
    </div>
   </section>
@@ -500,7 +513,7 @@ input[type=number]{user-select:text;-webkit-user-select:text;width:100%;min-heig
    <p class="optlbl">⭕ 원형 모드</p>
        <button class="mini wide autob" id="radbtn" aria-pressed="false" data-tip="원형 모드: 레인이 다 사라지고 노트가 4방향에서 가운데 원으로 날아옴. 켜면 곡 전체를 원형 모드로 플레이. 난이도랑 상관없이 켜고 끌 수 있고, 켜면 셔플·합체·중력 반전은 안 나옴">⭕ 원형 모드 (곡 전체) <b id="radv">꺼짐</b></button>
    <div id="sscustom">
-      <p class="optlbl">BPM <b id="bpmv"></b> <small>박자가 안 맞으면 바꿔봐</small></p>
+      <p class="optlbl">BPM <b id="bpmv"></b> <button class="ib" type="button" aria-label="설명" data-i="노트 박자가 노래랑 안 맞으면 절반·두 배로 바꾸거나 직접 고쳐봐">i</button></p>
       <div class="seg full" id="mul"><button data-v="0.5">절반</button><button data-v="1">자동</button><button data-v="2">두 배</button></div>
       <p class="info hide" id="manlbl" style="margin:-2px 0 6px">직접 고친 BPM 쓰는 중</p>
       <button class="mini wide" id="bpmedit">BPM 직접 고치기</button>
@@ -519,10 +532,9 @@ input[type=number]{user-select:text;-webkit-user-select:text;width:100%;min-heig
   <div class="pophead"><h2 id="uph">⤴️ 채보 공유</h2><button id="upclose" aria-label="채보 공유 닫기">✕</button></div>
   <div class="popbody">
       <p class="info" id="shinfo"></p>
-      <div class="drvbox" id="drvbox"><p class="optlbl">🔗 구글 드라이브 노래 링크 <small>(선택) 넣으면 받는 사람이 노래까지 한 번에 받아</small></p>
+      <div class="drvbox" id="drvbox"><p class="optlbl">🔗 구글 드라이브 노래 링크 <button class="ib" type="button" aria-label="설명" data-i="(선택) 넣으면 받는 사람이 노래까지 한 번에 받아. 드라이브에서 공유를 &quot;링크가 있는 모든 사용자&quot;로 바꾼 링크만 돼">i</button></p>
        <input id="drvlink" type="url" inputmode="url" placeholder="https://drive.google.com/file/d/..." aria-label="구글 드라이브 노래 링크">
-       <label class="drvok"><input type="checkbox" id="drvok"> 내가 만들었거나 공유해도 되는 곡이야</label>
-       <p class="info" style="margin:2px 0 0">드라이브에서 공유를 "링크가 있는 모든 사용자"로 바꾼 링크만 돼</p></div>
+       <label class="drvok"><input type="checkbox" id="drvok"> 내가 만들었거나 공유해도 되는 곡이야</label></div>
       <button class="mini wide" id="sharebtn">🌐 온라인에 채보 공유</button>
       <button class="mini wide" id="packbtn">💾 곡 파일로 저장 (친구한테 보내기)</button>
    <p class="info" id="upmsg"></p>
@@ -541,8 +553,7 @@ input[type=number]{user-select:text;-webkit-user-select:text;width:100%;min-heig
 
 <div id="shpop" class="pop hide" role="dialog" aria-modal="true" aria-labelledby="shh">
  <div class="popcard">
-  <div class="pophead"><h2 id="shh">🌐 공유 채보</h2><button id="shclose" aria-label="공유 채보 창 닫기">✕</button></div>
-  <p class="info" style="margin:0 0 8px">다른 사람이 올린 채보야. 🔗 표시가 있으면 노래까지 드라이브에서 한 번에 받아져. 없으면 같은 곡 파일이 내 목록에 있어야 받을 수 있어. 공유된 채보만 온라인 랭킹이 있어</p>
+  <div class="pophead"><h2 id="shh">🌐 공유 채보 <button class="ib" type="button" aria-label="설명" data-i="다른 사람이 올린 채보야. 🔗 표시가 있으면 노래까지 드라이브에서 한 번에 받아져. 없으면 같은 곡 파일이 내 목록에 있어야 받을 수 있어. 공유된 채보만 온라인 랭킹이 있어">i</button></h2><button id="shclose" aria-label="공유 채보 창 닫기">✕</button></div>
   <div class="popbody"><div id="shlist"></div><p class="info" id="shmsg" style="min-height:18px"></p></div>
  </div>
 </div>
@@ -553,13 +564,13 @@ input[type=number]{user-select:text;-webkit-user-select:text;width:100%;min-heig
   <div class="popbody">
    <div class="pfhead"><img id="pfimg" class="avatar lg" alt=""><div><b id="pfname" class="pname"></b><small id="pftitle"></small></div></div>
    <div class="pfbtns"><input type="file" id="pffile" class="vh" accept="image/*"><label class="mini" for="pffile">📷 프로필 사진</label><button class="mini" id="pfdel">사진 빼기</button></div>
-   <p class="optlbl">칭호 <small>업적 깨면 생겨 · 랭킹이랑 대결에서 이름 옆에 보여</small></p><div class="chips pfchips" id="pftitles"></div>
-   <p class="optlbl">이름 색 <small>업적으로 얻는 색</small></p><div class="chips pfchips" id="pfcolors"></div>
+   <p class="optlbl">칭호 <button class="ib" type="button" aria-label="설명" data-i="업적을 깨면 생겨. 고른 칭호는 랭킹이랑 실시간 대결에서 이름 옆에 보여">i</button></p><div class="chips pfchips" id="pftitles"></div>
+   <p class="optlbl">이름 색 <button class="ib" type="button" aria-label="설명" data-i="색 있는 업적을 깨면 그 색을 이름 색으로 쓸 수 있어">i</button></p><div class="chips pfchips" id="pfcolors"></div>
    <p class="optlbl">🏅 업적 <small id="achcount"></small></p><div id="achlist" class="achlist"></div>
-   <div class="olbox" style="margin:0;padding:0;border:0"><p class="optlbl">🌐 온라인 계정 <small>구글 로그인하면 내 기록이 랭킹에 올라감</small></p>
+   <div class="olbox" style="margin:0;padding:0;border:0"><p class="optlbl">🌐 온라인 계정 <button class="ib" type="button" aria-label="설명" data-i="구글 로그인하면 내 기록이 랭킹에 올라가. 랭킹엔 구글 이름 말고 여기서 정한 닉네임만 보여">i</button></p>
     <div id="olout"><button class="big" id="ollogin">구글로 로그인</button></div>
     <div id="olin" class="hide"><div class="pladd"><input id="olname" maxlength="20" placeholder="랭킹에 보일 닉네임" aria-label="랭킹에 보일 닉네임"><button class="mini" id="olsave">저장</button></div><button class="mini wide" id="ollogout">로그아웃</button></div>
-    <p class="info" id="olmsg" style="min-height:18px">랭킹엔 구글 이름 말고 여기서 정한 닉네임만 보여</p>
+    <p class="info" id="olmsg" style="min-height:18px"></p>
    </div>
   </div>
  </div>
@@ -567,9 +578,8 @@ input[type=number]{user-select:text;-webkit-user-select:text;width:100%;min-heig
 
 <div id="dypop" class="pop hide" role="dialog" aria-modal="true" aria-labelledby="dyh">
  <div class="popcard">
-  <div class="pophead"><h2 id="dyh">📅 데일리 챌린지</h2><button id="dyclose" aria-label="데일리 챌린지 닫기">✕</button></div>
+  <div class="pophead"><h2 id="dyh">📅 데일리 챌린지 <button class="ib" type="button" aria-label="설명" data-i="매일 곡이랑 난이도, 모디파이어가 새로 정해지고 그날 하루짜리 랭킹이 돌아가. 몇 번이든 도전할 수 있고 최고 기록만 올라가">i</button></h2><button id="dyclose" aria-label="데일리 챌린지 닫기">✕</button></div>
   <div class="popbody">
-   <p class="info" style="margin:0 0 6px">매일 곡이랑 난이도, 모디파이어가 새로 정해지고 그날 하루짜리 랭킹이 돌아가. 몇 번이든 도전할 수 있고 최고 기록만 올라가</p>
    <div class="dybox" id="dyinfo"></div>
    <button class="big" id="dygo">도전하기</button>
    <p class="info" id="dymsg" style="min-height:18px"></p>
@@ -580,10 +590,10 @@ input[type=number]{user-select:text;-webkit-user-select:text;width:100%;min-heig
 
 <div id="edpop" class="pop hide" role="dialog" aria-modal="true" aria-labelledby="edh">
  <div class="popcard edcard">
-  <div class="pophead"><h2 id="edh">✏️ 채보 에디터</h2><button id="edclose" aria-label="채보 에디터 닫기">✕</button></div>
+  <div class="pophead"><h2 id="edh">✏️ 채보 에디터 <button class="ib" type="button" aria-label="설명" data-i="노래를 틀어놓고 레인을 누르면 그 자리에 노트가 찍혀. 꾹 누르면 롱노트. 박자 단위에 맞춰 자동으로 맞춰지고, 느린 배속으로 찍어도 돼">i</button></h2><button id="edclose" aria-label="채보 에디터 닫기">✕</button></div>
   <div class="popbody">
-   <p class="info" style="margin:0 0 6px" id="edinfo">노래 틀어놓고 레인을 누르면 그 자리에 노트가 찍혀. 꾹 누르면 롱노트. PC는 D F J K</p>
-   <div class="seg full" id="eddif"><button data-v="easy">쉬움</button><button data-v="normal">보통</button><button data-v="mid">어려움</button><button data-v="hard">익스트림</button><button data-v="extreme">마스터</button><button data-v="master">그랜드마스터</button></div>
+   <p class="info" style="margin:0 0 6px" id="edinfo"></p>
+   <div class="seg full dseg" id="eddif"><button data-v="easy">쉬움</button><button data-v="normal">보통</button><button data-v="mid">어려움</button><button data-v="hard">익스트림</button><button data-v="extreme">마스터</button><button data-v="master">그랜드마스터</button></div>
    <canvas id="edcv" class="edcv" height="160"></canvas>
    <div class="edtime"><b id="edt">0:00</b><input type="range" id="edseek" min="0" max="1000" value="0" aria-label="곡 위치"><span id="edn">노트 0개</span></div>
    <div class="seg full" id="edq"><button data-v="4">1/4박</button><button data-v="2">1/2박</button><button data-v="1">1박</button></div>
@@ -609,9 +619,8 @@ input[type=number]{user-select:text;-webkit-user-select:text;width:100%;min-heig
 
 <div id="btpop" class="pop hide" role="dialog" aria-modal="true" aria-labelledby="bth">
  <div class="popcard">
-  <div class="pophead"><h2 id="bth">⚔️ 실시간 대결</h2><button id="btclose" aria-label="대결 창 닫기">✕</button></div>
+  <div class="pophead"><h2 id="bth">⚔️ 실시간 대결 <button class="ib" type="button" aria-label="설명" data-i="방장이 방을 만들고 코드를 알려주면 친구가 들어와. 방장이 시작을 누르면 다 같이 3초 뒤에 같은 노트로 시작하고, 치는 동안 서로 점수가 실시간으로 보여">i</button></h2><button id="btclose" aria-label="대결 창 닫기">✕</button></div>
   <div class="popbody">
-   <p class="info" style="margin:0 0 8px">방장이 방을 만들고 코드를 알려주면 친구가 들어와. 방장이 시작을 누르면 다 같이 3초 뒤에 같은 노트로 시작하고, 치는 동안 서로 점수가 실시간으로 보여</p>
    <div id="rbout">
     <div id="rbneed"><p class="info" style="margin:0 0 6px">실시간 대결은 구글 로그인해야 할 수 있어</p><button class="mini wide" id="rblogin">🔑 로그인하러 가기</button></div>
     <button class="big" id="rbmake">방 만들기 (지금 곡·난이도·모디파이어로)</button>
@@ -622,11 +631,11 @@ input[type=number]{user-select:text;-webkit-user-select:text;width:100%;min-heig
     <p class="info" id="rbinfo"></p>
     <div id="rbpl"></div>
     <div class="rbset" id="rbset">
-     <p class="optlbl">방 설정 <small id="rbsetwho">방장이 바꾸면 다 같이 바뀌어</small></p>
+     <p class="optlbl">방 설정 <small id="rbsetwho"></small></p>
      <p class="info" id="rbsum"></p>
      <div id="rbctl">
       <select id="rbsong" aria-label="대결 곡"></select>
-      <div class="seg full" id="rbdif"><button data-v="easy">쉬움</button><button data-v="normal">보통</button><button data-v="mid">어려움</button><button data-v="hard">익스트림</button><button data-v="extreme">마스터</button><button data-v="master">그랜드마스터</button></div>
+      <div class="seg full dseg" id="rbdif"><button data-v="easy">쉬움</button><button data-v="normal">보통</button><button data-v="mid">어려움</button><button data-v="hard">익스트림</button><button data-v="extreme">마스터</button><button data-v="master">그랜드마스터</button></div>
       <div class="chips" id="rbmod"><button data-k="hold">롱노트</button><button data-k="shuffle">셔플</button><button data-k="echo">메아리</button><button data-k="flip">중력 반전</button><button data-k="merge">합체</button><button data-k="bounce">플릭</button><button data-k="radial">원형</button></div>
      </div>
     </div>
@@ -641,8 +650,7 @@ input[type=number]{user-select:text;-webkit-user-select:text;width:100%;min-heig
 
 <div id="bpmpop" class="pop hide" role="dialog" aria-modal="true" aria-labelledby="bpmh">
  <div class="popcard">
-  <div class="pophead"><h2 id="bpmh">BPM 직접 고치기</h2><button id="bpmclose" aria-label="BPM 고치기 닫기">✕</button></div>
-  <p class="info" style="margin:0 0 8px">첫 줄 시작 = 마디 첫 박(쿵)이 나오는 시각(초). 곡 중간에 빨라지거나 느려지는 곳은 구간을 추가해. ▶ 누르면 그 구간을 딸깍 소리랑 같이 8초 들려줘서 맞는지 확인할 수 있음</p>
+  <div class="pophead"><h2 id="bpmh">BPM 직접 고치기 <button class="ib" type="button" aria-label="설명" data-i="첫 줄 시작 = 마디 첫 박(쿵)이 나오는 시각(초). 곡 중간에 빨라지거나 느려지는 곳은 구간을 추가해. ▶ 누르면 그 구간을 딸깍 소리랑 같이 8초 들려줘서 맞는지 확인할 수 있음">i</button></h2><button id="bpmclose" aria-label="BPM 고치기 닫기">✕</button></div>
   <div class="popbody"><div id="bprows"></div><button class="ghost" id="bpadd">+ 구간 추가</button><p class="info" id="bpmsg" style="min-height:20px;margin-top:8px"></p></div>
   <div class="bpbtns"><button class="ghost" id="bpauto">자동으로 되돌리기</button><button class="big" id="bpok">이 박자로 채보 만들기</button></div>
  </div>
@@ -650,8 +658,7 @@ input[type=number]{user-select:text;-webkit-user-select:text;width:100%;min-heig
 
 <div id="secpop" class="pop hide" role="dialog" aria-modal="true" aria-labelledby="sech">
  <div class="popcard">
-  <div class="pophead"><h2 id="sech">구간 찍기</h2><button id="secclose" aria-label="구간 찍기 닫기">✕</button></div>
-  <p class="info" style="margin:0 0 8px">노래 틀어놓고 원하는 순간에 버튼 누르면 그 시각이 찍혀. 클라이맥스는 레인 합체가 들어가고 노트가 조금 많아짐. 쉬는 구간은 노트가 확 줄어듦. BPM 바뀜은 그 시각부터 새 BPM. 셔플·메아리·중력 반전을 찍으면 그 종류는 자동 위치 대신 찍은 자리에 나와 (합체는 클라이맥스 자리)</p>
+  <div class="pophead"><h2 id="sech">구간 찍기 <button class="ib" type="button" aria-label="설명" data-i="노래 틀어놓고 원하는 순간에 버튼 누르면 그 시각이 찍혀. 클라이맥스는 레인 합체가 들어가고 노트가 조금 많아짐. 쉬는 구간은 노트가 확 줄어듦. BPM 바뀜은 그 시각부터 새 BPM. 셔플·메아리·중력 반전을 찍으면 그 종류는 자동 위치 대신 찍은 자리에 나와 (합체는 클라이맥스 자리)">i</button></h2><button id="secclose" aria-label="구간 찍기 닫기">✕</button></div>
   <div class="popbody">
    <div class="secplay"><button id="secplay" aria-label="재생">▶</button><input type="range" id="secseek" min="0" max="100" step="0.1" value="0" aria-label="재생 위치"><b id="sectime">0:00.0</b></div>
    <div class="sectl" id="sectl" aria-hidden="true"></div>
@@ -665,10 +672,9 @@ input[type=number]{user-select:text;-webkit-user-select:text;width:100%;min-heig
 
 <div id="decopop" class="pop hide" role="dialog" aria-modal="true" aria-labelledby="decoh">
  <div class="popcard">
-  <div class="pophead"><h2 id="decoh">꾸미기</h2><button id="decoclose" aria-label="꾸미기 닫기">✕</button></div>
-  <p class="info" style="margin:0 0 10px">뒤에 보이는 화면에 바로 적용돼</p>
+  <div class="pophead"><h2 id="decoh">꾸미기 <button class="ib" type="button" aria-label="설명" data-i="바꾸면 뒤에 보이는 화면에 바로 적용돼. 사진·소리는 이 기기에만 저장돼">i</button></h2><button id="decoclose" aria-label="꾸미기 닫기">✕</button></div>
   <div class="popbody">
-   <p class="optlbl" style="margin:6px 0">저장 슬롯 <small>(지금 꾸민 걸 통째로 저장, 사진 포함)</small></p>
+   <p class="optlbl" style="margin:6px 0">저장 슬롯 <button class="ib" type="button" aria-label="설명" data-i="지금 꾸민 걸 사진까지 통째로 저장해">i</button></p>
    <div class="slots" id="slots"></div>
    <p class="info" id="slotinfo" style="min-height:18px"></p>
    <div class="row"><span>노트 색</span><div class="seg wrap" id="pal"><button data-v="base">기본</button><button data-v="neon">네온</button><button data-v="pastel">파스텔</button><button data-v="mono">흰색</button></div></div>
@@ -681,7 +687,7 @@ input[type=number]{user-select:text;-webkit-user-select:text;width:100%;min-heig
    <div class="row" id="bgcrow"><span><small>배경 색</small></span><input type="color" id="bgc" aria-label="배경 색" style="width:44px;height:40px;border:none;border-radius:10px;padding:0;background:none"></div>
    <div class="row" id="bgprow"><span><small id="bgpinfo">사진은 이 기기에만 저장돼</small></span><input type="file" id="bgfile" accept="image/*" hidden><label class="filebtn small" for="bgfile">사진 고르기</label></div>
    <div class="row" id="bgdrow"><label for="bgd">배경 어둡게 <b id="bgdv">40</b>%</label><input type="range" id="bgd" min="0" max="85" step="5" value="40"></div>
-   <div class="row"><label for="jl">판정선 높이 <b id="jlv">84</b>%<br><small>중력 반전 때는 위아래 반대로</small></label><input type="range" id="jl" min="50" max="95" step="1" value="84"></div>
+   <div class="row"><label for="jl">판정선 높이 <b id="jlv">84</b>% <button class="ib" type="button" aria-label="설명" data-i="중력 반전 때는 위아래가 반대로 적용돼">i</button></label><input type="range" id="jl" min="50" max="95" step="1" value="84"></div>
     </div>
   <button class="big" id="decodone">다 했어</button>
  </div>
@@ -735,6 +741,7 @@ input[type=number]{user-select:text;-webkit-user-select:text;width:100%;min-heig
  </div>
 </div>
 
+<div id="ibox" class="hide" role="tooltip"></div>
 <script>
 {
 /* ===== 차트 데이터 (엔진이랑 분리) =====
@@ -1808,6 +1815,7 @@ function finish(){
 /* ===== 입력 ===== */
 addEventListener('keydown',e=>{
  if(ED.on){if(e.code==='Escape'){closeEd();return}if(e.code in KEYMAP&&document.activeElement.tagName!=='INPUT'){e.preventDefault();if(!e.repeat)edDown(KEYMAP[e.code])}return}
+ if(e.code==='Escape'&&typeof ibFor!=='undefined'&&ibFor){ibClose();return}
  if(!$('dypop').classList.contains('hide')){if(e.code==='Escape')closeDy();return}
  if(state==='cal'){if(!e.repeat&&e.code!=='Escape'){e.preventDefault();calTap()}else if(e.code==='Escape')endCal();return}
  if(kWait>=0){e.preventDefault();if(e.code==='Escape'){kWait=-1;$('keymsg').textContent='';paintSettings();return}
@@ -3009,7 +3017,7 @@ async function openDy(){
  $('dymsg').textContent='';$('dypop').classList.remove('hide');setTimeout(()=>$('dyclose').focus(),50);$('dyinfo').textContent='오늘의 챌린지 고르는 중';
  const c=await dailyCfg();DAILY.cfg=c;const ds=`${c.key.slice(4,6)}/${c.key.slice(6,8)}`;
  const mods=Object.keys(MODN).filter(k=>c.o[k]&&!(c.R&&['shuffle','merge','flip'].includes(k))).map(k=>MODN[k]).concat(c.R?['원형 모드']:[]);
- $('dyinfo').innerHTML=`📅 <b>${ds}</b> 오늘의 챌린지<br>🎵 곡: <b>${escH(c.song.title)}</b><br>🎚️ 난이도: <b>${DN[c.diff]}</b><br>🧩 모디파이어: <b>${mods.join(', ')||'없음'}</b>${ACH.days.includes(c.key)?'<br>✅ 오늘 도전 완료 · 더 해서 기록 올려봐':''}`;
+ $('dyinfo').innerHTML=`📅 <b>${ds}</b> 오늘의 챌린지<br>🎵 곡: <b>${escH(c.song.title)}</b><br>🎚️ 난이도: <b>${dTag(c.diff)}</b><br>🧩 모디파이어: <b>${mods.join(', ')||'없음'}</b>${ACH.days.includes(c.key)?'<br>✅ 오늘 도전 완료 · 더 해서 기록 올려봐':''}`;
  const L=$('dyrank');L.innerHTML='<p class="info">랭킹 불러오는 중</p>';
  try{await fbLoad();const rs=await olTop('daily'+c.key,10);L.innerHTML=olRows(rs);loadProfiles(rs.map(x=>x.uid),L)}catch(e){L.innerHTML='<p class="info">온라인 랭킹은 GitHub 페이지 버전에서 로그인하면 보여</p>'}
 }
@@ -3037,7 +3045,7 @@ function openEd(){
  const r=my.charts&&my.charts[rawKey(my)];if(!r){$('anal').textContent='자동 채보가 먼저 만들어져야 해. 잠깐만!';return}
  if(!ac)initAudio();ED.raw=r;ED.notes=r.ed?r.notes.map(n=>({...n})):[];ED.pos=0;ED.on=true;ED.down={};
  for(const b of $('eddif').children)b.classList.toggle('on',b.dataset.v===my.diff);
- $('edinfo').textContent=`"${my.name}" · ${DN[my.diff]} 채보를 직접 만들어. 레인을 누르면 그 자리에 노트가 찍히고, 꾹 누르면 롱노트. PC는 ${KEYS.join(' ')}`;[...$('edpads').children].forEach((b,i)=>b.textContent=KEYS[i]);
+ $('edinfo').textContent=`"${my.name}" · ${DN[my.diff]} 채보 · PC는 ${KEYS.join(' ')}`;[...$('edpads').children].forEach((b,i)=>b.textContent=KEYS[i]);
  $('edpop').classList.remove('hide');$('menu').classList.add('hide');state='edit';edPaint();setTimeout(()=>$('edclose').focus(),50);edLoop();
 }
 function edStop(){if(ED.src){ED.pos=edNow();try{ED.src.stop()}catch(e){}ED.src.disconnect();ED.src=null}$('edplay').classList.remove('on');$('edplay').textContent='▶ 재생하면서 찍기'}
@@ -3113,8 +3121,34 @@ $('eddif').addEventListener('click',async e=>{
  await refreshMine();const r=my.charts&&my.charts[rawKey(my)];if(!r){$('edmsg').textContent='채보 만드는 중이야. 잠깐 있다가 다시 눌러줘';return}
  ED.raw=r;ED.notes=r.ed?r.notes.map(n=>({...n})):[];ED.pos=0;$('edmsg').textContent='';
  for(const x of $('eddif').children)x.classList.toggle('on',x.dataset.v===v);
- $('edinfo').textContent=`"${my.name}" · ${DN[my.diff]} 채보를 직접 만들어. 레인을 누르면 그 자리에 노트가 찍히고, 꾹 누르면 롱노트. PC는 ${KEYS.join(' ')}`;edPaint();
+ $('edinfo').textContent=`"${my.name}" · ${DN[my.diff]} 채보 · PC는 ${KEYS.join(' ')}`;edPaint();
 });
+
+// ⓘ 정보 아이콘: 누르면 설명 말풍선
+const ibox=$('ibox');
+let ibFor=null;
+function ibClose(){if(!ibFor)return;ibox.classList.add('hide');ibFor.classList.remove('on');ibFor=null}
+try{document.addEventListener('click',e=>{
+ const b=e.target.closest&&e.target.closest('.ib');
+ if(!b){if(ibFor&&!ibox.contains(e.target))ibClose();return}
+ e.preventDefault();e.stopPropagation();if(ibFor===b){ibClose();return}ibClose();
+ ibox.textContent=b.dataset.i;ibox.classList.remove('hide');ibFor=b;b.classList.add('on');
+ const r=b.getBoundingClientRect(),w=ibox.offsetWidth,h=ibox.offsetHeight;
+ let x=Math.min(Math.max(10,r.left+r.width/2-w/2),innerWidth-w-10),y=r.bottom+8;if(y+h>innerHeight-10)y=Math.max(10,r.top-h-8);
+ ibox.style.left=x+'px';ibox.style.top=y+'px';
+},true);addEventListener('scroll',ibClose,true);addEventListener('resize',ibClose)}catch(e){}
+// 난이도 색·아이콘 (직접 그린 SVG)
+const DCOL={easy:'#7dffb0',normal:'#5ff0ff',mid:'#ffe14d',hard:'#ff8a1f',extreme:'#ff5fa8',master:'#b49bff'};
+const DSVG={
+ easy:'<circle cx="12" cy="12" r="6.5" fill="currentColor"/>',
+ normal:'<path d="M12 3l8 9-8 9-8-9z" fill="currentColor"/>',
+ mid:'<path d="M12 3.5l9 16H3z" fill="currentColor"/>',
+ hard:'<path d="M12 2c1 4.5 6 6.5 6 12a6 6 0 0 1-12 0c0-3 1.6-4.6 3-6 .2 2 1 3 2.2 3.4C10.6 8 11 5 12 2z" fill="currentColor"/>',
+ extreme:'<path d="M13.5 2L5 13.5h6L9.5 22 19 9.5h-6z" fill="currentColor"/>',
+ master:'<path d="M3 8l4.5 4L12 4l4.5 8L21 8l-2 11H5z" fill="currentColor"/><circle cx="12" cy="3.6" r="1.6" fill="currentColor"/>'};
+const dIcon=d=>`<i class="dic" aria-hidden="true"><svg viewBox="0 0 24 24">${DSVG[d]||''}</svg></i>`;
+const dTag=d=>`<span class="dtag" style="--dc:${DCOL[d]||'#fff'}">${dIcon(d)}${DN[d]||''}</span>`;
+try{for(const b of document.querySelectorAll('.dseg button[data-v]'))if(!b.querySelector('.dic'))b.insertAdjacentHTML('afterbegin',dIcon(b.dataset.v))}catch(e){}
 
 function boot(d){
  try{const s=JSON.parse(localStorage.getItem('nj4k')||'{}');if(s.speed in SPEEDS)speed=s.speed;if(typeof s.off==='number')off=s.off;if(s.bestD&&typeof s.bestD==='object')bestD=s.bestD;else if(typeof s.best==='number'&&s.best>0)bestD={hard:s.best};if(s.rankD&&typeof s.rankD==='object')rankD=s.rankD;if(s.sync&&s.sync.v&&(s.sync.p==='spk'||s.sync.p==='bt'))SYNC={p:s.sync.p,v:{spk:s.sync.v.spk??0,bt:s.sync.v.bt??null}};if(s.pr){if([.5,.75,1].includes(s.pr.r))PR.r=s.pr.r;PR.loop=s.pr.loop!==false}if(s.diff in DIFF)diff=s.diff;AUTO=s.auto===true;RADIAL=s.radial===true;if(Array.isArray(s.keys)&&s.keys.length===4&&new Set(s.keys).size===4&&s.keys.every(k=>typeof k==='string'))setKeys(s.keys);if(s.opt&&s.opt.sk)OPT={...OPT,...s.opt,sk:{...OPT.sk,...s.opt.sk}};if(s.look)LOOK={...LOOK,...s.look};COL=LOOK.col.slice()}catch(e){}

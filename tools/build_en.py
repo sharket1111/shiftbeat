@@ -25,11 +25,11 @@ T = [
 ('<p class="sub">4키 리듬게임인데 판이 가만히 안 있음</p>', '<p class="sub">A 4-key rhythm game where the board won\'t sit still</p>'),
 
 ('aria-label="설정"', 'aria-label="Settings"'),
-('음악이나 영상 파일 고르면 박자 분석해서 채보 자동 생성', 'Pick a music or video file and the beat is analyzed to build a chart'),
-('BPM이 중간에 바뀌는 곡도 따라감. 파일은 이 기기에서만 재생되고 어디에도 안 올라감. ★ 누르면 목록에 고정', 'Follows songs that change BPM midway. Files play only on this device and are never uploaded. Tap ★ to pin a song'),
 
-('게임이 실시간으로 합성하는 곡. 끝부분에 BPM이 120에서 140으로 빨라짐', 'A song the game synthesizes live. Near the end the BPM speeds up from 120 to 140'),
-('<small>박자가 안 맞으면 바꿔봐</small>', '<small>change it if the beat feels off</small>'),
+
+
+
+
 ('<button data-v="0.5">절반</button><button data-v="1">자동</button><button data-v="2">두 배</button>', '<button data-v="0.5">Half</button><button data-v="1">Auto</button><button data-v="2">Double</button>'),
 ('직접 고친 BPM 쓰는 중', 'Using your edited BPM'),
 
@@ -50,24 +50,24 @@ T = [
 ('좌우 반전: D 노트가 K로, F 노트가 J로 내려오는 식으로 좌우가 뒤집힘">좌우 반전', 'Mirror: notes flip left to right, so D notes come down on K and F notes on J">Mirror'),
 ('양쪽 교체: 왼쪽 두 줄이랑 오른쪽 두 줄이 통째로 자리 바꿈">양쪽 교체', 'Side swap: the left two and right two lanes trade places">Side swap'),
 ('랜덤: 아무렇게나 섞임">랜덤', 'Random: any order">Random'),
-('PC는 마우스 올리면, 폰은 꾹 누르면 설명이 나옴', 'Hover on PC or long-press on a phone to see what each one does'),
+
 ('<p class="optlbl">노트 속도</p>', '<p class="optlbl">Note speed</p>'),
 ('<button data-v="slow">느림</button><button data-v="mid">보통</button><button data-v="fast">빠름</button>', '<button data-v="slow">Slow</button><button data-v="mid">Normal</button><button data-v="fast">Fast</button>'),
-('<label for="off">싱크 <b id="offv">0</b>ms<br><small>늦게 오면 −쪽</small></label>', '<label for="off">Sync <b id="offv">0</b>ms<br><small>notes late? go −</small></label>'),
+
 
 ('🎨 꾸미기', '🎨 Customize'),
 ('<button class="big" id="go">시작</button>', '<button class="big" id="go">Start</button>'),
-('PC: <span id="keyhint">D F J K</span> · 폰: 레인 터치 · Esc 일시정지<br>데모 <span id="bestd">보통</span> 최고 기록 <b id="bestv">-</b>', 'PC: <span id="keyhint">D F J K</span> · Phone: tap lanes · Esc pauses<br>Demo <span id="bestd">Normal</span> best <b id="bestv">-</b>'),
-('<h2 id="bpmh">BPM 직접 고치기</h2>', '<h2 id="bpmh">Edit BPM</h2>'),
+
+
 ('aria-label="BPM 고치기 닫기"', 'aria-label="Close BPM editor"'),
 ('첫 줄 시작 = 마디 첫 박(쿵)이 나오는 시각(초). 곡 중간에 빨라지거나 느려지는 곳은 구간을 추가해. ▶ 누르면 그 구간을 딸깍 소리랑 같이 8초 들려줘서 맞는지 확인할 수 있음', 'First row start = the time (seconds) of the first downbeat of a bar. Add a section where the song speeds up or slows down. ▶ plays 8 seconds of that section with clicks so you can check it'),
 ('+ 구간 추가', '+ Add section'),
 ('자동으로 되돌리기', 'Back to auto'),
 ('이 박자로 채보 만들기', 'Make chart with this beat'),
-('<h2 id="decoh">꾸미기</h2>', '<h2 id="decoh">Customize</h2>'),
+
 ('aria-label="꾸미기 닫기"', 'aria-label="Close customize"'),
 ('뒤에 보이는 화면에 바로 적용돼', 'Changes show up on the screen behind right away'),
-('<p class="optlbl" style="margin:6px 0">저장 슬롯 <small>(지금 꾸민 걸 통째로 저장, 사진 포함)</small></p>', '<p class="optlbl" style="margin:6px 0">Save slots <small>(saves your whole look, photos included)</small></p>'),
+
 ('<span>노트 색</span>', '<span>Note colors</span>'),
 ('<button data-v="base">기본</button><button data-v="neon">네온</button><button data-v="pastel">파스텔</button><button data-v="mono">흰색</button>', '<button data-v="base">Default</button><button data-v="neon">Neon</button><button data-v="pastel">Pastel</button><button data-v="mono">White</button>'),
 ('<small>레인별 직접 고르기</small>', '<small>Pick per lane</small>'),
@@ -85,7 +85,7 @@ T = [
 ('<small id="bgpinfo">사진은 이 기기에만 저장돼</small>', '<small id="bgpinfo">Photos are saved on this device only</small>'),
 ('>사진 고르기<', '>Choose photo<'),
 ('<label for="bgd">배경 어둡게 <b id="bgdv">40</b>%</label>', '<label for="bgd">Darken background <b id="bgdv">40</b>%</label>'),
-('<label for="jl">판정선 높이 <b id="jlv">84</b>%<br><small>중력 반전 때는 위아래 반대로</small></label>', '<label for="jl">Judgment line height <b id="jlv">84</b>%<br><small>flipped during gravity flip</small></label>'),
+
 ('<button class="big" id="decodone">다 했어</button>', '<button class="big" id="decodone">Done</button>'),
 
 ('딸깍 소리에 맞춰서 화면 아무 데나 탭하거나 아무 키나 눌러. 처음 4번은 박자 익히기, 그다음 8번 치면 끝', 'Tap anywhere or press any key on each click. The first 4 are warm-up, then 8 more and you\'re done'),
@@ -260,7 +260,7 @@ T = [
 ('// 직접 찍은 클라이맥스 → 그 자리에 레인 합체 (없으면 제일 센 구간을 찾아서)', '// climax you marked -> lane merge there (otherwise the loudest section)'),
 ('<button class="mini wide" id="secedit">🎧 노래 들으면서 구간 찍기</button>', '<button class="mini wide" id="secedit">🎧 Mark sections while listening</button>'),
 ('>🎬 이 곡 배경 영상 넣기</label><button class="mini hide" id="vidoff">영상 빼기</button>', '>🎬 Add background video</label><button class="mini hide" id="vidoff">Remove video</button>'),
-('<h2 id="sech">구간 찍기</h2>', '<h2 id="sech">Mark sections</h2>'),
+
 ('aria-label="구간 찍기 닫기"', 'aria-label="Close section marking"'),
 ('노래 틀어놓고 원하는 순간에 버튼 누르면 그 시각이 찍혀. 클라이맥스는 레인 합체가 들어가고 노트가 조금 많아짐. 쉬는 구간은 노트가 확 줄어듦. BPM 바뀜은 그 시각부터 새 BPM. 셔플·메아리·중력 반전을 찍으면 그 종류는 자동 위치 대신 찍은 자리에 나와 (합체는 클라이맥스 자리)', 'Play the song and press a button at the moment you want. A climax gets a lane merge and a few more notes. A rest section gets far fewer notes. A BPM change uses the new BPM from that moment. Marking shuffle, echo or gravity flip puts that gimmick where you marked it instead of the automatic spot (the merge goes at the climax)'),
 ('aria-label="재생"', 'aria-label="Play"'),('aria-label="재생 위치"', 'aria-label="Playback position"'),
@@ -308,7 +308,7 @@ T = [
 ("// 노트는 '칠 때'의 레인 모양으로 내려옴: 합체 중이라도 분리된 뒤에 칠 노트는 4레인 자리·크기로,", "// notes fall in the lane layout of the moment you hit them: during a merge, notes hit after the split already look like 4-lane notes,"),
 ('// 레인 순서가 바뀌어도 내려오던 노트는 자리 그대로 (칠 때의 순서 기준)', '// and falling notes keep their place when the lane order changes (they use the order at hit time)'),
 ('// 칠 때의 최종 배치(애니메이션 중간값 말고)를 써서 노트가 레인 사이에 걸치지 않게', '// use the final layout at hit time (not a mid-animation value) so notes never sit between lanes'),
-('<p class="optlbl" style="margin-top:12px">⌨️ PC 키 설정 <small>(버튼 누르고 쓸 키를 누르기)</small></p>', '<p class="optlbl" style="margin-top:12px">⌨️ PC keys <small>(tap a button, then press the key to use)</small></p>'),
+
 ('<button class="kreset" id="kreset">기본값</button>', '<button class="kreset" id="kreset">Default</button>'),
 ('원형 모드: 레인이 다 사라지고 노트가 4방향에서 가운데 원으로 날아옴. 켜면 곡 전체를 원형 모드로 플레이. 난이도랑 상관없이 켜고 끌 수 있고, 켜면 셔플·합체·중력 반전은 안 나옴">⭕ 원형 모드 (곡 전체) <b id="radv">꺼짐</b>', 'Radial mode: the lanes vanish and notes fly from 4 directions into a center circle. On plays the whole song in radial mode, at any difficulty. Shuffle, merge and gravity flip are left out while it is on">⭕ Radial mode (whole song) <b id="radv">off</b>'),
 ("$('radv').textContent=RADIAL?'켜짐':'꺼짐';", "$('radv').textContent=RADIAL?'on':'off';"),
@@ -326,7 +326,7 @@ T = [
 ("  setKeys(nk);$('keymsg').textContent=(kWait===4?'플릭 키':`${kWait+1}번 레인`)+` = ${kLabel(e.code)}`+(j>=0&&j!==kWait?` (원래 그 키 쓰던 레인이랑 바꿨어)`:'');", "  setKeys(nk);$('keymsg').textContent=(kWait===4?'Flick key':`Lane ${kWait+1}`)+` = ${kLabel(e.code)}`+(j>=0&&j!==kWait?` (swapped with the one that used that key)`:'');"),
 ("$('keymsg').textContent='D F J K, 플릭은 스페이스로 돌려놨어';", "$('keymsg').textContent='Back to D F J K, with Space for flick';"),
 (" kWait=+b.dataset.i;$('keymsg').textContent=(kWait===4?'플릭 키로':`${kWait+1}번 레인에`)+` 쓸 키를 눌러 (Esc는 취소)`;", " kWait=+b.dataset.i;$('keymsg').textContent=`Press the key for `+(kWait===4?'flick':`lane ${kWait+1}`)+` (Esc cancels)`;"),
-('음악이나 영상 파일 고르면 박자 분석해서 채보 자동 생성. 친구가 보낸 곡 파일(.shiftbeat.zip)도 여기로 넣으면 됨', 'Pick a music or video file and the beat is analyzed to build a chart. A song file (.shiftbeat.zip) from a friend goes in here too'),
+
 
 
 ('💾 곡 파일로 저장 (친구한테 보내기)', '💾 Save as song file (send to a friend)'),
@@ -421,7 +421,7 @@ T = [
 ('<h2 id="rkh">🏆 온라인 랭킹</h2>', '<h2 id="rkh">🏆 Online ranking</h2>'),
 ('aria-label="랭킹 창 닫기"', 'aria-label="Close ranking"'),
 
-('🌐 온라인 계정 <small>구글 로그인하면 내 기록이 랭킹에 올라감</small>', '🌐 Online account <small>sign in with Google and your records go on the ranking</small>'),
+
 ('<button class="big" id="ollogin">구글로 로그인</button>', '<button class="big" id="ollogin">Sign in with Google</button>'),
 ('placeholder="랭킹에 보일 닉네임" aria-label="랭킹에 보일 닉네임"', 'placeholder="Nickname shown on the ranking" aria-label="Nickname shown on the ranking"'),
 ('<button class="mini" id="olsave">저장</button>', '<button class="mini" id="olsave">Save</button>'),
@@ -451,7 +451,7 @@ T = [
 
 
 ('랭킹에 기록을 올리려면 첫 화면 오른쪽 위 🔑 로그인 버튼으로 구글 로그인해줘', 'To put your records on the ranking, sign in with Google using the 🔑 Sign in button at the top right of the home screen'),
-('<h2 id="bth">⚔️ 실시간 대결</h2>', '<h2 id="bth">⚔️ Live battle</h2>'),
+
 ('방장이 방을 만들고 코드를 알려주면 친구가 들어와. 방장이 시작을 누르면 다 같이 3초 뒤에 같은 노트로 시작하고, 치는 동안 서로 점수가 실시간으로 보여', "The host makes a room and shares the code so friends can join. When the host presses Start, everyone starts the same notes 3 seconds later and sees each other's scores live"),
 ('실시간 대결은 구글 로그인해야 할 수 있어', 'Live battles need a Google sign-in'),
 ('🔑 로그인하러 가기', '🔑 Go sign in'),
@@ -499,7 +499,7 @@ T = [
 ('<button class="mini wide" id="shbtn">🌐 공유 채보 둘러보기</button>', '<button class="mini wide" id="shbtn">🌐 Browse shared charts</button>'),
 ("b.textContent=own?'🌐 공유한 채보 업데이트':'🌐 온라인에 채보 공유'", "b.textContent=own?'🌐 Update my shared chart':'🌐 Share this chart online'"),
 ('<button class="mini wide" id="sharebtn">🌐 온라인에 채보 공유</button>', '<button class="mini wide" id="sharebtn">🌐 Share this chart online</button>'),
-('<h2 id="shh">🌐 공유 채보</h2><button id="shclose" aria-label="공유 채보 창 닫기">', '<h2 id="shh">🌐 Shared charts</h2><button id="shclose" aria-label="Close shared charts">'),
+
 
 ("// 랭킹은 데모 곡이랑 공유된 채보만. 개인 채보는 '' (랭킹 없음)", "// rankings only for the demo song and shared charts; personal charts get '' (no ranking)"),
 ("'<small>🏆 개인 채보라 온라인 랭킹은 없어. 🌐 온라인에 채보 공유를 하면 랭킹이 생겨</small>'", "'<small>🏆 Personal charts have no online ranking. Use 🌐 Share this chart online to get one</small>'"),
@@ -526,7 +526,7 @@ T = [
 ("m.textContent='공유를 지웠어'", "m.textContent='Deleted the shared chart'"),
 ("m.textContent='못 지웠어. 다시 해봐'", "m.textContent='Could not delete it. Try again'"),
 
-('<p class="optlbl">모디파이어 <small id="gmhint">(눌러서 켜기/끄기)</small><small id="gmmul" class="gmmul"></small></p>', '<p class="optlbl">Modifiers <small id="gmhint">(tap to turn on/off)</small><small id="gmmul" class="gmmul"></small></p>'),
+
 ('/* 모디파이어는 어느 난이도에서나 켜고 끌 수 있음 (익스트림·마스터는 고를 때 전부 켜진 채로 시작). 켤수록 점수 배율이 붙음 */', '/* Modifiers can be toggled at any difficulty (Extreme and Master start with all of them on). Each one adds to the score multiplier */'),
 ("$('gmmul').textContent=' · 점수 ×'+mulNow().toFixed(2);", "$('gmmul').textContent=' · score ×'+mulNow().toFixed(2);"),
 ("$('anal').textContent=`${DN[v]}는 모디파이어가 전부 켜진 채로 시작해. 끄면 점수 배율이 내려가`", "$('anal').textContent=`${DN[v]} starts with every modifier on. Turning some off lowers the score multiplier`"),
@@ -598,10 +598,10 @@ T = [
 ("st.textContent=did?'🌐 온라인에 공유했어! 드라이브 노래도 같이 걸어놨어. 친구는 🌐 공유 채보에서 받기만 누르면 돼':'🌐 온라인에 공유했어! 이제 이 채보로 랭킹이 생겨. 같은 곡 파일 있는 친구는 🌐 공유 채보에서 받으면 돼'", "st.textContent=did?'🌐 Shared online with the Drive song! Friends just press Get in 🌐 Browse shared charts':'🌐 Shared online! This chart now has a ranking. Friends with the same song file can get it from 🌐 Browse shared charts'"),
 ("${have?'✓ 내 목록에 있음':d.drive?'🔗 드라이브에서 노래까지 받기':near?'비슷한 곡 있음':'곡 파일 필요'}", "${have?'✓ in your list':d.drive?'🔗 song comes from Google Drive':near?'similar song in your list':'song file needed'}"),
 ('m.innerHTML=`"${escH(d.title)}" 곡 파일이 내 목록에 없어. 같은 노래 파일을 + 곡 추가로 넣고 다시 받아줘`', 'm.innerHTML=`"${escH(d.title)}" is not in your list. Add the same song file with + Add song, then get it again`'),
-('<p class="optlbl">🔗 구글 드라이브 노래 링크 <small>(선택) 넣으면 받는 사람이 노래까지 한 번에 받아</small></p>', '<p class="optlbl">🔗 Google Drive song link <small>(optional) friends get the song too, in one go</small></p>'),
+
 ('aria-label="구글 드라이브 노래 링크"', 'aria-label="Google Drive song link"'),
 ('<input type="checkbox" id="drvok"> 내가 만들었거나 공유해도 되는 곡이야</label>', '<input type="checkbox" id="drvok"> I made this song or I\'m allowed to share it</label>'),
-('<p class="info" style="margin:2px 0 0">드라이브에서 공유를 "링크가 있는 모든 사용자"로 바꾼 링크만 돼</p>', '<p class="info" style="margin:2px 0 0">Only works if Drive sharing is set to "Anyone with the link"</p>'),
+
 ('/* 구글 드라이브 노래: 공유할 때 링크의 파일 ID만 저장, 받을 때 Drive API 키로 공개 파일을 받아옴 */', '/* Google Drive songs: sharing stores only the file ID from the link; getting downloads the public file with a Drive API key */'),
 ('// 구글 클라우드에서 만든 API 키 (Drive API 전용 + sharket1111.github.io에서만 쓰게 제한)', '// API key from Google Cloud (Drive API only, limited to sharket1111.github.io)'),
 ('st.textContent=\'드라이브 링크를 못 알아봤어. 드라이브에서 "링크 복사"한 주소를 그대로 붙여넣어줘\'', 'st.textContent=\'That Drive link didn\\\'t work. Paste the address from "Copy link" in Drive as is\''),
@@ -627,7 +627,7 @@ T = [
 ('// 레인 정하기: 2박 전에 친 노트의 메아리가 떨어지는 레인은 피하고, 바로 앞 노트랑 다른 레인 (어려움까진 좌우 번갈아)', '// pick lanes: avoid the lane where the echo of the note 2 beats earlier lands, differ from the previous note (alternate sides up to Hard)'),
 
 ('플릭 노트: 겹꺾쇠 붙은 노트는 친 다음 바로 꺾쇠 방향으로 쓸어올려야 판정이 들어감. 폰은 친 손가락 그대로 쓸기, PC는 레인 키 + 플릭 키(기본 스페이스), 아니면 같은 레인 키를 빠르게 한 번 더. 0.3초 안에 안 하면 MISS', 'Flick notes: after hitting a note with a double chevron, swipe toward the chevron right away to lock in the judgment. On a phone, swipe with the same finger; on PC, press the lane key + the flick key (Space by default), or tap the same lane key again quickly. Miss it within 0.3 s and it counts as a MISS'),
-('<p class="optlbl">방 설정 <small id="rbsetwho">방장이 바꾸면 다 같이 바뀌어</small></p>', '<p class="optlbl">Room settings <small id="rbsetwho">When the host changes them, everyone follows</small></p>'),
+
 ('<select id="rbsong" aria-label="대결 곡"></select>', '<select id="rbsong" aria-label="Battle song"></select>'),
 
 ('<div class="chips" id="rbmod"><button data-k="hold">롱노트</button><button data-k="shuffle">셔플</button><button data-k="echo">메아리</button><button data-k="flip">중력 반전</button><button data-k="merge">합체</button><button data-k="bounce">플릭</button><button data-k="radial">원형</button></div>', '<div class="chips" id="rbmod"><button data-k="hold">Long notes</button><button data-k="shuffle">Shuffle</button><button data-k="echo">Echo</button><button data-k="flip">Gravity flip</button><button data-k="merge">Merge</button><button data-k="bounce">Flick</button><button data-k="radial">Circle</button></div>'),
@@ -654,10 +654,10 @@ T = [
 ("m.textContent='곡 여는 중'", "m.textContent='Opening song'"),
 ("m.textContent='곡 바꿨어'", "m.textContent='Song changed'"),
 ("m.textContent='그 곡을 못 열었어'", "m.textContent='Couldn\\'t open that song'"),
-('<p class="optlbl">난이도 <small>Lv 숫자가 클수록 어려움 · 익스트림까지는 두 손가락으로 칠 수 있음</small></p>', '<p class="optlbl">Difficulty <small>Higher Lv = harder · up to Extreme is playable with two fingers</small></p>'),
+
 ("DN={easy:'쉬움',normal:'보통',mid:'어려움',hard:'익스트림',extreme:'마스터',master:'그랜드마스터'}", "DN={easy:'Easy',normal:'Normal',mid:'Hard',hard:'Extreme',extreme:'Master',master:'Grandmaster'}"),
 ('메아리 노트: 메아리 구간에서 내가 친 박자가 2박 뒤에 점선 노트로 돌아옴 (그랜드마스터는 반대쪽 레인으로). 난이도가 높을수록 노트가 많아지고 마스터부터는 메아리랑 겹쳐서 옴. 헛친 것도 돌아오니까 막 누르면 손해', "Echo notes: in echo sections, whatever you hit comes back 2 beats later as a dotted note (on Grandmaster, in the opposite lane). Higher difficulties have more notes, and from Master they overlap the echoes. Misses come back too, so don't mash"),
-('<div class="seg full" id="rbdif"><button data-v="easy">쉬움</button><button data-v="normal">보통</button><button data-v="mid">어려움</button><button data-v="hard">익스트림</button><button data-v="extreme">마스터</button><button data-v="master">그랜드마스터</button></div>', '<div class="seg full" id="rbdif"><button data-v="easy">Easy</button><button data-v="normal">Normal</button><button data-v="mid">Hard</button><button data-v="hard">Extreme</button><button data-v="extreme">Master</button><button data-v="master">Grandmaster</button></div>'),
+
 ('<button data-v="easy">쉬움<em>Lv -</em></button><button data-v="normal">보통<em>Lv -</em></button><button data-v="mid">어려움<em>Lv -</em></button><button data-v="hard">익스트림<em>Lv -</em></button><button data-v="extreme">마스터<em>Lv -</em></button><button data-v="master">그랜드마스터<em>Lv -</em></button>', '<button data-v="easy">Easy<em>Lv -</em></button><button data-v="normal">Normal<em>Lv -</em></button><button data-v="mid">Hard<em>Lv -</em></button><button data-v="hard">Extreme<em>Lv -</em></button><button data-v="extreme">Master<em>Lv -</em></button><button data-v="master">Grandmaster<em>Lv -</em></button>'),
 ('// 난이도: 저장된 기록·채보·랭킹이 안 깨지게 안쪽 이름(키)은 그대로 두고 화면 이름만 한 칸씩 올림.\n// mid = 새 어려움, hard = 익스트림(옛 어려움), extreme = 마스터(옛 익스트림), master = 그랜드마스터(옛 마스터)', '// Difficulty: internal keys stay as they were so saved records, charts and rankings keep working; only the names shown moved up one step.\n// mid = new Hard, hard = Extreme (old Hard), extreme = Master (old Extreme), master = Grandmaster (old Master)'),
 
@@ -676,18 +676,18 @@ T = [
 
 ('<h2 id="ach">👤 프로필</h2><button id="acclose" aria-label="프로필 창 닫기">', '<h2 id="ach">👤 Profile</h2><button id="acclose" aria-label="Close profile">'),
 ('<button class="mini" id="dybtn">📅 데일리 챌린지</button><button class="mini" id="pfbtn">👤 프로필·업적</button>', '<button class="mini" id="dybtn">📅 Daily challenge</button><button class="mini" id="pfbtn">👤 Profile & badges</button>'),
-('<b>채보 직접 만들기</b><small>내 곡에 노트를 직접 찍기</small>', '<b>Make a chart</b><small>Place notes on your own song</small>'),
-('<span>👻 고스트 <small>혼자 해도 대결처럼</small></span><div class="seg" id="ghseg"><button data-v="off">끔</button><button data-v="me">내 최고</button><button data-v="top">랭킹 1등</button></div>', '<span>👻 Ghost <small>race a past run</small></span><div class="seg" id="ghseg"><button data-v="off">Off</button><button data-v="me">My best</button><button data-v="top">Rank #1</button></div>'),
+
+
 ('<label class="mini" for="pffile">📷 프로필 사진</label><button class="mini" id="pfdel">사진 빼기</button>', '<label class="mini" for="pffile">📷 Profile photo</label><button class="mini" id="pfdel">Remove photo</button>'),
-('<p class="optlbl">칭호 <small>업적 깨면 생겨 · 랭킹이랑 대결에서 이름 옆에 보여</small></p>', '<p class="optlbl">Title <small>earned from badges · shown next to your name in rankings and battles</small></p>'),
-('<p class="optlbl">이름 색 <small>업적으로 얻는 색</small></p>', '<p class="optlbl">Name color <small>earned from badges</small></p>'),
+
+
 ('<p class="optlbl">🏅 업적 <small id="achcount"></small></p>', '<p class="optlbl">🏅 Badges <small id="achcount"></small></p>'),
-('<h2 id="dyh">📅 데일리 챌린지</h2><button id="dyclose" aria-label="데일리 챌린지 닫기">', '<h2 id="dyh">📅 Daily challenge</h2><button id="dyclose" aria-label="Close daily challenge">'),
-('>매일 곡이랑 난이도, 모디파이어가 새로 정해지고 그날 하루짜리 랭킹이 돌아가. 몇 번이든 도전할 수 있고 최고 기록만 올라가</p>', '>Every day picks a new song, difficulty and modifiers, with a ranking just for that day. Play as often as you like; only your best counts</p>'),
+
+
 ('id="dygo">도전하기</button>', 'id="dygo">Play it</button>'),
 ('<p class="optlbl">🏆 오늘 랭킹</p>', '<p class="optlbl">🏆 Today\'s ranking</p>'),
-('<h2 id="edh">✏️ 채보 에디터</h2><button id="edclose" aria-label="채보 에디터 닫기">', '<h2 id="edh">✏️ Chart editor</h2><button id="edclose" aria-label="Close chart editor">'),
-('id="edinfo">노래 틀어놓고 레인을 누르면 그 자리에 노트가 찍혀. 꾹 누르면 롱노트. PC는 D F J K</p>', 'id="edinfo">Play the song and tap a lane to place a note there. Hold for a long note. On PC use D F J K</p>'),
+
+
 ('aria-label="곡 위치"><span id="edn">노트 0개</span>', 'aria-label="Song position"><span id="edn">0 notes</span>'),
 ('<button data-v="4">1/4박</button><button data-v="2">1/2박</button><button data-v="1">1박</button>', '<button data-v="4">1/4 beat</button><button data-v="2">1/2 beat</button><button data-v="1">1 beat</button>'),
 ('<button data-v="1">1배속</button><button data-v=".75">0.75배</button><button data-v=".5">0.5배</button>', '<button data-v="1">1x</button><button data-v=".75">0.75x</button><button data-v=".5">0.5x</button>'),
@@ -733,7 +733,7 @@ T = [
 ("const MODN={hold:'롱노트',shuffle:'셔플',echo:'메아리',flip:'중력 반전',merge:'합체',bounce:'플릭'};", "const MODN={hold:'Long notes',shuffle:'Shuffle',echo:'Echo',flip:'Gravity flip',merge:'Merge',bounce:'Flick'};"),
 ("$('dyinfo').textContent='오늘의 챌린지 고르는 중'", "$('dyinfo').textContent='Picking today\\'s challenge'"),
 (".concat(c.R?['원형 모드']:[])", ".concat(c.R?['Circle mode']:[])"),
-("$('dyinfo').innerHTML=`📅 <b>${ds}</b> 오늘의 챌린지<br>🎵 곡: <b>${escH(c.song.title)}</b><br>🎚️ 난이도: <b>${DN[c.diff]}</b><br>🧩 모디파이어: <b>${mods.join(', ')||'없음'}</b>${ACH.days.includes(c.key)?'<br>✅ 오늘 도전 완료 · 더 해서 기록 올려봐':''}`", "$('dyinfo').innerHTML=`📅 <b>${ds}</b> Today\\'s challenge<br>🎵 Song: <b>${escH(c.song.title)}</b><br>🎚️ Difficulty: <b>${DN[c.diff]}</b><br>🧩 Modifiers: <b>${mods.join(', ')||'none'}</b>${ACH.days.includes(c.key)?'<br>✅ Done for today · play again to raise your score':''}`"),
+
 ('L.innerHTML=\'<p class="info">랭킹 불러오는 중</p>\';\n try{await fbLoad();const rs=', 'L.innerHTML=\'<p class="info">Loading ranking</p>\';\n try{await fbLoad();const rs='),
 ('L.innerHTML=\'<p class="info">온라인 랭킹은 GitHub 페이지 버전에서 로그인하면 보여</p>\'', 'L.innerHTML=\'<p class="info">The online ranking shows when you log in on the GitHub Pages version</p>\''),
 ("m.textContent='실시간 대결 방에 있을 땐 데일리 챌린지를 못 해. 방에서 먼저 나와줘'", "m.textContent='You can\\'t play the daily challenge while in a battle room. Leave the room first'"),
@@ -744,7 +744,7 @@ T = [
 (' // 귀에 들리는 위치 (싱크 설정 반영)', ' // the position you actually hear (uses the sync setting)'),
 ("$('anal').textContent='채보 에디터는 내가 넣은 곡에서만 돼'", "$('anal').textContent='The chart editor only works on songs you added'"),
 ("$('anal').textContent='자동 채보가 먼저 만들어져야 해. 잠깐만!'", "$('anal').textContent='The auto chart has to be made first. One sec!'"),
-('$(\'edinfo\').textContent=`"${my.name}" · ${DN[my.diff]} 채보를 직접 만들어. 레인을 누르면 그 자리에 노트가 찍히고, 꾹 누르면 롱노트. PC는 ${KEYS.join(\' \')}`', '$(\'edinfo\').textContent=`Making your own ${DN[my.diff]} chart for "${my.name}". Tap a lane to place a note, hold for a long note. On PC use ${KEYS.join(\' \')}`'),
+
 ("$('edplay').textContent='▶ 재생하면서 찍기'", "$('edplay').textContent='▶ Play and tap'"),
 ("$('edplay').textContent='⏸ 멈추기'", "$('edplay').textContent='⏸ Stop'"),
 (' // 0.75박 넘게 누르면 롱노트', ' // held longer than 0.75 beat → long note'),
@@ -764,9 +764,9 @@ T = [
 ('/* 시작 화면 */', '/* home screen */'),
 ('aria-label="시작 화면"', 'aria-label="Home"'),
 ('aria-label="메인 메뉴"', 'aria-label="Main menu"'),
-('<b>솔로 플레이</b><small>곡 골라서 혼자 하기</small>', '<b>Solo play</b><small>Pick a song and play alone</small>'),
-('<b>멀티 플레이</b><small>친구랑 방 코드로 실시간 대결</small>', '<b>Multiplayer</b><small>Live battle with friends by room code</small>'),
-('<b>설정</b><small>노트 속도 · 싱크 · 키 · 꾸미기</small>', '<b>Settings</b><small>Note speed · sync · keys · customize</small>'),
+
+
+
 ('data-back aria-label="뒤로">←</button><h2>⚙️ 설정</h2>', 'data-back aria-label="Back">←</button><h2>⚙️ Settings</h2>'),
 ('aria-label="곡 선택">', 'aria-label="Song select">'),
 ('data-back aria-label="뒤로">←</button><h2 id="songh">🎵 곡 선택</h2>', 'data-back aria-label="Back">←</button><h2 id="songh">🎵 Song select</h2>'),
@@ -776,11 +776,11 @@ T = [
 (' // (예전 햄버거 메뉴 자리)', ' // (where the old hamburger menu was)'),
 ('/* 단계별 화면 전환 */', '/* staged screen transitions */'),
 (' // 이미 고른 곡 다시 누르면 바로 다음 화면', ' // tapping the already-picked song goes straight to the next screen'),
-('<p><b>⚔️ 방 만들기:</b> 대결할 곡을 고르면 난이도·모디파이어 정하고 방을 만들어</p><button class="mini wide" id="mjbtn" type="button">🚪 친구 방에 코드로 들어가기</button>', '<p><b>⚔️ Make a room:</b> pick the battle song, then set difficulty and modifiers and make the room</p><button class="mini wide" id="mjbtn" type="button">🚪 Join a friend\'s room by code</button>'),
-('<p><b>✏️ 채보 직접 만들기:</b> 내가 넣은 곡을 골라줘. 없으면 + 곡 추가로 먼저 넣어</p>', '<p><b>✏️ Make a chart:</b> pick a song you added. If you have none, add one first with + Add song</p>'),
+
+
 ('<p class="optlbl">⭕ 원형 모드</p>', '<p class="optlbl">⭕ Circle mode</p>'),
 ('<p class="optlbl">🔄 채보</p>', '<p class="optlbl">🔄 Chart</p>'),
-('<div class="seg full" id="eddif"><button data-v="easy">쉬움</button><button data-v="normal">보통</button><button data-v="mid">어려움</button><button data-v="hard">익스트림</button><button data-v="extreme">마스터</button><button data-v="master">그랜드마스터</button></div>', '<div class="seg full" id="eddif"><button data-v="easy">Easy</button><button data-v="normal">Normal</button><button data-v="mid">Hard</button><button data-v="hard">Extreme</button><button data-v="extreme">Master</button><button data-v="master">Grandmaster</button></div>'),
+
 ("else $('anal').textContent='채보 직접 만들기는 내가 넣은 곡만 돼. + 곡 추가로 곡을 넣어줘'", "else $('anal').textContent='Making a chart only works on songs you added. Add one with + Add song'"),
 ("else if(b.dataset.demo)$('anal').textContent='채보 직접 만들기는 내가 넣은 곡만 돼. + 곡 추가로 곡을 넣어줘'", "else if(b.dataset.demo)$('anal').textContent='Making a chart only works on songs you added. Add one with + Add song'"),
 ('// 솔로 / 멀티 / 채보 만들기 흐름: 같은 곡 선택·플레이 설정 화면을 같이 씀', '// solo / multi / chart-making flows share the song select and play setup screens'),
@@ -789,6 +789,63 @@ T = [
 ("go.textContent=m?(inRoom?(RB.host?'⚔️ 이 설정으로 대결방 돌아가기':'⚔️ 대결방으로 돌아가기'):'⚔️ 이 설정으로 방 만들기'):'시작';", "go.textContent=m?(inRoom?(RB.host?'⚔️ Back to the room with these settings':'⚔️ Back to the battle room'):'⚔️ Make a room with these settings'):'Start';"),
 ("$('edmsg').textContent='그 난이도 채보 준비 중'", "$('edmsg').textContent='Getting that difficulty\\'s chart ready'"),
 ("$('edmsg').textContent='채보 만드는 중이야. 잠깐 있다가 다시 눌러줘'", "$('edmsg').textContent='Still making the chart. Tap again in a moment'"),
+('data-i="(선택) 넣으면 받는 사람이 노래까지 한 번에 받아. 드라이브에서 공유를 &quot;링크가 있는 모든 사용자&quot;로 바꾼 링크만 돼"', 'data-i="(Optional) Add it and friends get the song in one go. Only links set to &quot;Anyone with the link&quot; in Drive work"'),
+('data-i="Lv 숫자가 클수록 어려워. 익스트림까지는 두 손가락으로 칠 수 있고, 마스터부터는 모디파이어가 전부 켜져"', 'data-i="Higher Lv means harder. Up to Extreme you can play with two fingers; from Master on, every modifier is on"'),
+('data-i="구글 로그인하면 내 기록이 랭킹에 올라가. 랭킹엔 구글 이름 말고 여기서 정한 닉네임만 보여"', 'data-i="Log in with Google and your records go on the ranking. The ranking shows only the nickname you set here, not your Google name"'),
+('data-i="내 최고 기록이나 랭킹 1등의 점수 흐름이랑 같이 달려. 플레이 중 위에 앞서는지 뒤지는지 떠"', 'data-i="Race against your best run or the #1 run. While you play, the top shows whether you\'re ahead or behind"'),
+('data-i="노래 틀어놓고 원하는 순간에 버튼 누르면 그 시각이 찍혀. 클라이맥스는 레인 합체가 들어가고 노트가 조금 많아짐. 쉬는 구간은 노트가 확 줄어듦. BPM 바뀜은 그 시각부터 새 BPM. 셔플·메아리·중력 반전을 찍으면 그 종류는 자동 위치 대신 찍은 자리에 나와 (합체는 클라이맥스 자리)"', 'data-i="Play the song and press a button at the moment you want to mark it. Climax brings lane merge and a few more notes. Rest sections have far fewer notes. A BPM change uses the new BPM from that time. Marking shuffle, echo or gravity flip puts that gimmick where you marked it instead of the automatic spot (merge goes on the climax)"'),
+('data-i="노래를 틀어놓고 레인을 누르면 그 자리에 노트가 찍혀. 꾹 누르면 롱노트. 박자 단위에 맞춰 자동으로 맞춰지고, 느린 배속으로 찍어도 돼"', 'data-i="Play the song and tap a lane to place a note there. Hold for a long note. Notes snap to the beat grid, and you can place them at a slower speed"'),
+('data-i="노트 박자가 노래랑 안 맞으면 절반·두 배로 바꾸거나 직접 고쳐봐"', 'data-i="If the notes don\'t match the beat, try half or double, or edit the BPM yourself"'),
+('data-i="노트가 소리보다 늦게 오면 − 쪽으로, 빨리 오면 + 쪽으로 옮겨. 🎯 싱크 맞추기 화면에서 자동으로 맞출 수도 있어"', 'data-i="If notes come later than the sound, move it toward −; if earlier, toward +. The 🎯 sync setup screen can also set it for you"'),
+('data-i="눌러서 켜고 끄기. 켤수록 점수 배율이 올라가. 버튼을 꾹 누르면(PC는 마우스 올리면) 각각 설명이 나와"', 'data-i="Tap to turn on or off. More modifiers raise the score multiplier. Hold a button (hover on PC) to see what it does"'),
+('data-i="다른 사람이 올린 채보야. 🔗 표시가 있으면 노래까지 드라이브에서 한 번에 받아져. 없으면 같은 곡 파일이 내 목록에 있어야 받을 수 있어. 공유된 채보만 온라인 랭킹이 있어"', 'data-i="Charts other players uploaded. With 🔗 the song comes from Drive too; without it you need the same song file in your list. Only shared charts have an online ranking"'),
+('data-i="매일 곡이랑 난이도, 모디파이어가 새로 정해지고 그날 하루짜리 랭킹이 돌아가. 몇 번이든 도전할 수 있고 최고 기록만 올라가"', 'data-i="Every day picks a new song, difficulty and modifiers, with a ranking just for that day. Play as often as you like; only your best counts"'),
+('data-i="바꾸면 뒤에 보이는 화면에 바로 적용돼. 사진·소리는 이 기기에만 저장돼"', 'data-i="Changes show up on the screen behind right away. Photos and sounds are saved only on this device"'),
+('data-i="바꿀 버튼을 누르고 쓸 키를 누르면 돼. 플레이 중엔 Esc로 일시정지"', 'data-i="Tap the button to change, then press the key to use. Esc pauses during play"'),
+('data-i="방장이 방을 만들고 코드를 알려주면 친구가 들어와. 방장이 시작을 누르면 다 같이 3초 뒤에 같은 노트로 시작하고, 치는 동안 서로 점수가 실시간으로 보여"', 'data-i="The host makes a room and shares the code, and friends join. When the host starts, everyone begins 3 seconds later with the same notes and sees each other\'s scores live"'),
+('data-i="색 있는 업적을 깨면 그 색을 이름 색으로 쓸 수 있어"', 'data-i="Unlock a badge that has a color to use that color for your name"'),
+('data-i="업적을 깨면 생겨. 고른 칭호는 랭킹이랑 실시간 대결에서 이름 옆에 보여"', 'data-i="Earned from badges. Your title shows next to your name in rankings and live battles"'),
+('data-i="음악이나 영상 파일을 고르면 박자를 분석해서 채보를 자동으로 만들어. 친구가 보낸 곡 파일(.shiftbeat.zip)도 여기로 넣으면 돼. BPM이 중간에 바뀌는 곡도 따라가고, 파일은 이 기기에서만 재생돼. ★ 누르면 목록 위에 고정"', 'data-i="Pick a music or video file and the beat is analyzed to make a chart automatically. Song files from friends (.shiftbeat.zip) go here too. Songs that change BPM midway work, and files play only on this device. Tap ★ to pin a song to the top"'),
+('data-i="중력 반전 때는 위아래가 반대로 적용돼"', 'data-i="During gravity flip this applies upside down"'),
+('data-i="지금 꾸민 걸 사진까지 통째로 저장해"', 'data-i="Saves your whole current look, photos included"'),
+('data-i="첫 줄 시작 = 마디 첫 박(쿵)이 나오는 시각(초). 곡 중간에 빨라지거나 느려지는 곳은 구간을 추가해. ▶ 누르면 그 구간을 딸깍 소리랑 같이 8초 들려줘서 맞는지 확인할 수 있음"', 'data-i="First row start = the time (seconds) of the first downbeat. Add a section where the song speeds up or slows down. ▶ plays that section for 8 seconds with clicks so you can check it"'),
+('aria-label="설명" data-i=', 'aria-label="Info" data-i='),
+('/* ⓘ 정보 아이콘 */', '/* ⓘ info icons */'),
+('/* 난이도 색·아이콘 */', '/* difficulty colors and icons */'),
+('// ⓘ 정보 아이콘: 누르면 설명 말풍선', '// ⓘ info icons: tap to show an explanation bubble'),
+('// 난이도 색·아이콘 (직접 그린 SVG)', '// difficulty colors and icons (hand-drawn SVG)'),
+('<b>솔로 플레이</b></span>', '<b>Solo play</b></span>'),
+('<b>멀티 플레이</b></span>', '<b>Multiplayer</b></span>'),
+('<b>채보 직접 만들기</b></span>', '<b>Make a chart</b></span>'),
+('<b>설정</b></span>', '<b>Settings</b></span>'),
+('<label for="off">싱크 <b id="offv">0</b>ms ', '<label for="off">Sync <b id="offv">0</b>ms '),
+('>⌨️ PC 키 설정 <button', '>⌨️ PC keys <button'),
+('id="mjbtn" type="button">🚪 친구 방에 코드로 들어가기</button>', 'id="mjbtn" type="button">🚪 Join a friend\'s room by code</button>'),
+('<p>✏️ 내가 넣은 곡을 골라줘</p>', '<p>✏️ Pick a song you added</p>'),
+('<p class="optlbl">난이도 <button', '<p class="optlbl">Difficulty <button'),
+('<p class="optlbl">모디파이어 <button', '<p class="optlbl">Modifiers <button'),
+('<span>👻 고스트 <button', '<span>👻 Ghost <button'),
+('<span id="keyhint" hidden>D F J K</span>데모 <span id="bestd">보통</span> 최고 기록 <b id="bestv">-</b>', '<span id="keyhint" hidden>D F J K</span>Demo <span id="bestd">Normal</span> best <b id="bestv">-</b>'),
+('🔗 구글 드라이브 노래 링크 <button', '🔗 Google Drive song link <button'),
+('<h2 id="shh">🌐 공유 채보 <button', '<h2 id="shh">🌐 Shared charts <button'),
+('<p class="optlbl">칭호 <button', '<p class="optlbl">Title <button'),
+('<p class="optlbl">이름 색 <button', '<p class="optlbl">Name color <button'),
+('<p class="optlbl">🌐 온라인 계정 <button', '<p class="optlbl">🌐 Online account <button'),
+('<h2 id="dyh">📅 데일리 챌린지 <button', '<h2 id="dyh">📅 Daily challenge <button'),
+('<h2 id="edh">✏️ 채보 에디터 <button', '<h2 id="edh">✏️ Chart editor <button'),
+('<h2 id="bth">⚔️ 실시간 대결 <button', '<h2 id="bth">⚔️ Live battle <button'),
+('<h2 id="sech">구간 찍기 <button', '<h2 id="sech">Mark sections <button'),
+('<h2 id="decoh">꾸미기 <button', '<h2 id="decoh">Customize <button'),
+('>저장 슬롯 <button', '>Save slots <button'),
+('판정선 높이 <b id="jlv">84</b>% <button', 'Judge line height <b id="jlv">84</b>% <button'),
+('<p class="optlbl">방 설정 <small id="rbsetwho"></small></p>', '<p class="optlbl">Room settings <small id="rbsetwho"></small></p>'),
+('<button data-v="easy">쉬움</button><button data-v="normal">보통</button><button data-v="mid">어려움</button><button data-v="hard">익스트림</button><button data-v="extreme">마스터</button><button data-v="master">그랜드마스터</button>', '<button data-v="easy">Easy</button><button data-v="normal">Normal</button><button data-v="mid">Hard</button><button data-v="hard">Extreme</button><button data-v="extreme">Master</button><button data-v="master">Grandmaster</button>'),
+("$('dyinfo').innerHTML=`📅 <b>${ds}</b> 오늘의 챌린지<br>🎵 곡: <b>${escH(c.song.title)}</b><br>🎚️ 난이도: <b>${dTag(c.diff)}</b><br>🧩 모디파이어: <b>${mods.join(', ')||'없음'}</b>${ACH.days.includes(c.key)?'<br>✅ 오늘 도전 완료 · 더 해서 기록 올려봐':''}`", "$('dyinfo').innerHTML=`📅 <b>${ds}</b> Today\\'s challenge<br>🎵 Song: <b>${escH(c.song.title)}</b><br>🎚️ Difficulty: <b>${dTag(c.diff)}</b><br>🧩 Modifiers: <b>${mods.join(', ')||'none'}</b>${ACH.days.includes(c.key)?'<br>✅ Done for today · play again to raise your score':''}`"),
+('$(\'edinfo\').textContent=`"${my.name}" · ${DN[my.diff]} 채보 · PC는 ${KEYS.join(\' \')}`', '$(\'edinfo\').textContent=`"${my.name}" · ${DN[my.diff]} chart · PC keys ${KEYS.join(\' \')}`'),
+('<div class="seg" id="ghseg"><button data-v="off">끔</button><button data-v="me">내 최고</button><button data-v="top">랭킹 1등</button></div>', '<div class="seg" id="ghseg"><button data-v="off">Off</button><button data-v="me">My best</button><button data-v="top">Rank #1</button></div>'),
+('aria-label="공유 채보 창 닫기"', 'aria-label="Close shared charts"'),
+('aria-label="데일리 챌린지 닫기"', 'aria-label="Close daily challenge"'),
+('aria-label="채보 에디터 닫기"', 'aria-label="Close chart editor"'),
 # leftovers
 ('// 저장 공간 아끼려고 줄여서 JPG로 보관 (사진은 이 기기 밖으로 안 나감)', '// downscaled to JPG to save space (photos never leave this device)'),
 
