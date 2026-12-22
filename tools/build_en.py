@@ -497,7 +497,7 @@ T = [
 ("box.innerHTML='<small>🏆 첫 화면 오른쪽 위 🔑 로그인 버튼으로 구글 로그인하면 이 기록이 온라인 랭킹에 올라감</small>'", "box.innerHTML='<small>🏆 Sign in with Google using the 🔑 Sign in button at the top right of the home screen and records like this go on the online ranking</small>'"),
 ('<button class="mini wide" id="shbtn">🌐 공유 채보 둘러보기</button>', '<button class="mini wide" id="shbtn">🌐 Browse shared charts</button>'),
 ("b.textContent=own?'🌐 공유한 채보 업데이트':'🌐 온라인에 채보 공유'", "b.textContent=own?'🌐 Update my shared chart':'🌐 Share this chart online'"),
-('<button class="mini wide" id="sharebtn">🌐 온라인에 채보 공유</button>', '<button class="mini wide" id="sharebtn">🌐 Share this chart online</button>'),
+
 
 
 ("// 랭킹은 데모 곡이랑 공유된 채보만. 개인 채보는 '' (랭킹 없음)", "// rankings only for the demo song and shared charts; personal charts get '' (no ranking)"),
@@ -514,7 +514,7 @@ T = [
 
 ('<button class="mini" data-get="${escH(d.id)}">받기</button>', '<button class="mini" data-get="${escH(d.id)}">Get</button>'),
 ('aria-label="${escH(d.title||\'\')} 공유 지우기"', 'aria-label="Delete the shared ${escH(d.title||\'\')}"'),
-('\'<p class="info">아직 공유된 채보가 없어. 내 곡 열고 🌐 온라인에 채보 공유를 눌러봐!</p>\'', '\'<p class="info">No shared charts yet. Open one of your songs and press 🌐 Share this chart online!</p>\''),
+
 ('L.innerHTML=\'<p class="info">공유 채보를 못 불러왔어. 인터넷이 되는지 확인하거나 GitHub 페이지 버전(sharket1111.github.io/shiftbeat)에서 열어봐</p>\'', 'L.innerHTML=\'<p class="info">Could not load shared charts. Check your internet connection or open the GitHub Pages version (sharket1111.github.io/shiftbeat)</p>\''),
 ("m.textContent='채보 받는 중'", "m.textContent='Getting the chart'"),
 ("m.textContent='지워진 채보야'", "m.textContent='That chart was deleted'"),
@@ -593,7 +593,7 @@ T = [
 ("`${gName(r)} · ${gName(nx[0])}까지 ${Math.ceil(nx[1]*MAXS-score).toLocaleString()}점`:`${gName('SS')} 달성! 풀콤이면 ${gName('FC')}, 올퍼펙트면 ${gName('AP')}`", "`${gName(r)} · ${Math.ceil(nx[1]*MAXS-score).toLocaleString()} to ${gName(nx[0])}`:`${gName('SS')} reached! Full combo for ${gName('FC')}, all PERFECT for ${gName('AP')}`"),
 ('// 올퍼펙트 UNIVERSE, GOOD 이상 풀콤 GALAXY', '// all PERFECT is UNIVERSE, a full combo with GOOD or better is GALAXY'),
 ("GDESC={AP:'우주 · 올퍼펙트 (전부 PERFECT)',FC:'은하 · GOOD 이상으로 풀콤보',SS:'초신성 · 만점의 95% 이상',S:'신성 · 만점의 90% 이상',A:'별 · 만점의 80% 이상',B:'혜성 · 만점의 65% 이상',C:'유성 · 만점의 45% 이상',D:'우주 먼지 · 만점의 45% 미만'}", "GDESC={AP:'all PERFECT',FC:'full combo with GOOD or better',SS:'95% of the max score or more',S:'90% of the max score or more',A:'80% of the max score or more',B:'65% of the max score or more',C:'45% of the max score or more',D:'under 45% of the max score'}"),
-('다른 사람이 올린 채보야. 🔗 표시가 있으면 노래까지 드라이브에서 한 번에 받아져. 없으면 같은 곡 파일이 내 목록에 있어야 받을 수 있어. 공유된 채보만 온라인 랭킹이 있어', 'Charts other players uploaded. With 🔗 the song comes from Google Drive in one go. Without it you need the same song file in your list. Only shared charts have an online ranking'),
+
 ("st.textContent=did?'🌐 온라인에 공유했어! 드라이브 노래도 같이 걸어놨어. 친구는 🌐 공유 채보에서 받기만 누르면 돼':'🌐 온라인에 공유했어! 이제 이 채보로 랭킹이 생겨. 같은 곡 파일 있는 친구는 🌐 공유 채보에서 받으면 돼'", "st.textContent=did?'🌐 Shared online with the Drive song! Friends just press Get in 🌐 Browse shared charts':'🌐 Shared online! This chart now has a ranking. Friends with the same song file can get it from 🌐 Browse shared charts'"),
 ("${have?'✓ 내 목록에 있음':d.drive?'🔗 드라이브에서 노래까지 받기':near?'비슷한 곡 있음':'곡 파일 필요'}", "${have?'✓ in your list':d.drive?'🔗 song comes from Google Drive':near?'similar song in your list':'song file needed'}"),
 ('m.innerHTML=`"${escH(d.title)}" 곡 파일이 내 목록에 없어. 같은 노래 파일을 + 곡 추가로 넣고 다시 받아줘`', 'm.innerHTML=`"${escH(d.title)}" is not in your list. Add the same song file with + Add song, then get it again`'),
@@ -755,7 +755,7 @@ T = [
 ('aria-label="곡 설정 (원형 모드·BPM·배경)" title="곡 설정 (원형 모드·BPM·배경)"', 'aria-label="Song settings (circle mode, BPM, background)" title="Song settings (circle mode, BPM, background)"'),
 ('aria-label="채보 공유" title="채보 공유"', 'aria-label="Share chart" title="Share chart"'),
 ('<h2 id="ssh">⚙️ 곡 설정</h2><button id="ssclose" aria-label="곡 설정 닫기">', '<h2 id="ssh">⚙️ Song settings</h2><button id="ssclose" aria-label="Close song settings">'),
-('<h2 id="uph">⤴️ 채보 공유</h2><button id="upclose" aria-label="채보 공유 닫기">', '<h2 id="uph">⤴️ Share chart</h2><button id="upclose" aria-label="Close share chart">'),
+
 ('id="decobtn" type="button">🎨 꾸미기</button>', 'id="decobtn" type="button">🎨 Customize</button>'),
 ('// 곡 옆 ⚙️(BPM·배경 영상)이랑 공유 버튼 팝업', '// popups for the ⚙️ (BPM, background video) and share buttons next to the song name'),
 ('// 팝업 열려 있을 때 안내 문구(#anal)를 팝업 안에도 보여줌', '// while a popup is open, mirror the status line (#anal) inside it'),
@@ -788,7 +788,7 @@ T = [
 ("go.textContent=m?(inRoom?(RB.host?'⚔️ 이 설정으로 대결방 돌아가기':'⚔️ 대결방으로 돌아가기'):'⚔️ 이 설정으로 방 만들기'):'시작';", "go.textContent=m?(inRoom?(RB.host?'⚔️ Back to the room with these settings':'⚔️ Back to the battle room'):'⚔️ Make a room with these settings'):'Start';"),
 ("$('edmsg').textContent='그 난이도 채보 준비 중'", "$('edmsg').textContent='Getting that difficulty\\'s chart ready'"),
 ("$('edmsg').textContent='채보 만드는 중이야. 잠깐 있다가 다시 눌러줘'", "$('edmsg').textContent='Still making the chart. Tap again in a moment'"),
-('data-i="(선택) 넣으면 받는 사람이 노래까지 한 번에 받아. 드라이브에서 공유를 &quot;링크가 있는 모든 사용자&quot;로 바꾼 링크만 돼"', 'data-i="(Optional) Add it and friends get the song in one go. Only links set to &quot;Anyone with the link&quot; in Drive work"'),
+
 ('data-i="Lv 숫자가 클수록 어려워. 익스트림까지는 두 손가락으로 칠 수 있고, 마스터부터는 모디파이어가 전부 켜져"', 'data-i="Higher Lv means harder. Up to Extreme you can play with two fingers; from Master on, every modifier is on"'),
 ('data-i="구글 로그인하면 내 기록이 랭킹에 올라가. 랭킹엔 구글 이름 말고 여기서 정한 닉네임만 보여"', 'data-i="Log in with Google and your records go on the ranking. The ranking shows only the nickname you set here, not your Google name"'),
 ('data-i="내 최고 기록이나 랭킹 1등의 점수 흐름이랑 같이 달려. 플레이 중 위에 앞서는지 뒤지는지 떠"', 'data-i="Race against your best run or the #1 run. While you play, the top shows whether you\'re ahead or behind"'),
@@ -797,7 +797,7 @@ T = [
 ('data-i="노트 박자가 노래랑 안 맞으면 절반·두 배로 바꾸거나 직접 고쳐봐"', 'data-i="If the notes don\'t match the beat, try half or double, or edit the BPM yourself"'),
 ('data-i="노트가 소리보다 늦게 오면 − 쪽으로, 빨리 오면 + 쪽으로 옮겨. 🎯 싱크 맞추기 화면에서 자동으로 맞출 수도 있어"', 'data-i="If notes come later than the sound, move it toward −; if earlier, toward +. The 🎯 sync setup screen can also set it for you"'),
 ('data-i="눌러서 켜고 끄기. 켤수록 점수 배율이 올라가. 버튼을 꾹 누르면(PC는 마우스 올리면) 각각 설명이 나와"', 'data-i="Tap to turn on or off. More modifiers raise the score multiplier. Hold a button (hover on PC) to see what it does"'),
-('data-i="다른 사람이 올린 채보야. 🔗 표시가 있으면 노래까지 드라이브에서 한 번에 받아져. 없으면 같은 곡 파일이 내 목록에 있어야 받을 수 있어. 공유된 채보만 온라인 랭킹이 있어"', 'data-i="Charts other players uploaded. With 🔗 the song comes from Drive too; without it you need the same song file in your list. Only shared charts have an online ranking"'),
+
 ('data-i="매일 곡이랑 난이도, 모디파이어가 새로 정해지고 그날 하루짜리 랭킹이 돌아가. 몇 번이든 도전할 수 있고 최고 기록만 올라가"', 'data-i="Every day picks a new song, difficulty and modifiers, with a ranking just for that day. Play as often as you like; only your best counts"'),
 ('data-i="바꾸면 뒤에 보이는 화면에 바로 적용돼. 사진·소리는 이 기기에만 저장돼"', 'data-i="Changes show up on the screen behind right away. Photos and sounds are saved only on this device"'),
 ('data-i="바꿀 버튼을 누르고 쓸 키를 누르면 돼. 플레이 중엔 Esc로 일시정지"', 'data-i="Tap the button to change, then press the key to use. Esc pauses during play"'),
@@ -825,8 +825,8 @@ T = [
 ('<p class="optlbl">모디파이어 <button', '<p class="optlbl">Modifiers <button'),
 ('<span>👻 고스트 <button', '<span>👻 Ghost <button'),
 
-('🔗 구글 드라이브 노래 링크 <button', '🔗 Google Drive song link <button'),
-('<h2 id="shh">🌐 공유 채보 <button', '<h2 id="shh">🌐 Shared charts <button'),
+
+
 ('<p class="optlbl">칭호 <button', '<p class="optlbl">Title <button'),
 ('<p class="optlbl">이름 색 <button', '<p class="optlbl">Name color <button'),
 ('<p class="optlbl">🌐 온라인 계정 <button', '<p class="optlbl">🌐 Online account <button'),
@@ -842,7 +842,7 @@ T = [
 ("$('dyinfo').innerHTML=`📅 <b>${ds}</b> 오늘의 챌린지<br>🎵 곡: <b>${escH(c.song.title)}</b><br>🎚️ 난이도: <b>${dTag(c.diff)}</b><br>🧩 모디파이어: <b>${mods.join(', ')||'없음'}</b>${ACH.days.includes(c.key)?'<br>✅ 오늘 도전 완료 · 더 해서 기록 올려봐':''}`", "$('dyinfo').innerHTML=`📅 <b>${ds}</b> Today\\'s challenge<br>🎵 Song: <b>${escH(c.song.title)}</b><br>🎚️ Difficulty: <b>${dTag(c.diff)}</b><br>🧩 Modifiers: <b>${mods.join(', ')||'none'}</b>${ACH.days.includes(c.key)?'<br>✅ Done for today · play again to raise your score':''}`"),
 ('$(\'edinfo\').textContent=`"${my.name}" · ${DN[my.diff]} 채보 · PC는 ${KEYS.join(\' \')}`', '$(\'edinfo\').textContent=`"${my.name}" · ${DN[my.diff]} chart · PC keys ${KEYS.join(\' \')}`'),
 ('<div class="seg" id="ghseg"><button data-v="off">끔</button><button data-v="me">내 최고</button><button data-v="top">랭킹 1등</button></div>', '<div class="seg" id="ghseg"><button data-v="off">Off</button><button data-v="me">My best</button><button data-v="top">Rank #1</button></div>'),
-('aria-label="공유 채보 창 닫기"', 'aria-label="Close shared charts"'),
+
 ('aria-label="데일리 챌린지 닫기"', 'aria-label="Close daily challenge"'),
 ('aria-label="채보 에디터 닫기"', 'aria-label="Close chart editor"'),
 ('id="ggbtn" type="button">🌌 등급 안내</button>', 'id="ggbtn" type="button">🌌 Grade guide</button>'),
@@ -951,6 +951,41 @@ T = [
 ('// 미리보기: 폰 화면(360×640)을 줄여서 그림. 판정선·레인 자리·속도·배경·글자가 지금 위치 기준으로 보임', '// preview: a scaled-down phone screen (360×640) showing the line, lanes, speed, background and text at the current spot'),
 ('// 미리보기 끌기: 레인 자리 모드면 동그라미 옮기기, 판정선 모드면 판 전체 옮기기', '// preview dragging: in lane mode move the circles, in line mode move the whole field'),
 (' // 곡 시작 전(첫 박 앞)이면 0초 뒤 첫 칸으로', ' // before the song starts (ahead of the first beat), snap to the first slot after 0 s'),
+('<h2 id="shh">🌐 온라인 공유 ', '<h2 id="shh">🌐 Online sharing '),
+('data-i="다른 사람이 올린 채보를 받거나 내 곡을 올려. 🔗 표시가 있으면 노래까지 드라이브에서 한 번에 받아져. 없으면 같은 곡 파일이 내 목록에 있어야 받을 수 있어. 공유된 채보만 온라인 랭킹이 있어"', 'data-i="Get charts other people shared, or upload your own songs. With 🔗 the song comes from Drive in one go. Without it, you need the same song file in your list. Only shared charts have an online ranking"'),
+('aria-label="온라인 공유 닫기"', 'aria-label="Close online sharing"'),
+('role="tab">🎵 전체</button><button data-v="cust" role="tab">✏️ 커스텀 채보</button><button data-v="up" role="tab">⤴️ 내 곡 올리기</button>', 'role="tab">🎵 All</button><button data-v="cust" role="tab">✏️ Custom charts</button><button data-v="up" role="tab">⤴️ Upload my song</button>'),
+('placeholder="곡 이름, 올린 사람, #태그로 찾기" aria-label="공유 채보 검색"', 'placeholder="Search by song, uploader or #tag" aria-label="Search shared charts"'),
+('<p class="optlbl">올릴 곡</p>', '<p class="optlbl">Song to upload</p>'),
+('aria-label="올릴 곡"></select><label class="filebtn small" for="file">+ 새 곡</label>', 'aria-label="Song to upload"></select><label class="filebtn small" for="file">+ New song</label>'),
+('<p class="optlbl">태그 ', '<p class="optlbl">Tags '),
+('data-i="쉼표나 띄어쓰기로 나눠서 최대 5개. 다른 사람이 태그로 검색해서 찾을 수 있어. 예: 보컬로이드, 빡셈, 힐링"', 'data-i="Up to 5, separated by commas or spaces. Others can find your chart by searching a tag. For example: vocaloid, hard, chill"'),
+('placeholder="예: 보컬로이드 빡셈 힐링" aria-label="태그"', 'placeholder="e.g. vocaloid hard chill" aria-label="Tags"'),
+('<p class="optlbl">🔗 구글 드라이브에 노래 ', '<p class="optlbl">🔗 Song on Google Drive '),
+('data-i="(선택) 노래도 같이 올리면 받는 사람이 노래까지 한 번에 받아. ☁️ 버튼을 누르면 로그인한 구글 계정 드라이브에 노래를 올리고 링크 공개까지 자동으로 해줘. 이미 올려둔 파일이 있으면 링크를 붙여넣어도 돼"', 'data-i="(Optional) If you upload the song too, others get the song in one go. The ☁️ button uploads it to the Drive of the Google account you signed in with and makes the link public for you. If you already uploaded the file, you can paste its link instead"'),
+('☁️ 내 구글 드라이브에 노래 올리기', '☁️ Upload song to my Google Drive'),
+('placeholder="또는 드라이브 링크 붙여넣기: https://drive.google.com/file/d/..."', 'placeholder="Or paste a Drive link: https://drive.google.com/file/d/..."'),
+('id="sharebtn">🌐 온라인에 채보 공유</button>', 'id="sharebtn">🌐 Share chart online</button>'),
+('// 태그: 쉼표·띄어쓰기·#으로 나눔, 최대 5개, 하나에 12글자까지', '// tags: split by commas, spaces or #, at most 5, 12 characters each'),
+("'찾는 채보가 없어. 다른 말로 찾아봐'", "'No charts match. Try other words'"),
+("'아직 공유된 커스텀 채보가 없어. 채보 에디터로 만든 채보를 공유하면 여기 나와'", "'No custom charts shared yet. Charts made in the chart editor show up here once shared'"),
+("'아직 공유된 채보가 없어. ⤴️ 내 곡 올리기에서 첫 채보를 올려봐!'", "'No shared charts yet. Upload the first one in ⤴️ Upload my song!'"),
+("[['','곡을 골라줘']]", "[['','Pick a song']]"),
+("[['','곡 없음. + 새 곡으로 넣어줘']]", "[['','No songs. Add one with + New song']]"),
+("/* 드라이브 자동 업로드: 로그인한 구글 계정에 '이 앱이 만든 파일만' 권한(drive.file)을 받아서 올리고, 링크 있는 사람 누구나 보기로 공개 */", "/* auto Drive upload: get the 'only files this app made' permission (drive.file) on the signed-in Google account, upload, then share with anyone who has the link */"),
+("'권한 창이 막혔어. 버튼을 다시 눌러줘'", "'The permission window was blocked. Tap the button again'"),
+("'권한 창을 닫았어. 다시 눌러서 허용해줘'", "'The permission window was closed. Tap again and allow it'"),
+("'로그인한 구글 계정이랑 같은 계정을 골라줘'", "'Pick the same Google account you signed in with'"),
+("'구글 클라우드 프로젝트 shiftbeat-85d77에서 Google Drive API가 꺼져 있어. 켜고 다시 해봐'", "'Google Drive API is turned off in the Google Cloud project shiftbeat-85d77. Turn it on and try again'"),
+("'드라이브 권한이 허용 안 됐어. 다시 눌러서 구글 드라이브 권한에 체크해줘'", "'Drive permission was not allowed. Tap again and tick the Google Drive permission'"),
+("'권한이 만료됐어. 한 번 더 눌러줘'", "'The permission expired. Tap once more'"),
+('`드라이브에 못 올렸어 (${String(c||m).slice(0,40)}). 직접 올리고 링크를 붙여넣어도 돼`', "`Couldn't upload to Drive (${String(c||m).slice(0,40)}). You can upload it yourself and paste the link`"),
+("st.textContent='먼저 올릴 곡을 골라줘'", "st.textContent='Pick a song to upload first'"),
+("st.textContent='드라이브에 올리려면 첫 화면 오른쪽 위 🔑 로그인으로 구글 로그인해줘'", "st.textContent='To upload to Drive, sign in with Google using 🔑 Sign in at the top right of the home screen'"),
+('st.textContent=\'드라이브에 올리기 전에 "공유해도 되는 곡이야"에 체크해줘\'', 'st.textContent=\'Before uploading to Drive, tick "allowed to share it"\''),
+("st.textContent='구글 드라이브 권한 확인 중. 뜨는 창에서 허용해줘'", "st.textContent='Checking Google Drive permission. Allow it in the window that opens'"),
+('st.textContent=`드라이브에 올리는 중 ${Math.round(p*100)}%`', 'st.textContent=`Uploading to Drive ${Math.round(p*100)}%`'),
+("st.textContent='☁️ 드라이브에 올리고 링크 공개까지 했어! 이제 🌐 온라인에 채보 공유를 누르면 노래도 같이 걸려'", "st.textContent='☁️ Uploaded to Drive and made the link public! Now tap 🌐 Share chart online and the song goes with it'"),
 # leftovers
 ('// 저장 공간 아끼려고 줄여서 JPG로 보관 (사진은 이 기기 밖으로 안 나감)', '// downscaled to JPG to save space (photos never leave this device)'),
 

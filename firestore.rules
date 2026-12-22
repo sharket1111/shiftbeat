@@ -61,13 +61,15 @@ service cloud.firestore {
     }
     function okSong() {
       let d = request.resource.data;
-      return d.keys().hasOnly(['title', 'owner', 'ownerName', 'size', 'dur', 'mult', 'man', 'sec', 'drive', 'at'])
+      return d.keys().hasOnly(['title', 'owner', 'ownerName', 'size', 'dur', 'mult', 'man', 'sec', 'drive', 'tags', 'cust', 'at'])
         && d.title is string && d.title.size() > 0 && d.title.size() <= 120
         && d.ownerName is string && d.ownerName.size() <= 20
         && d.size is int && d.size > 0
         && (d.dur is int || d.dur is float)
         && (d.mult is int || d.mult is float)
         && (!('drive' in d) || (d.drive is string && d.drive.matches('^[A-Za-z0-9_-]{10,100}$')))
+        && (!('tags' in d) || (d.tags is list && d.tags.size() <= 5))
+        && (!('cust' in d) || d.cust is bool)
         && d.at == request.time;
     }
     function okRun() {

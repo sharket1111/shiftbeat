@@ -382,6 +382,14 @@ input[type=number]{user-select:text;-webkit-user-select:text;width:100%;min-heig
 .btres{margin:4px 0 10px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.1);text-align:left;font-size:14px;line-height:1.7}.btres b{color:#ffe14d}.btres .win{font:400 22px 'Black Han Sans',sans-serif;text-align:center;color:#ffe14d}
 #plpop,#acpop{z-index:21}
 .gim .mb{display:block;font:700 11px 'Noto Sans KR',sans-serif;opacity:.75;margin-top:2px}#radbtn .mb{display:inline;margin-left:6px}.gmmul{color:#ffe14d;font-weight:700}
+.pop.full{padding:0;place-items:stretch}.pop.full .popcard{max-width:none;max-height:none;height:100%;height:100dvh;border-radius:0;padding:14px max(14px,calc((100vw - 720px)/2));animation:scrInR .3s both}
+@media (min-width:760px){.pop.full{place-items:stretch;padding-right:0}}
+.shtab{margin:8px 0}.shtab button{font-size:13px}
+.shq{width:100%;box-sizing:border-box;min-height:42px;border-radius:12px;border:0;padding:0 12px;font:inherit;font-size:15px;background:rgba(255,255,255,.92);color:#13208c;margin:0 0 6px}
+.shtags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}.shtags:empty{display:none}.shtags button,.tg{margin:0;padding:4px 10px;min-height:30px;border-radius:99px;font-size:12px;background:rgba(255,255,255,.12);color:var(--ink)}.shtags button.on{background:#ffe14d;color:#13208c}
+.tg{display:inline-block;min-height:0;padding:1px 7px;margin:2px 4px 0 0;font-size:11px;background:rgba(95,240,255,.18)}
+.shsongrow{display:grid;grid-template-columns:1fr auto;gap:6px;margin:0 0 6px}.shsongrow select{min-height:42px;border-radius:12px;border:0;padding:0 10px;font:inherit;font-size:14px;max-width:100%}.shsongrow .filebtn{margin:0}
+#drvup{margin:6px 0}#sharebtn{margin:8px 0 6px}
 .shrow{display:grid;grid-template-columns:1fr auto auto;gap:6px;align-items:center;padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.07);margin:0 0 6px}.shrow b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.shrow small{opacity:.75;font-size:12px}.shrow .mini{margin:0}
 #shbtn{margin:6px 0 0}
 .plrow #dybtn{background:#7dffb0;color:#13208c;font-weight:700}.plrow #pfbtn{background:rgba(255,255,255,.14)}
@@ -546,20 +554,6 @@ input[type=number]{user-select:text;-webkit-user-select:text;width:100%;min-heig
   </div>
  </div>
 </div>
-<div id="uppop" class="pop hide" role="dialog" aria-modal="true" aria-labelledby="uph">
- <div class="popcard">
-  <div class="pophead"><h2 id="uph">⤴️ 채보 공유</h2><button id="upclose" aria-label="채보 공유 닫기">✕</button></div>
-  <div class="popbody">
-      <p class="info" id="shinfo"></p>
-      <div class="drvbox" id="drvbox"><p class="optlbl">🔗 구글 드라이브 노래 링크 <button class="ib" type="button" aria-label="설명" data-i="(선택) 넣으면 받는 사람이 노래까지 한 번에 받아. 드라이브에서 공유를 &quot;링크가 있는 모든 사용자&quot;로 바꾼 링크만 돼">i</button></p>
-       <input id="drvlink" type="url" inputmode="url" placeholder="https://drive.google.com/file/d/..." aria-label="구글 드라이브 노래 링크">
-       <label class="drvok"><input type="checkbox" id="drvok"> 내가 만들었거나 공유해도 되는 곡이야</label></div>
-      <button class="mini wide" id="sharebtn">🌐 온라인에 채보 공유</button>
-      <button class="mini wide" id="packbtn">💾 곡 파일로 저장 (친구한테 보내기)</button>
-   <p class="info" id="upmsg"></p>
-  </div>
- </div>
-</div>
 <div id="prpop" class="pop hide" role="dialog" aria-modal="true" aria-labelledby="prh">
  <div class="popcard">
   <div class="pophead"><h2 id="prh">🔁 연습 설정 <button class="ib" type="button" aria-label="설명" data-i="원하는 구간만 골라서 느린 속도로 연습해. 연습한 판은 기록이랑 온라인 랭킹에 안 올라가">i</button></h2><button id="prclose" aria-label="연습 설정 닫기">✕</button></div>
@@ -606,10 +600,32 @@ input[type=number]{user-select:text;-webkit-user-select:text;width:100%;min-heig
  </div>
 </div>
 
-<div id="shpop" class="pop hide" role="dialog" aria-modal="true" aria-labelledby="shh">
+<div id="shpop" class="pop full hide" role="dialog" aria-modal="true" aria-labelledby="shh">
  <div class="popcard">
-  <div class="pophead"><h2 id="shh">🌐 공유 채보 <button class="ib" type="button" aria-label="설명" data-i="다른 사람이 올린 채보야. 🔗 표시가 있으면 노래까지 드라이브에서 한 번에 받아져. 없으면 같은 곡 파일이 내 목록에 있어야 받을 수 있어. 공유된 채보만 온라인 랭킹이 있어">i</button></h2><button id="shclose" aria-label="공유 채보 창 닫기">✕</button></div>
-  <div class="popbody"><div id="shlist"></div><p class="info" id="shmsg" style="min-height:18px"></p></div>
+  <div class="pophead"><h2 id="shh">🌐 온라인 공유 <button class="ib" type="button" aria-label="설명" data-i="다른 사람이 올린 채보를 받거나 내 곡을 올려. 🔗 표시가 있으면 노래까지 드라이브에서 한 번에 받아져. 없으면 같은 곡 파일이 내 목록에 있어야 받을 수 있어. 공유된 채보만 온라인 랭킹이 있어">i</button></h2><button id="shclose" aria-label="온라인 공유 닫기">✕</button></div>
+  <div class="seg full shtab" id="shtab" role="tablist"><button data-v="all" role="tab">🎵 전체</button><button data-v="cust" role="tab">✏️ 커스텀 채보</button><button data-v="up" role="tab">⤴️ 내 곡 올리기</button></div>
+  <div class="popbody">
+   <div id="shbrowse">
+    <input id="shq" class="shq" type="search" placeholder="곡 이름, 올린 사람, #태그로 찾기" aria-label="공유 채보 검색">
+    <div class="shtags" id="shtags"></div>
+    <div id="shlist"></div><p class="info" id="shmsg" style="min-height:18px"></p>
+   </div>
+   <div id="shup" class="hide">
+    <p class="optlbl">올릴 곡</p>
+    <div class="shsongrow"><select id="shsong" aria-label="올릴 곡"></select><label class="filebtn small" for="file">+ 새 곡</label></div>
+    <p class="info" id="shinfo"></p>
+    <p class="optlbl">태그 <button class="ib" type="button" aria-label="설명" data-i="쉼표나 띄어쓰기로 나눠서 최대 5개. 다른 사람이 태그로 검색해서 찾을 수 있어. 예: 보컬로이드, 빡셈, 힐링">i</button></p>
+    <input id="shtagin" class="shq" maxlength="80" placeholder="예: 보컬로이드 빡셈 힐링" aria-label="태그">
+    <div class="shtags" id="shtagpv"></div>
+    <div class="drvbox" id="drvbox"><p class="optlbl">🔗 구글 드라이브에 노래 <button class="ib" type="button" aria-label="설명" data-i="(선택) 노래도 같이 올리면 받는 사람이 노래까지 한 번에 받아. ☁️ 버튼을 누르면 로그인한 구글 계정 드라이브에 노래를 올리고 링크 공개까지 자동으로 해줘. 이미 올려둔 파일이 있으면 링크를 붙여넣어도 돼">i</button></p>
+     <label class="drvok"><input type="checkbox" id="drvok"> 내가 만들었거나 공유해도 되는 곡이야</label>
+     <button class="mini wide" id="drvup" type="button">☁️ 내 구글 드라이브에 노래 올리기</button>
+     <input id="drvlink" type="url" inputmode="url" placeholder="또는 드라이브 링크 붙여넣기: https://drive.google.com/file/d/..." aria-label="구글 드라이브 노래 링크"></div>
+    <button class="big" id="sharebtn">🌐 온라인에 채보 공유</button>
+    <button class="mini wide" id="packbtn">💾 곡 파일로 저장 (친구한테 보내기)</button>
+    <p class="info" id="upmsg"></p>
+   </div>
+  </div>
  </div>
 </div>
 
@@ -1943,7 +1959,6 @@ addEventListener('keydown',e=>{
  if(!$('sspop').classList.contains('hide')){if(e.code==='Escape')closeSs();return}
  if(!$('prpop').classList.contains('hide')){if(e.code==='Escape')closePr();return}
  if(!$('ggpop').classList.contains('hide')){if(e.code==='Escape')closeGg();return}
- if(!$('uppop').classList.contains('hide')){if(e.code==='Escape')closeUp();return}
  if(e.code==='Escape'){if(state==='menu'){goBack();return}state==='play'||state==='cnt'?pause():state==='pause'&&resume();return}
  if((e.code==='Space'||e.code==='Enter')&&((state==='menu'&&scr==='play')||state==='result')&&document.activeElement.tagName!=='BUTTON'){e.preventDefault();if(state==='menu'&&FLOW==='multi')multiGo();else if(state==='menu')goNormal();else start()}
 });
@@ -2072,7 +2087,7 @@ $('vidfile').addEventListener('change',e=>{
 });
 $('vidoff').onclick=()=>{if(!my)return;my.video=null;my.vself=false;delete my.rec.vblob;delete my.rec.vid;delete my.rec.vtype;setVid(null,null);paintVid();persist(my)};
 function setMode(m){
- mode=m;setTimeout(renderRecents,0);if(scr==='song'&&state==='menu'&&m==='custom')setTimeout(()=>{if(FLOW==='edit'){if(mode==='custom'&&my&&my.buf)openEd();else $('anal').textContent='채보 직접 만들기는 내가 넣은 곡만 돼. + 곡 추가로 곡을 넣어줘';return}goScr('play')},120);const c=m==='custom'&&my;
+ mode=m;setTimeout(renderRecents,0);if(scr==='song'&&state==='menu'&&m==='custom'&&$('shpop').classList.contains('hide'))setTimeout(()=>{if(FLOW==='edit'){if(mode==='custom'&&my&&my.buf)openEd();else $('anal').textContent='채보 직접 만들기는 내가 넣은 곡만 돼. + 곡 추가로 곡을 넣어줘';return}goScr('play')},120);const c=m==='custom'&&my;
  $('mypanel').classList.toggle('hide',!c);$('sscustom').classList.toggle('hide',!c);$('upbtn').classList.toggle('hide',!c);$('demopanel').classList.toggle('hide',!!c);
  $('songname').textContent=c?my.name:'데모 비트';setTimeout(marq,0);
  if(c&&my.video)setVid(my.video,my.rec&&my.rec.id+(my.vself?'s':'b'));if(c)paintVid();
@@ -2136,6 +2151,7 @@ function renderRecents(){
   const gb=grB(Object.entries(recB(r)||{}).filter(([k,o])=>o&&o.score).map(([k,o])=>[k.split('|')[0],o.br||o.rank]));
   return `<div class="ritem" style="animation-delay:${i*40}ms"><button class="rpin${r.pin?' on':''}" data-pin="${esc(r.id)}" aria-label="${esc(r.name)} ${r.pin?'고정 풀기':'고정하기'}">${r.pin?'★':'☆'}</button><button class="rplay${my&&my.rec&&my.rec.id===r.id&&mode==='custom'?' now':''}" data-id="${esc(r.id)}"><span class="rtx"><b class="mq">${esc(r.name)}</b><small>${mm(r.dur||0)} · ${info}</small></span>${gb}</button><button class="rdel" data-del="${esc(r.id)}" aria-label="${esc(r.name)} 목록에서 지우기">✕</button></div>`;
  }).join('');
+ try{if(!$('shpop').classList.contains('hide')&&SHT==='up')paintShUp()}catch(e){}
  marq();
 }
 // 곡별 최고 등급 배지: [[난이도, 등급], ...] 중 제일 좋은 것 (같으면 더 어려운 난이도)
@@ -2939,7 +2955,8 @@ async function shareSong(){
   }
   st.textContent='채보 올리는 중';
   let id=S.rec.shared&&S.rec.shared.own?S.rec.shared.id:null;
-  const meta={title:S.name.slice(0,120),owner:OL.user.uid,ownerName:olName(),size:S.rec.size,dur:+(S.rec.dur||0).toFixed(2),mult:S.mult,man:clean(S.man||null),sec:clean(S.sec||null),at:F.serverTimestamp()};if(did)meta.drive=did;
+  const tags=tagsOf($('shtagin').value);S.rec.tags=tags;
+  const meta={title:S.name.slice(0,120),owner:OL.user.uid,ownerName:olName(),size:S.rec.size,dur:+(S.rec.dur||0).toFixed(2),mult:S.mult,man:clean(S.man||null),sec:clean(S.sec||null),tags,cust:DORD.some(d=>!!(S.charts[pk(d)]&&S.charts[pk(d)].ed)),at:F.serverTimestamp()};if(did)meta.drive=did;
   if(id)await F.setDoc(F.doc(FBS.db,'songs',id),meta);else id=(await F.addDoc(F.collection(FBS.db,'songs'),meta)).id;
   const big=DORD.find(d=>JSON.stringify(S.charts[pk(d)]).length>950000);if(big){st.textContent=`${DN[big]} 채보에 넣은 사진이 너무 커서 공유가 안 돼. 에디터에서 사진 몇 장 빼줘`;return}
   for(const d of DORD)await F.setDoc(F.doc(FBS.db,'songs',id,'charts',d),{raw:clean(S.charts[pk(d)])});
@@ -2948,15 +2965,98 @@ async function shareSong(){
  }catch(e){st.textContent='공유 못 했어. 파이어베이스 규칙을 새로 붙여넣었는지 확인해줘'}
 }
 $('sharebtn').onclick=shareSong;
-let shDocs=[];
+let shDocs=[],SHT='all',SHF='';
 async function loadSh(){
- const L=$('shlist'),m=$('shmsg');L.innerHTML='<p class="info">불러오는 중</p>';
- try{await fbLoad();const F=FBS.F,s=await F.getDocs(F.query(F.collection(FBS.db,'songs'),F.orderBy('at','desc'),F.limit(40)));
-  shDocs=s.docs.map(d=>({id:d.id,...d.data()}));
-  L.innerHTML=shDocs.length?shDocs.map(d=>{const have=recents.some(r=>r.size===d.size),near=!have&&recents.some(r=>Math.abs((r.dur||0)-d.dur)<1),mine=OL.user&&d.owner===OL.user.uid;
-   return `<div class="shrow"><div style="min-width:0"><b class="mq">${escH(d.title||'?')}</b><small>${escH(d.ownerName||'?')} · ${mm(d.dur||0)} · ${have?'✓ 내 목록에 있음':d.drive?'🔗 드라이브에서 노래까지 받기':near?'비슷한 곡 있음':'곡 파일 필요'}</small></div><button class="mini" data-get="${escH(d.id)}">받기</button>${mine?`<button class="mini" data-sdel="${escH(d.id)}" aria-label="${escH(d.title||'')} 공유 지우기">✕</button>`:''}</div>`}).join(''):'<p class="info">아직 공유된 채보가 없어. 내 곡 열고 🌐 온라인에 채보 공유를 눌러봐!</p>';setTimeout(marq,30);
- }catch(e){L.innerHTML='<p class="info">공유 채보를 못 불러왔어. 인터넷이 되는지 확인하거나 GitHub 페이지 버전(sharket1111.github.io/shiftbeat)에서 열어봐</p>'}
+ const L=$('shlist');L.innerHTML='<p class="info">불러오는 중</p>';$('shtags').innerHTML='';
+ try{await fbLoad();const F=FBS.F,s=await F.getDocs(F.query(F.collection(FBS.db,'songs'),F.orderBy('at','desc'),F.limit(100)));
+  shDocs=s.docs.map(d=>({id:d.id,...d.data()}));shPaint();
+ }catch(e){shDocs=null;L.innerHTML='<p class="info">공유 채보를 못 불러왔어. 인터넷이 되는지 확인하거나 GitHub 페이지 버전(sharket1111.github.io/shiftbeat)에서 열어봐</p>'}
 }
+// 태그: 쉼표·띄어쓰기·#으로 나눔, 최대 5개, 하나에 12글자까지
+const tagsOf=s=>[...new Set(String(s||'').split(/[,\s#]+/).map(t=>t.trim().toLowerCase().slice(0,12)).filter(Boolean))].slice(0,5);
+const dTags=d=>Array.isArray(d.tags)?d.tags.filter(t=>typeof t==='string').slice(0,5):[];
+function shPaint(){
+ const L=$('shlist');if(!shDocs)return;const q=String($('shq').value||'').trim().toLowerCase().replace(/^#/,''),cu=SHT==='cust';
+ const base=shDocs.filter(d=>!cu||d.cust===true);
+ const docs=base.filter(d=>(!SHF||dTags(d).includes(SHF))&&(!q||String(d.title||'').toLowerCase().includes(q)||String(d.ownerName||'').toLowerCase().includes(q)||dTags(d).some(t=>t.includes(q))));
+ const cnt={};for(const d of base)for(const t of dTags(d))cnt[t]=(cnt[t]||0)+1;
+ const top=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]).slice(0,12);if(SHF&&!top.includes(SHF))top.unshift(SHF);
+ $('shtags').innerHTML=top.map(t=>`<button type="button" data-tag="${escH(t)}"${t===SHF?' class="on"':''}>#${escH(t)}</button>`).join('');
+ L.innerHTML=docs.length?docs.map(d=>{const have=recents.some(r=>r.size===d.size),near=!have&&recents.some(r=>Math.abs((r.dur||0)-d.dur)<1),mine=OL.user&&d.owner===OL.user.uid;
+   return `<div class="shrow"><div style="min-width:0"><b class="mq">${d.cust===true?'✏️ ':''}${escH(d.title||'?')}</b><small>${escH(d.ownerName||'?')} · ${mm(d.dur||0)} · ${have?'✓ 내 목록에 있음':d.drive?'🔗 드라이브에서 노래까지 받기':near?'비슷한 곡 있음':'곡 파일 필요'}</small>${dTags(d).length?`<div>${dTags(d).map(t=>`<span class="tg">#${escH(t)}</span>`).join('')}</div>`:''}</div><button class="mini" data-get="${escH(d.id)}">받기</button>${mine?`<button class="mini" data-sdel="${escH(d.id)}" aria-label="${escH(d.title||'')} 공유 지우기">✕</button>`:''}</div>`}).join('')
+  :`<p class="info">${base.length?'찾는 채보가 없어. 다른 말로 찾아봐':cu?'아직 공유된 커스텀 채보가 없어. 채보 에디터로 만든 채보를 공유하면 여기 나와':'아직 공유된 채보가 없어. ⤴️ 내 곡 올리기에서 첫 채보를 올려봐!'}</p>`;
+ setTimeout(marq,30);
+}
+function shTab(v){
+ SHT=v;for(const b of $('shtab').children){b.classList.toggle('on',b.dataset.v===v);b.setAttribute('aria-selected',String(b.dataset.v===v))}
+ $('shbrowse').classList.toggle('hide',v==='up');$('shup').classList.toggle('hide',v!=='up');
+ if(v==='up')paintShUp();else if(shDocs)shPaint();else loadSh();
+}
+function paintShUp(){
+ const sel=$('shsong'),cv=mode==='custom'&&my&&my.rec?String(my.rec.id):'';
+ const opts=(recents.length?(cv?[]:[['','곡을 골라줘']]):[['','곡 없음. + 새 곡으로 넣어줘']]).concat(recents.map(r=>[String(r.id),r.name]));
+ sel.innerHTML=opts.map(([v,n])=>`<option value="${escH(v)}">${escH(n)}</option>`).join('');sel.value=cv;
+ const ok=!!cv;$('sharebtn').disabled=!ok;$('packbtn').disabled=!ok;$('drvup').disabled=!ok;
+ if(ok){paintShare();if($('shtagin')._for!==my.rec.id){$('shtagin')._for=my.rec.id;$('shtagin').value=(my.rec.tags||[]).join(' ')}}else{$('shinfo').textContent='';$('drvbox').classList.add('hide')}
+ shTagPv();
+}
+function shTagPv(){$('shtagpv').innerHTML=tagsOf($('shtagin').value).map(t=>`<span class="tg">#${escH(t)}</span>`).join('')}
+$('shtagin').addEventListener('input',shTagPv);
+$('shtagin').addEventListener('change',()=>{if(!my||!my.rec)return;my.rec.tags=tagsOf($('shtagin').value);persist(my)});
+$('shsong').addEventListener('change',async e=>{
+ const v=e.target.value;if(!v)return;const m=$('upmsg');
+ try{m.textContent='곡 여는 중';const full=await tx('readonly',s=>s.get(isNaN(+v)?v:(recents.find(r=>String(r.id)===v)||{}).id));if(!full)throw 0;await openRec(full);m.textContent='';paintShUp()}catch(err){m.textContent='그 곡을 못 열었어'}
+});
+$('shq').addEventListener('input',()=>shPaint());
+$('shtab').addEventListener('click',e=>{const b=e.target.closest('button');if(b)shTab(b.dataset.v)});
+/* 드라이브 자동 업로드: 로그인한 구글 계정에 '이 앱이 만든 파일만' 권한(drive.file)을 받아서 올리고, 링크 있는 사람 누구나 보기로 공개 */
+let DRVT=null;
+async function driveToken(){
+ if(DRVT&&Date.now()<DRVT.exp)return DRVT.tok;
+ const U=FBS.U,p=new U.GoogleAuthProvider();p.addScope('https://www.googleapis.com/auth/drive.file');
+ const r=await U.reauthenticateWithPopup(OL.user,p),c=U.GoogleAuthProvider.credentialFromResult(r);
+ if(!c||!c.accessToken)throw new Error('notoken');DRVT={tok:c.accessToken,exp:Date.now()+50*60e3};return c.accessToken;
+}
+async function driveErr(r){let j=null;try{j=await r.json()}catch(e){}const er=j&&j.error,why=er&&er.errors&&er.errors[0]&&er.errors[0].reason||'',msg=String(er&&er.message||'');
+ if(why==='accessNotConfigured'||/has not been used|is disabled/.test(msg))return new Error('apioff');if(r.status===401){DRVT=null;return new Error('expired')}if(why==='insufficientPermissions'||r.status===403)return new Error('scope');return new Error('http'+r.status)}
+function sniffType(u,S){
+ if(S.rec.vid==='self')return S.rec.vtype||'video/mp4';const s=String.fromCharCode(...u.slice(0,12));
+ if(s.startsWith('ID3')||(u[0]===0xFF&&(u[1]&0xE0)===0xE0))return 'audio/mpeg';if(s.startsWith('RIFF'))return 'audio/wav';if(s.startsWith('OggS'))return 'audio/ogg';if(s.startsWith('fLaC'))return 'audio/flac';if(s.slice(4,8)==='ftyp')return 'audio/mp4';return 'application/octet-stream';
+}
+const MEXT={'audio/mpeg':'.mp3','audio/wav':'.wav','audio/ogg':'.ogg','audio/flac':'.flac','audio/mp4':'.m4a','video/mp4':'.mp4'};
+async function driveUpload(S,onp){
+ const tok=await driveToken(),bytes=new Uint8Array(S.rec.data),type=sniffType(bytes,S),name=S.name.replace(/[\\/:*?"<>|]/g,'_').slice(0,90)+(MEXT[type]||''),auth={Authorization:'Bearer '+tok};
+ const put=(url,method,body,hdr)=>new Promise((res,rej)=>{const x=new XMLHttpRequest();x.open(method,url);for(const k in hdr)x.setRequestHeader(k,hdr[k]);x.upload.onprogress=e=>{if(e.lengthComputable&&onp)onp(e.loaded/e.total)};x.onload=()=>{if(x.status>=200&&x.status<300){try{res(JSON.parse(x.responseText).id)}catch(e){rej(new Error('parse'))}}else rej(new Error(x.status===401?'expired':x.status===403?'scope':'http'+x.status))};x.onerror=()=>rej(new Error('net'));x.send(body)});
+ let id=null;
+ const init=await fetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=resumable&fields=id',{method:'POST',headers:{...auth,'Content-Type':'application/json; charset=UTF-8','X-Upload-Content-Type':type},body:JSON.stringify({name,mimeType:type,description:'SHIFTBEAT song'})});
+ if(!init.ok)throw await driveErr(init);
+ const loc=init.headers.get('Location');
+ if(loc)id=await put(loc,'PUT',bytes,{'Content-Type':type});
+ else{const bd='sb'+Date.now().toString(36),head=`--${bd}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify({name,mimeType:type})}\r\n--${bd}\r\nContent-Type: ${type}\r\n\r\n`;
+  id=await put('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id','POST',new Blob([head,bytes,`\r\n--${bd}--`]),{...auth,'Content-Type':`multipart/related; boundary=${bd}`})}
+ if(!id||!DRV_RE.test(id))throw new Error('noid');
+ const pr=await fetch(`https://www.googleapis.com/drive/v3/files/${id}/permissions`,{method:'POST',headers:{...auth,'Content-Type':'application/json'},body:JSON.stringify({role:'reader',type:'anyone'})});
+ if(!pr.ok)throw await driveErr(pr);
+ return id;
+}
+function driveMsg(e){const c=e&&e.code||'',m=e&&e.message||'';
+ if(c==='auth/popup-blocked')return '권한 창이 막혔어. 버튼을 다시 눌러줘';
+ if(c==='auth/popup-closed-by-user'||c==='auth/cancelled-popup-request')return '권한 창을 닫았어. 다시 눌러서 허용해줘';
+ if(c==='auth/user-mismatch')return '로그인한 구글 계정이랑 같은 계정을 골라줘';
+ if(m==='apioff')return '구글 클라우드 프로젝트 shiftbeat-85d77에서 Google Drive API가 꺼져 있어. 켜고 다시 해봐';
+ if(m==='scope')return '드라이브 권한이 허용 안 됐어. 다시 눌러서 구글 드라이브 권한에 체크해줘';
+ if(m==='expired')return '권한이 만료됐어. 한 번 더 눌러줘';
+ return `드라이브에 못 올렸어 (${String(c||m).slice(0,40)}). 직접 올리고 링크를 붙여넣어도 돼`;
+}
+$('drvup').onclick=async()=>{
+ const st=$('anal');if(!my||!my.rec||!my.rec.data){st.textContent='먼저 올릴 곡을 골라줘';return}
+ if(!OL.user||!FBS){st.textContent='드라이브에 올리려면 첫 화면 오른쪽 위 🔑 로그인으로 구글 로그인해줘';return}
+ if(!$('drvok').checked){st.textContent='드라이브에 올리기 전에 "공유해도 되는 곡이야"에 체크해줘';return}
+ const b=$('drvup'),S=my;b.disabled=true;
+ try{st.textContent='구글 드라이브 권한 확인 중. 뜨는 창에서 허용해줘';const id=await driveUpload(S,p=>{st.textContent=`드라이브에 올리는 중 ${Math.round(p*100)}%`});
+  $('drvlink').value=driveView(id);S.rec.drive=id;persist(S);st.textContent='☁️ 드라이브에 올리고 링크 공개까지 했어! 이제 🌐 온라인에 채보 공유를 누르면 노래도 같이 걸려';
+ }catch(e){st.textContent=driveMsg(e)}finally{b.disabled=false}
+};
 async function getShared(id,mEl){
  const m=mEl||$('shmsg'),F=FBS.F;m.textContent='채보 받는 중';
  try{
@@ -2991,10 +3091,10 @@ async function delShared(id){
   await loadRecents();paintShare();m.textContent='공유를 지웠어';loadSh();
  }catch(e){m.textContent='못 지웠어. 다시 해봐'}
 }
-function openSh(){$('shmsg').textContent='';$('shpop').classList.remove('hide');setTimeout(()=>$('shclose').focus(),50);loadSh()}
+function openSh(v){$('shmsg').textContent='';$('upmsg').textContent='';$('shpop').classList.remove('hide');setTimeout(()=>$('shclose').focus(),50);shDocs=null;shTab(typeof v==='string'?v:'all')}
 function closeSh(){if($('shpop').classList.contains('hide'))return;$('shpop').classList.add('hide');if(state==='menu')$('shbtn').focus()}
-$('shbtn').onclick=openSh;$('shclose').onclick=closeSh;
-$('shpop').addEventListener('click',e=>{if(e.target.id==='shpop'){closeSh();return}const b=e.target.closest('button');if(!b)return;if(b.dataset.get)getShared(b.dataset.get);else if(b.dataset.sdel)delShared(b.dataset.sdel)});
+$('shbtn').onclick=()=>openSh('all');$('shclose').onclick=closeSh;
+$('shpop').addEventListener('click',e=>{if(e.target.id==='shpop'){closeSh();return}const b=e.target.closest('button');if(!b)return;if(b.dataset.tag!=null){SHF=SHF===b.dataset.tag?'':b.dataset.tag;shPaint();return}if(b.dataset.get)getShared(b.dataset.get);else if(b.dataset.sdel)delShared(b.dataset.sdel)});
 
 /* ===== 37차: 판정 그래프 · 고스트 · 데일리 챌린지 · 업적/칭호/프로필 · 채보 에디터 ===== */
 let HITS=[],GHS=[],GHO=null,GHT=0;
@@ -3407,18 +3507,17 @@ $('edtest').onclick=async()=>{const p=ED.pos;if(!await edSave())return;closeEd(t
 // 곡 옆 ⚙️(BPM·배경 영상)이랑 공유 버튼 팝업
 function openSs(){$('ssmsg').textContent='';$('sspop').classList.remove('hide');setTimeout(()=>$('ssclose').focus(),50)}
 function closeSs(){if($('sspop').classList.contains('hide'))return;$('sspop').classList.add('hide');if(state==='menu')$('ssbtn').focus()}
-function openUp(){if(!my)return;$('upmsg').textContent='';paintShare();$('uppop').classList.remove('hide');setTimeout(()=>$('upclose').focus(),50)}
-function closeUp(){if($('uppop').classList.contains('hide'))return;$('uppop').classList.add('hide');if(state==='menu')$('upbtn').focus()}
+function openUp(){if(!my)return;openSh('up')}
 $('ssbtn').onclick=openSs;$('ssclose').onclick=closeSs;$('sspop').addEventListener('click',e=>{if(e.target.id==='sspop')closeSs()});
-$('upbtn').onclick=openUp;$('upclose').onclick=closeUp;$('uppop').addEventListener('click',e=>{if(e.target.id==='uppop')closeUp()});
+$('upbtn').onclick=openUp;
 // 팝업 열려 있을 때 안내 문구(#anal)를 팝업 안에도 보여줌
-try{new MutationObserver(()=>{const t=$('anal').textContent;if(!$('uppop').classList.contains('hide'))$('upmsg').textContent=t;if(!$('sspop').classList.contains('hide'))$('ssmsg').textContent=t}).observe($('anal'),{childList:true,characterData:true,subtree:true})}catch(e){}
+try{new MutationObserver(()=>{const t=$('anal').textContent;if(!$('shpop').classList.contains('hide')&&SHT==='up')$('upmsg').textContent=t;if(!$('sspop').classList.contains('hide'))$('ssmsg').textContent=t}).observe($('anal'),{childList:true,characterData:true,subtree:true})}catch(e){}
 $('bpmedit').addEventListener('click',()=>$('sspop').classList.add('hide'),true);$('secedit').addEventListener('click',()=>$('sspop').classList.add('hide'),true);
 
 // 솔로 / 멀티 / 채보 만들기 흐름: 같은 곡 선택·플레이 설정 화면을 같이 씀
 let FLOW='solo';
 // 버전: GitHub 페이지가 옛날 파일을 캐시해서 보여주면 새 버전으로 자동 새로고침
-const BUILD='r45';
+const BUILD='r46';
 try{$('verv').textContent=BUILD}catch(e){}
 if(typeof location!=='undefined'&&/github\.io$/.test(location.hostname)&&window.fetch)fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();if(!/^r\d+$/.test(v)||v===BUILD)return;let tried='';try{tried=sessionStorage.getItem('sb_upd')||''}catch(e){}if(tried===v)return;try{sessionStorage.setItem('sb_upd',v)}catch(e){}location.replace(location.pathname+'?v='+v)}).catch(()=>{});
 function paintFlow(){
