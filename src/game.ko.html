@@ -216,6 +216,7 @@ details.deco[open]>*:not(summary){animation:rise .3s both}
 .mright .optlbl{margin:6px 0 4px}
 .seg.full{width:100%;margin:0 0 8px}
 .seg.full button{flex:1;padding:0 4px}
+#dif,#rbdif{display:grid;grid-template-columns:repeat(3,1fr)}
 #dif button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:48px;padding:0 2px;font-size:13px;line-height:1.15;word-break:keep-all}
 #dif button em{font-style:normal;font-size:11px;font-weight:700;opacity:.75}
 #dif button[data-v=extreme] em,#dif button[data-v=master] em{color:#ff5fa8;opacity:1}
@@ -345,7 +346,7 @@ input[type=number]{user-select:text;-webkit-user-select:text;width:100%;min-heig
     <div class="songbox">
      <b id="songname" class="mq">데모 비트</b>
      <p class="optlbl">난이도 <small>Lv 숫자가 클수록 어려움 · 익스트림까지는 두 손가락으로 칠 수 있음</small></p>
-     <div class="seg full" id="dif"><button data-v="easy">쉬움<em>Lv -</em></button><button data-v="normal">보통<em>Lv -</em></button><button data-v="mid">어려움<em>Lv -</em></button><button data-v="hard">익스트림<em>Lv -</em></button><button data-v="extreme">마스터<em>Lv -</em></button><button data-v="master">그랜드<br>마스터<em>Lv -</em></button></div>
+     <div class="seg full" id="dif"><button data-v="easy">쉬움<em>Lv -</em></button><button data-v="normal">보통<em>Lv -</em></button><button data-v="mid">어려움<em>Lv -</em></button><button data-v="hard">익스트림<em>Lv -</em></button><button data-v="extreme">마스터<em>Lv -</em></button><button data-v="master">그랜드마스터<em>Lv -</em></button></div>
      <div id="demopanel"><p class="info">게임이 실시간으로 합성하는 곡. 끝부분에 BPM이 120에서 140으로 빨라짐</p></div>
      <div id="mypanel" class="hide">
       <p class="optlbl">BPM <b id="bpmv"></b> <small>박자가 안 맞으면 바꿔봐</small></p>
