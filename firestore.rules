@@ -50,6 +50,43 @@ service cloud.firestore {
           && get(/databases/$(database)/documents/songs/$(id)).data.owner == request.auth.uid;
       }
     }
+    // 에셋 스토어: 목록은 누구나 읽기, 올린 사람만 고치기·지우기. 사진 원본은 blob/full, 신고는 reports/{내 uid} (읽기는 콘솔에서만)
+    match /assets/{id} {
+      allow read: if true;
+      allow create: if request.auth != null && request.resource.data.owner == request.auth.uid && okAsset();
+      allow update: if request.auth != null && resource.data.owner == request.auth.uid
+        && request.resource.data.owner == resource.data.owner && okAsset();
+      allow delete: if request.auth != null && resource.data.owner == request.auth.uid;
+      match /blob/{b} {
+        allow read: if true;
+        allow create, update: if request.auth != null && b == 'full'
+          && get(/databases/$(database)/documents/assets/$(id)).data.owner == request.auth.uid
+          && request.resource.data.keys().hasOnly(['data']) && request.resource.data.data is string
+          && request.resource.data.data.size() <= 450000
+          && request.resource.data.data.matches('^data:image/jpeg;base64,.*');
+        allow delete: if request.auth != null
+          && get(/databases/$(database)/documents/assets/$(id)).data.owner == request.auth.uid;
+      }
+      match /reports/{uid} {
+        allow create: if request.auth != null && request.auth.uid == uid
+          && request.resource.data.keys().hasOnly(['why', 'at'])
+          && request.resource.data.why is string && request.resource.data.why.size() <= 200
+          && request.resource.data.at == request.time;
+      }
+    }
+    function okAsset() {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['kind', 'title', 'tags', 'owner', 'ownerName', 'thumb', 'drive', 'size', 'dur', 'at'])
+        && d.kind in ['img', 'vid', 'song']
+        && d.title is string && d.title.size() > 0 && d.title.size() <= 60
+        && d.ownerName is string && d.ownerName.size() <= 20
+        && (!('tags' in d) || (d.tags is list && d.tags.size() <= 5))
+        && (!('thumb' in d) || (d.thumb is string && d.thumb.size() <= 40000))
+        && (!('drive' in d) || (d.drive is string && d.drive.matches('^[A-Za-z0-9_-]{10,100}$')))
+        && d.size is int && d.size >= 0
+        && (!('dur' in d) || d.dur is int || d.dur is float)
+        && d.at == request.time;
+    }
     function okUser() {
       let d = request.resource.data;
       return d.keys().hasOnly(['name', 'at', 'p', 't', 'c'])
