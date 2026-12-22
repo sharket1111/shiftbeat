@@ -208,7 +208,7 @@ details.deco[open]>*:not(summary){animation:rise .3s both}
 .recent{margin:0}
 .ritem .rpin.demo{color:#ffe14d;font-size:18px;pointer-events:none}
 .ritem .rplay small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.rempty{font-size:13px;opacity:.75;padding:8px 4px}
+.rempty{display:flex;flex-direction:column;gap:6px;align-items:center;text-align:center;padding:26px 12px;margin:6px 0;border:2px dashed rgba(255,255,255,.22);border-radius:16px;font-size:13px;opacity:.9;animation:rise .4s both}.rempty b{font-size:17px}
 #anal{font-size:12px;margin:6px 0 0;line-height:1.35}
 .lnote{font-size:12px;margin-top:10px}
 .mright .songbox{margin:0 0 12px;padding:10px}
@@ -400,7 +400,24 @@ input[type=number]{user-select:text;-webkit-user-select:text;width:100%;min-heig
 .edtime{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;margin:6px 0}.edtime b{font:400 18px 'Black Han Sans',sans-serif;min-width:48px}.edtime input{width:100%}
 .edbtns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin:0 0 8px}.edbtns .mini{margin:0;font-size:12px}#edplay.on{background:#ff5fa8;color:#fff}
 .edpads{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 8px}.edpads button{min-height:84px;font:400 26px 'Black Han Sans',sans-serif;background:rgba(255,255,255,.12);color:var(--ink);touch-action:none}.edpads button.on{background:#ffe14d;color:#13208c}
-.edchk{display:flex;gap:6px;align-items:center;font-size:13px;margin:0 0 4px}
+.edtime{grid-template-columns:auto auto 1fr auto!important}#edplay{margin:0;min-width:44px;font-size:16px}
+.edrow2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 6px}.edrow2 .seg{margin:0}.edrow2 .seg button{font-size:12px;padding:6px 2px}
+.edtab{margin:2px 0 8px}.edbtns{grid-template-columns:1fr 1fr!important}
+.edpv{width:100%;display:block;border-radius:12px;background:#0b1250;touch-action:none;margin:0 0 6px}
+.edat{margin:4px 0}.edat b{color:#ffe14d}
+.edkinds{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:0 0 6px}.edkinds button{margin:0;padding:6px 2px;font-size:11.5px;line-height:1.25;min-height:44px;border-radius:10px;background:rgba(255,255,255,.1);color:var(--ink)}.edkinds button.on{background:#ffe14d;color:#13208c}
+.edform{background:rgba(0,0,0,.22);border-radius:12px;padding:8px;margin:0 0 8px;animation:rise .25s both}.edform:empty{display:none}
+.edform .seg{margin:0 0 6px}.edform .seg button{font-size:12px;padding:6px 2px}.edform p{margin:2px 0 4px;font-size:12px;opacity:.8}
+.edsl{display:grid;grid-template-columns:64px 1fr 48px;gap:6px;align-items:center;font-size:12px;margin:0 0 4px}.edsl input{width:100%}.edsl b{text-align:right;font-weight:700}
+.edform input[type=text]{width:100%;box-sizing:border-box;padding:8px 10px;border-radius:10px;border:0;font:inherit;margin:0 0 6px}
+.edmed{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px}.edmed button{margin:0;width:62px;height:62px;padding:0;border-radius:10px;overflow:hidden;background:rgba(255,255,255,.12) center/cover no-repeat;color:var(--ink);font-size:11px;border:2px solid transparent;position:relative}.edmed button.on{border-color:#ffe14d}.edmed button i{position:absolute;right:2px;top:0;font-style:normal;font-size:13px;text-shadow:0 0 3px #000}
+.edadd{width:100%;margin:2px 0 0}
+.edevh{display:flex;justify-content:space-between;align-items:center;gap:6px}.edevh .optlbl{margin:4px 0}.edevh .mini{margin:0;font-size:12px}
+.edevl{max-height:190px;overflow:auto;margin:4px 0 10px;border-radius:10px;background:rgba(0,0,0,.18)}
+.edev{display:grid;grid-template-columns:auto 1fr auto;gap:6px;align-items:center;padding:4px 6px;border-bottom:1px solid rgba(255,255,255,.07);font-size:13px}.edev.near{background:rgba(255,225,77,.16)}
+.edev button{margin:0;min-height:32px;padding:2px 8px;font-size:12px;background:rgba(255,255,255,.1);color:var(--ink)}.edev .edevt{font-weight:700;min-width:58px}.edev span{text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.edempty{padding:12px;font-size:12px;opacity:.7;text-align:center}
+#edtest{margin-top:6px}
 .rbset{margin:8px 0 4px;padding:10px;border-radius:14px;background:rgba(255,255,255,.07)}.rbset .optlbl{margin:0 0 4px}.rbset .info{margin:0 0 8px}#rbctl{display:grid;gap:8px}#rbsong{min-height:42px;border-radius:12px;border:0;padding:0 10px;font:700 14px 'Noto Sans KR',sans-serif;background:rgba(255,255,255,.92);color:#13208c;max-width:100%}#rbdif button{padding:0 4px;font-size:13px;flex:1}#rbmod{padding-left:0}#rbmod button{min-height:36px}
 .rbcode{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;margin:0 0 8px}.rbcode b{font:400 32px 'Black Han Sans',sans-serif;letter-spacing:4px;color:#ffe14d;text-align:center}.rbcode .mini{margin:0}
 #rbcode{text-transform:uppercase;letter-spacing:3px}
@@ -628,18 +645,29 @@ input[type=number]{user-select:text;-webkit-user-select:text;width:100%;min-heig
 
 <div id="edpop" class="pop hide" role="dialog" aria-modal="true" aria-labelledby="edh">
  <div class="popcard edcard">
-  <div class="pophead"><h2 id="edh">✏️ 채보 에디터 <button class="ib" type="button" aria-label="설명" data-i="노래를 틀어놓고 레인을 누르면 그 자리에 노트가 찍혀. 꾹 누르면 롱노트. 박자 단위에 맞춰 자동으로 맞춰지고, 느린 배속으로 찍어도 돼">i</button></h2><button id="edclose" aria-label="채보 에디터 닫기">✕</button></div>
+  <div class="pophead"><h2 id="edh">✏️ 채보 에디터 <button class="ib" type="button" aria-label="설명" data-i="🎵 노트: 노래를 틀어놓고 아래 버튼을 누르면 그 자리에 노트가 찍혀. 꾹 누르면 롱노트. 위 타임라인을 눌러도 노트가 생기고, 있는 노트를 누르면 지워져. 옆으로 끌면 롱노트. 🎬 연출: 판정선 이동·회전, 레인 자리 옮기기, 속도 변화, 기믹, 배경 사진·영상, 글자, 효과를 지금 위치에 넣을 수 있어">i</button></h2><button id="edclose" aria-label="채보 에디터 닫기">✕</button></div>
   <div class="popbody">
    <p class="info" style="margin:0 0 6px" id="edinfo"></p>
    <div class="seg full dseg" id="eddif"><button data-v="easy">쉬움</button><button data-v="normal">보통</button><button data-v="mid">어려움</button><button data-v="hard">익스트림</button><button data-v="extreme">마스터</button><button data-v="master">그랜드<wbr>마스터</button></div>
-   <canvas id="edcv" class="edcv" height="160"></canvas>
-   <div class="edtime"><b id="edt">0:00</b><input type="range" id="edseek" min="0" max="1000" value="0" aria-label="곡 위치"><span id="edn">노트 0개</span></div>
-   <div class="seg full" id="edq"><button data-v="4">1/4박</button><button data-v="2">1/2박</button><button data-v="1">1박</button></div>
-   <div class="seg full" id="edrate"><button data-v="1">1배속</button><button data-v=".75">0.75배</button><button data-v=".5">0.5배</button></div>
-   <div class="edbtns"><button class="mini" id="edplay">▶ 재생하면서 찍기</button><button class="mini" id="edundo">↩ 마지막 노트 지우기</button><button class="mini" id="edclear">🗑 전부 지우기</button></div>
-   <div class="edpads" id="edpads"><button data-l="0">D</button><button data-l="1">F</button><button data-l="2">J</button><button data-l="3">K</button></div>
-   <label class="edchk"><input type="checkbox" id="edgim" checked> 기믹(셔플·중력 반전 같은 거)은 자동 채보 거 그대로 쓰기</label>
+   <canvas id="edcv" class="edcv" height="176"></canvas>
+   <div class="edtime"><button class="mini" id="edplay" type="button" aria-label="재생">▶</button><b id="edt">0:00</b><input type="range" id="edseek" min="0" max="1000" value="0" aria-label="곡 위치"><span id="edn">노트 0개</span></div>
+   <div class="edrow2"><div class="seg" id="edq"><button data-v="4">1/4박</button><button data-v="2">1/2박</button><button data-v="1">1박</button></div><div class="seg" id="edrate"><button data-v="1">1배</button><button data-v=".75">0.75배</button><button data-v=".5">0.5배</button></div></div>
+   <div class="seg full edtab" id="edtab" role="tablist"><button data-v="n" role="tab">🎵 노트</button><button data-v="e" role="tab">🎬 연출</button></div>
+   <div id="edpn">
+    <div class="edbtns"><button class="mini" id="edundo">↩ 마지막 노트 지우기</button><button class="mini" id="edclear">🗑 노트 전부 지우기</button></div>
+    <div class="edpads" id="edpads"><button data-l="0">D</button><button data-l="1">F</button><button data-l="2">J</button><button data-l="3">K</button></div>
+   </div>
+   <div id="edpe" class="hide">
+    <canvas id="edpv" class="edpv" height="230" aria-label="연출 미리보기"></canvas>
+    <p class="optlbl edat">지금 위치 <b id="edat">0:00.0</b>에 넣기</p>
+    <div class="edkinds" id="edkinds"><button data-k="cam">🎯 판정선</button><button data-k="lane">🎹 레인 자리</button><button data-k="spd">🏎️ 속도</button><button data-k="bg">🖼️ 배경</button><button data-k="txt">💬 글자</button><button data-k="fx">✨ 효과</button><button data-k="shuffle">🔀 셔플</button><button data-k="flip">🙃 중력</button><button data-k="merge">🤝 합체</button><button data-k="echo">🔁 메아리</button></div>
+    <div class="edform" id="edform"></div>
+    <input type="file" id="edimg" accept="image/*" hidden>
+    <div class="edevh"><p class="optlbl">넣은 연출 <span id="edevn"></span></p><button class="mini" id="edevclr" type="button">🗑 연출 전부 지우기</button></div>
+    <div class="edevl" id="edevl"></div>
+   </div>
    <button class="big" id="edsave">이 난이도 채보로 저장</button>
+   <button class="mini wide" id="edtest" type="button">🎮 저장하고 지금 위치부터 해보기</button>
    <p class="info" id="edmsg" style="min-height:18px"></p>
   </div>
  </div>
@@ -1082,8 +1110,35 @@ function finalize(notes,events,tm,barOff,end){
   if(e.type==='echoOff'&&on!=null){wins.push({a:on,b:e.t,mir});on=null}
  }
  const warn=new Set(events.filter(e=>e.label).map(e=>Math.round(t2b(tm,e.t)*4)-8));
- return {spb,t0,tm,barOff,notes,events,tr,wins,warn,end};
+ const fxt=fxTracks(events);
+ return {spb,t0,tm,barOff,notes,events,tr,wins,warn,end,...fxt};
 }
+/* ===== 채보 연출 (에디터에서 직접 넣은 것): 속도·판정선·레인 위치·배경·글자·효과 ===== */
+const Z8=[0,0,0,0,0,0,0,0],CAM0=[0,0,0,1];
+function fxTracks(events){
+ const sv=[{t:-1e4,v:1,V:-1e4}],cam=[],lane=[],bg=[],txt=[],efx=[];
+ for(const e of events){
+  if(e.type==='spd')sv.push({t:e.t,v:clamp(+e.v||1,.1,4)});
+  else if(e.type==='cam')cam.push({t:e.t,d:+e.d||0,v:[+e.x||0,+e.y||0,+e.r||0,e.z==null?1:clamp(+e.z,.3,2)]});
+  else if(e.type==='lane'&&Array.isArray(e.p)&&e.p.length===8)lane.push({t:e.t,d:+e.d||0,v:e.p.map(v=>+v||0)});
+  else if(e.type==='bg')bg.push({t:e.t,m:String(e.m||'def'),d:+e.d||0,vs:e.vs?1:0});
+  else if(e.type==='txt'&&e.s)txt.push({t:e.t,s:String(e.s).slice(0,40),d:+e.d||1,y:e.y==null?.3:+e.y,z:+e.z||2});
+  else if(e.type==='fx')efx.push({t:e.t,k:e.k});
+ }
+ for(let i=1;i<sv.length;i++)sv[i].V=sv[i-1].V+(sv[i].t-sv[i-1].t)*sv[i-1].v;
+ return {sv:sv.length>1?sv:null,cam,lane,bg,txt,efx};
+}
+function svV(sv,t){let i=0;while(i+1<sv.length&&sv[i+1].t<=t)i++;const s=sv[i];return s.V+(t-s.t)*s.v}
+// 판정선·레인 위치: 앞 이벤트 값에서 다음 이벤트 값으로 d초 동안 부드럽게
+function twArr(list,def,now){
+ const at=(e,f,t)=>{const k=e.d>0?ease(clamp((t-e.t)/e.d)):1;return f.map((a,i)=>a+(e.v[i]-a)*k)};
+ let prevE=null,from=def;for(const e of list){if(e.t>now)break;if(prevE)from=at(prevE,from,e.t);prevE=e}
+ return prevE?at(prevE,from,now):def;
+}
+const camNow=now=>cur&&cur.cam&&cur.cam.length?twArr(cur.cam,CAM0,now):null;
+const laneNow=now=>cur&&cur.lane&&cur.lane.length?twArr(cur.lane,Z8,now):null;
+const MEDC=new Map();
+function medImg(u){if(!u||typeof Image==='undefined')return null;let im=MEDC.get(u);if(!im){im=new Image();im.src=u;MEDC.set(u,im);if(MEDC.size>40)MEDC.delete(MEDC.keys().next().value)}return im}
 
 /* ===== 내 노래 분석 → 자동 채보 =====
    1) 모노로 섞고 약 11kHz로 줄임  2) 짧은 FFT로 4대역 스펙트럴 플럭스(소리가 새로 튀는 정도) 계산
@@ -1242,7 +1297,7 @@ function fromRaw0(r,d){
  const ev=applyOpts(r.ev.map(relabel));echoTune(notes,ev,tm,d);calm(notes,ev,tm);shuffleNotes(notes,ev);if(!FORCED(d))twoHand(notes,tm);
  const ch=finalize(notes,ev,tm,r.off,r.end);ch.diff=d;
  const P=O(),on={merge:P.merge,echo:P.echo,flip:P.flip,radial:0,shuffle:P.shuffle&&SK.some(k=>P.sk[k])};
- ch.custom=true;ch.used=r.used.filter(u=>on[u.type]);return ch;
+ ch.custom=true;ch.used=r.used.filter(u=>on[u.type]);if(r.media){ch.media=r.media;for(const k in r.media)medImg(r.media[k])}return ch;
 }
 function genChart(S){
  S.charts=S.charts||{};const k=rawKey(S);
@@ -1405,17 +1460,19 @@ let ac,master,lead,nbuf,startAt=0,nextStep=0,frozen=0;
 function layout(now){
  const W=innerWidth,H=innerHeight,FW=Math.min(W,460),fx=(W-FW)/2,cw=FW/4;
  const p=interp(cur.tr.perm,now,.35),m=interp(cur.tr.merge,now,.4)[0],f=interp(cur.tr.flip,now,.5)[0],r=cur.tr.radial?interp(cur.tr.radial,now,.5)[0]:0;
- const lx=(i,mm,pp=p)=>fx+cw*(pp[i]+((i<2?.5:2.5)-pp[i])*mm+.5); // mm: 합체 정도 (0 = 4레인, 1 = 2레인), pp: 레인 순서
- const lanes=[0,1,2,3].map(i=>({x:lx(i,m),w:cw*(1+m)}));
+ const lp=laneNow(now),lk=1-r; // lp: 에디터에서 옮긴 레인 위치 [dx0,dy0,...] (dx는 레인 칸, dy는 화면 높이 비율)
+ const lx=(i,mm,pp=p)=>fx+cw*(pp[i]+((i<2?.5:2.5)-pp[i])*mm+.5)+(lp?lp[i*2]*cw*lk:0); // mm: 합체 정도 (0 = 4레인, 1 = 2레인), pp: 레인 순서
  const yN=H*LOOK.jl/100,yF=H-yN,travel=yN-H*.1,jy=yN+(yF-yN)*f,dir=-Math.cos(Math.PI*f),appr=SPEEDS[speed];
+ const ly=i=>lp?lp[i*2+1]*H*lk:0;
+ const lanes=[0,1,2,3].map(i=>({x:lx(i,m),w:cw*(1+m),y:jy+ly(i)}));
  // 원형 모드: 화면 가운데 원, D는 왼쪽 F는 아래 J는 위 K는 오른쪽에서 날아옴
  const R=clamp(Math.min(W,H)*.09,36,60),cx=W/2,cy=H*.5,TR=Math.max(W,H)/2*.92-R;
  const pt=(ls,s,mm)=>{
-  const nx=ls.reduce((a,i)=>a+(mm==null?lanes[i].x:lx(i,mm[1],mm[0])),0)/ls.length,ny=jy+dir*(s/appr)*travel;if(r<=0)return{x:nx,y:ny,a:0};
+  const nx=ls.reduce((a,i)=>a+(mm==null?lanes[i].x:lx(i,mm[1],mm[0])),0)/ls.length,ny=jy+(lp?ls.reduce((a,i)=>a+ly(i),0)/ls.length:0)+dir*(s/appr)*travel;if(r<=0)return{x:nx,y:ny,a:0};
   const i=ls[0],d=Math.max(R*.3,R+(s/appr)*TR),rx=cx+RD[i][0]*d,ry=cy+RD[i][1]*d;
   if(r>=1)return{x:rx,y:ry,a:RA[i]};return{x:nx+(rx-nx)*r,y:ny+(ry-ny)*r,a:RA[i]*r};
  };
- return {W,H,FW,fx,cw,lanes,m,jy,dir,travel,r,R,cx,cy,TR,appr,pt,lx};
+ return {W,H,FW,fx,cw,lanes,m,jy,dir,travel,r,R,cx,cy,TR,appr,pt,lx,lp:lp&&lp.some(v=>Math.abs(v)>1e-3)?lp:null};
 }
 const RD=[[-1,0],[0,1],[0,-1],[1,0]],RA=[-Math.PI/2,Math.PI,0,Math.PI/2];
 
@@ -1617,26 +1674,32 @@ function rr(x,y,w,h,r){r=Math.min(r,w/2,h/2);g.beginPath();g.moveTo(x+r,y);g.arc
 function ln(x1,y1,x2,y2){g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke()}
 const FT="'Black Han Sans',sans-serif",FB="'Noto Sans KR',sans-serif";
 function draw(now,live){
- const L=layout(now),{W,H,FW,fx,cw,lanes,m,jy,dir,travel,r,R,cx,cy,TR,pt,lx}=L,spb=spbAt(cur.tm,now),appr=SPEEDS[speed];
- const yOf=t=>jy+dir*((t-now)/appr)*travel,mid=jy+dir*travel/2,fa=1-r;
+ const L=layout(now),{W,H,FW,fx,cw,lanes,m,jy,dir,travel,r,R,cx,cy,TR,pt,lx,lp}=L,spb=spbAt(cur.tm,now),appr=SPEEDS[speed];
+ const VN=cur.sv?svV(cur.sv,now):now,S=t=>cur.sv?svV(cur.sv,t)-VN:t-now; // 속도 변화: 노트 위치 = 그 사이 속도를 다 더한 거리
+ const yOf=t=>jy+dir*(S(t)/appr)*travel,mid=jy+dir*travel/2,fa=1-r;
  const beat=t2b(cur.tm,now),pulse=Math.max(0,1-(beat-Math.floor(beat))*2.5);
  g.textAlign='center';g.textBaseline='middle';
- const vOn=vidOn();if(VID&&VID.src)vidSync(now);
- if(vOn){
-  const vw=VID.videoWidth,vh=VID.videoHeight,sc=Math.max(W/vw,H/vh),iw=vw*sc,ih=vh*sc;
-  g.fillStyle='#000';g.fillRect(0,0,W,H);g.drawImage(VID,(W-iw)/2,(H-ih)/2,iw,ih);
-  g.fillStyle=`rgba(0,0,0,${Math.max(.3,LOOK.dim/100)})`;g.fillRect(0,0,W,H);
-  g.globalAlpha=fa;g.fillStyle='rgba(8,12,40,.5)';g.fillRect(fx,0,FW,H);
- }else if(LOOK.bg==='photo'&&bgImg){
-  const sc=Math.max(W/bgImg.width,H/bgImg.height),iw=bgImg.width*sc,ih=bgImg.height*sc;
-  g.drawImage(bgImg,(W-iw)/2,(H-ih)/2,iw,ih);
-  g.fillStyle=`rgba(0,0,0,${LOOK.dim/100})`;g.fillRect(0,0,W,H);
-  g.globalAlpha=fa;g.fillStyle='rgba(8,12,40,.55)';g.fillRect(fx,0,FW,H);
- }else if(LOOK.bg==='color'){
-  g.fillStyle=LOOK.bgc;g.fillRect(0,0,W,H);
-  g.fillStyle=`rgba(0,0,0,${LOOK.dim/100})`;g.fillRect(0,0,W,H);
-  g.globalAlpha=fa;g.fillStyle='rgba(0,0,0,.35)';g.fillRect(fx,0,FW,H);
- }else{g.fillStyle='#1f37d6';g.fillRect(0,0,W,H);g.globalAlpha=fa;g.fillStyle='#13208c';g.fillRect(fx,0,FW,H)}
+ // 배경: 에디터에서 넣은 배경 전환(사진·영상·기본)이 있으면 그 시각부터 바뀜
+ const bgs=cur.bg||[];let bi=-1;for(let i=0;i<bgs.length&&bgs[i].t<=now;i++)bi=i;const be=bgs[bi],bp=bgs[bi-1];
+ const vOn=vidOn();if(VID&&VID.src)vidSync(be&&be.m==='v'&&be.vs?now-be.t:now);
+ const look=LOOK.bg==='photo'&&bgImg?'photo':LOOK.bg==='color'?'color':'def';
+ const kOf=e=>{if(!e)return vOn?'vid':look;if(e.m==='v')return vOn?'vid':look;if(e.m==='def')return look;const im=medImg(cur.media&&cur.media[e.m]);return im&&im.complete&&im.naturalWidth?im:look};
+ const cover=(im,iw0,ih0)=>{const sc=Math.max(W/iw0,H/ih0),iw=iw0*sc,ih=ih0*sc;g.drawImage(im,(W-iw)/2,(H-ih)/2,iw,ih)};
+ const paintBg=(k,a)=>{
+  g.globalAlpha=a;
+  if(k==='vid'){g.fillStyle='#000';g.fillRect(0,0,W,H);cover(VID,VID.videoWidth,VID.videoHeight);g.fillStyle=`rgba(0,0,0,${Math.max(.3,LOOK.dim/100)})`;g.fillRect(0,0,W,H);g.globalAlpha=fa*a;g.fillStyle='rgba(8,12,40,.5)';g.fillRect(fx,0,FW,H)}
+  else if(k==='photo'||typeof k==='object'){const im=k==='photo'?bgImg:k;g.fillStyle='#000';g.fillRect(0,0,W,H);cover(im,im.naturalWidth||im.width,im.naturalHeight||im.height);g.fillStyle=`rgba(0,0,0,${Math.max(k==='photo'?0:.25,LOOK.dim/100)})`;g.fillRect(0,0,W,H);g.globalAlpha=fa*a;g.fillStyle='rgba(8,12,40,.55)';g.fillRect(fx,0,FW,H)}
+  else if(k==='color'){g.fillStyle=LOOK.bgc;g.fillRect(0,0,W,H);g.fillStyle=`rgba(0,0,0,${LOOK.dim/100})`;g.fillRect(0,0,W,H);g.globalAlpha=fa*a;g.fillStyle='rgba(0,0,0,.35)';g.fillRect(fx,0,FW,H)}
+  else{g.fillStyle='#1f37d6';g.fillRect(0,0,W,H);g.globalAlpha=fa*a;g.fillStyle='#13208c';g.fillRect(fx,0,FW,H)}
+ };
+ if(be&&be.d>0&&now<be.t+be.d){paintBg(kOf(bp),1);paintBg(kOf(be),clamp((now-be.t)/be.d))}else paintBg(kOf(be),1);
+ g.globalAlpha=fa;
+ // 판정선 연출 (이동·회전·확대) + 흔들기·줌 펀치 효과: 판 전체를 캔버스 변환으로 움직임
+ const CM=camNow(now);let shx=0,shy=0,zp=1;
+ for(const e of cur.efx||[]){const p=(now-e.t);if(p<0||p>.6)continue;if(e.k==='shake'&&p<.5){const a=12*(1-p/.5);shx+=(Math.random()*2-1)*a;shy+=(Math.random()*2-1)*a}if(e.k==='zoom'&&p<.4)zp*=1+.09*(1-p/.4)**2}
+ const camOn=!!CM||shx||shy||zp!==1;
+ const camApply=()=>{if(!camOn)return;const C=CM||CAM0,px=W/2,py=H/2;g.save();g.translate(px+C[0]*W+shx,py+C[1]*H+shy);g.rotate(C[2]*Math.PI/180);g.scale(C[3]*zp,C[3]*zp);g.translate(-px,-py)};
+ camApply();
  // 판정선 모양 = 노트 모양 (노트 그리는 함수를 여기서도 씀)
  const shp=LOOK.shape,dd=r>.5?1:(dir>0?-1:1);
  const path=(x,y,w)=>{
@@ -1650,37 +1713,37 @@ function draw(now,live){
  g.globalAlpha=fa;
  g.fillStyle=`rgba(255,255,255,${.02+.035*pulse})`;g.fillRect(fx,0,FW,H);
  g.lineWidth=1;g.strokeStyle='rgba(255,255,255,.07)';
- for(let k=1;k<4;k++)ln(fx+cw*k,0,fx+cw*k,H);
- for(let b=Math.ceil(t2b(cur.tm,now-.3));b2t(cur.tm,b)<now+appr+.1;b++){const y=yOf(b2t(cur.tm,b));g.strokeStyle=((b-cur.barOff)%4+4)%4===0?'rgba(255,255,255,.2)':'rgba(255,255,255,.06)';ln(fx,y,fx+FW,y)}
+ if(!lp)for(let k=1;k<4;k++)ln(fx+cw*k,0,fx+cw*k,H);
+ for(let b=Math.ceil(t2b(cur.tm,now-.3)),q=0;q<96;b++,q++){const tb=b2t(cur.tm,b),sb=S(tb);if(sb>appr+.1)break;if(sb<-.3)continue;g.strokeStyle=((b-cur.barOff)%4+4)%4===0?'rgba(255,255,255,.2)':'rgba(255,255,255,.06)';if(lp){const o=dir*(sb/appr)*travel;for(const l of lanes)ln(l.x-l.w/2,l.y+o,l.x+l.w/2,l.y+o)}else{const y=yOf(tb);ln(fx,y,fx+FW,y)}}
  // 레인 빛
  for(let i=0;i<4;i++){
   const a=live?Math.max(held[i]?.45:0,1-(now-flash[i])/.18):0;if(a<=0)continue;
-  const l=lanes[i],len=H*.35,gr=g.createLinearGradient(0,jy,0,jy+dir*len);
+  const l=lanes[i],len=H*.35,gr=g.createLinearGradient(0,l.y,0,l.y+dir*len);
   gr.addColorStop(0,hexA(COL[i],.4*a));gr.addColorStop(1,hexA(COL[i],0));
-  g.fillStyle=gr;g.fillRect(l.x-l.w/2,Math.min(jy,jy+dir*len),l.w,Math.abs(dir*len));
+  g.fillStyle=gr;g.fillRect(l.x-l.w/2,Math.min(l.y,l.y+dir*len),l.w,Math.abs(dir*len));
  }
- g.fillStyle='rgba(255,247,230,.85)';g.fillRect(fx,jy-1.5,FW,3);
+ g.fillStyle='rgba(255,247,230,.85)';if(lp)for(const l of lanes)g.fillRect(l.x-l.w/2,l.y-1.5,l.w,3);else g.fillRect(fx,jy-1.5,FW,3);
  // 리셉터 + 키 글자
  g.textAlign='center';g.textBaseline='middle';
  for(let i=0;i<4;i++){
   const l=lanes[i],w=l.w-10;let ko=36;
   if(LOOK.shape==='photo'&&noteImg){
    const im=tinted(COL[i]),pw=l.w-4,ph=pw*im.height/im.width,pr=live&&held[i];
-   g.globalAlpha=(pr?.95:.4)*fa;g.drawImage(im,l.x-pw/2*(pr?.94:1),jy-ph/2*(pr?.94:1),pw*(pr?.94:1),ph*(pr?.94:1));g.globalAlpha=fa;
+   g.globalAlpha=(pr?.95:.4)*fa;g.drawImage(im,l.x-pw/2*(pr?.94:1),l.y-ph/2*(pr?.94:1),pw*(pr?.94:1),ph*(pr?.94:1));g.globalAlpha=fa;
    ko=Math.max(36,ph/2+18);
   }else{
    g.lineWidth=3;g.strokeStyle=COL[i];g.fillStyle=hexA(COL[i],live&&held[i]?.45:.12);
-   path(l.x,jy,w);g.fill();g.stroke();
+   path(l.x,l.y,w);g.fill();g.stroke();
   }
   g.fillStyle=COL[i];g.font=`24px ${FT}`;
-  g.fillText(KEYS[i],l.x+(i%2?1:-1)*m*cw*.32,jy+(dir<0?ko:-ko));
+  g.fillText(KEYS[i],l.x+(i%2?1:-1)*m*cw*.32,l.y+(dir<0?ko:-ko));
  }
  g.globalAlpha=1;
  }
  // 원형 모드: 가운데 원 + 4방향 방패
  if(r>0){
   g.globalAlpha=r;g.lineWidth=1.5;
-  for(let b=Math.ceil(t2b(cur.tm,now-.1));b2t(cur.tm,b)<now+appr+.1;b++){const d=R+((b2t(cur.tm,b)-now)/appr)*TR;if(d<R)continue;g.strokeStyle=((b-cur.barOff)%4+4)%4===0?'rgba(255,255,255,.16)':'rgba(255,255,255,.05)';g.beginPath();g.arc(cx,cy,d,0,7);g.stroke()}
+  for(let b=Math.ceil(t2b(cur.tm,now-.1)),q=0;q<96&&S(b2t(cur.tm,b))<appr+.1;b++,q++){const d=R+(S(b2t(cur.tm,b))/appr)*TR;if(d<R)continue;g.strokeStyle=((b-cur.barOff)%4+4)%4===0?'rgba(255,255,255,.16)':'rgba(255,255,255,.05)';g.beginPath();g.arc(cx,cy,d,0,7);g.stroke()}
   g.strokeStyle='rgba(255,255,255,.07)';g.lineWidth=1;ln(0,cy,W,cy);ln(cx,0,cx,H);
   const pr=R*(1+.06*pulse);
   g.fillStyle='rgba(8,10,30,.6)';g.beginPath();g.arc(cx,cy,pr,0,7);g.fill();
@@ -1715,15 +1778,14 @@ function draw(now,live){
  };
  const flk=(o,u,z)=>{g.strokeStyle='#fff';g.lineWidth=3.5*z;g.lineJoin='round';for(const q of[0,9]){g.beginPath();g.moveTo(-10*z,u*(o+2+q)*1);g.lineTo(0,u*(o+11+q));g.lineTo(10*z,u*(o+2+q));g.stroke()}g.lineJoin='miter'};
  const body=(n,ya,yb,x,w,al)=>{g.fillStyle=hexA(COL[n.lanes[0]],al);rr(x-w*.33,Math.min(ya,yb),w*.66,Math.abs(yb-ya),7);g.fill();g.fillStyle=hexA(COL[n.lanes[0]],Math.min(1,al+.4));rr(x-w/2,yb-5,w,10,5);g.fill()};
- if(live)for(const h of holds){const w=wOf(h),P=place(h,0);body(h,0,tail(P,h,h.t+h.dur-now),0,w,.7);if(!(shp==='photo'&&photo(0,0,w,{c:h.lanes[0],a:1}))){g.fillStyle='#fff';rr(-w/2,-10,w,20,8);g.fill()}g.restore()}
+ if(live)for(const h of holds){const w=wOf(h),P=place(h,0);body(h,0,tail(P,h,S(h.t+h.dur)),0,w,.7);if(!(shp==='photo'&&photo(0,0,w,{c:h.lanes[0],a:1}))){g.fillStyle='#fff';rr(-w/2,-10,w,20,8);g.fill()}g.restore()}
  for(let k=live?Math.max(0,lo-1):0;k<notes.length;k++){
-  const n=notes[k];if(n.t>now+appr+.2)break;if(live&&n.done)continue;
-  const s=n.t-now;
+  const n=notes[k],s=S(n.t);if(s>appr+.2)break;if(live&&n.done)continue;
   const P0=ptN(n,s);if(P0.x<-70||P0.x>W+70||P0.y<-70||P0.y>H+70)continue;
   if(n.ol&&r<.5&&s/appr>SL0-.05)shv=true;
   const w=wOf(n),x=0,y=0;
   const P=place(n,s);
-  if(n.dur>0)body(n,0,tail(P,n,s+n.dur),0,w,.45);
+  if(n.dur>0)body(n,0,tail(P,n,S(n.t+n.dur)),0,w,.45);
   if(shp==='photo'&&noteImg){
    photo(x,y,w,{c:n.lanes[0],a:n.echo?.45*Math.min(1,(now-n.born)/.15):1});
   }else if(n.echo){
@@ -1748,7 +1810,9 @@ function draw(now,live){
  }
  // 셔플 선: 이 선을 지나면서 노트가 섞인 레인으로 미끄러짐
  if(shv){const y=jy+dir*((SL0+SL1)/2)*travel;g.save();g.globalAlpha=.3+.15*Math.sin(now*8);g.strokeStyle='#ff8a1f';g.lineWidth=2;g.setLineDash([10,8]);ln(fx,y,fx+FW,y);g.restore()}
+ if(camOn)g.restore();
  if(!live)return;
+ camApply();
  // 플릭 대기 중인 노트: 판정선에서 쓸어올릴 방향으로 겹꺾쇠가 올라감
  for(const f of FL){const P=pt(f.n.lanes,0,mOf(f.n)),k=clamp((now-f.at)/FLW);g.save();g.translate(P.x,P.y);g.rotate(P.a);g.globalAlpha=1-k*.5;g.shadowColor=COL[f.n.lanes[0]];g.shadowBlur=14;flk(16+k*34,-dd,1.3);g.restore()}
  // 타격 이펙트: 링 + 파편
@@ -1761,6 +1825,11 @@ function draw(now,live){
  g.globalAlpha=1;
  // 롱노트 누르는 동안 반짝이
  if(live)for(const h of holds){if(Math.random()>=.35)continue;const P=pt(h.lanes,0),Q=pt(h.lanes,.2),ux=Q.x-P.x,uy=Q.y-P.y,ul=Math.hypot(ux,uy)||1,sp=30+Math.random()*40,j=(Math.random()-.5)*wOf(h)*.6;FX.push({x:P.x-uy/ul*j,y:P.y+ux/ul*j,vx:ux/ul*sp+(Math.random()-.5)*20,vy:uy/ul*sp,t:now,life:.35,c:COL[h.lanes[0]]})}
+ if(camOn)g.restore();
+ // 에디터에서 넣은 글자·번쩍 효과
+ for(const e of cur.efx||[]){if(e.k!=='flash')continue;const p=(now-e.t)/.4;if(p<0||p>1)continue;g.fillStyle=`rgba(255,255,255,${.55*(1-p)*(1-p)})`;g.fillRect(0,0,W,H)}
+ for(const e of cur.txt||[]){const p=now-e.t;if(p<0||p>e.d)continue;const a=Math.min(1,p/.12,(e.d-p)/.25),sz=[0,24,36,54][clamp(Math.round(e.z),1,3)],pop=p<.15?.7+.3*ease(p/.15):1;
+  g.save();g.globalAlpha=Math.max(0,a);g.translate(W/2,H*clamp(e.y,.05,.95));g.scale(pop,pop);g.font=`${sz}px ${FT}`;g.lineWidth=Math.max(4,sz/7);g.strokeStyle='rgba(20,10,60,.85)';g.lineJoin='round';g.strokeText(e.s,0,0);g.fillStyle='#fff7e6';g.fillText(e.s,0,0);g.restore()}
  // 미스 했을 때 붉게 번쩍
  if(now-missAt<.22){g.fillStyle=`rgba(255,40,80,${.16*(1-(now-missAt)/.22)})`;g.fillRect(0,0,W,H)}
  // 시작 신호
@@ -1882,9 +1951,10 @@ addEventListener('keyup',e=>{if(ED.on){if(e.code in KEYMAP)edUp(KEYMAP[e.code]);
 const ptr=new Map(),ptS=new Map();
 cv.addEventListener('pointerdown',e=>{
  if(state!=='play')return;e.preventDefault();
- const L=layout(songTime());let bi=0,bd=1e9;
- if(L.r>.5){const dx=e.clientX-L.cx,dy=e.clientY-L.cy;bd=-1e9;RD.forEach((v,i)=>{const d=v[0]*dx+v[1]*dy;if(d>bd){bd=d;bi=i}})}
- else L.lanes.forEach((l,i)=>{const d=Math.abs(e.clientX-l.x);if(d<bd){bd=d;bi=i}});
+ const nw=songTime(),L=layout(nw);let bi=0,bd=1e9,X=e.clientX,Y=e.clientY;
+ const C=camNow(nw);if(C){const px=L.W/2,py=L.H/2,dx=X-(px+C[0]*L.W),dy=Y-(py+C[1]*L.H),a=-C[2]*Math.PI/180,c=Math.cos(a),s=Math.sin(a);X=px+(dx*c-dy*s)/C[3];Y=py+(dx*s+dy*c)/C[3]} // 판정선을 돌리거나 옮겼으면 터치 위치도 같이 되돌려서 계산
+ if(L.r>.5){const dx=X-L.cx,dy=Y-L.cy;bd=-1e9;RD.forEach((v,i)=>{const d=v[0]*dx+v[1]*dy;if(d>bd){bd=d;bi=i}})}
+ else L.lanes.forEach((l,i)=>{const d=L.lp?Math.hypot(X-l.x,(Y-l.y)*.6):Math.abs(X-l.x);if(d<bd){bd=d;bi=i}});
  ptr.set(e.pointerId,bi);ptS.set(e.pointerId,{x:e.clientX,y:e.clientY});press(bi);
 });
 // 플릭: 친 손가락을 그대로 24px 이상 쓸면 확정
@@ -1998,11 +2068,11 @@ function paintVid(){
 $('vidfile').addEventListener('change',e=>{
  const f=e.target.files&&e.target.files[0];e.target.value='';if(!f||!my)return;
  my.video=f;my.vself=false;my.rec.vblob=f;delete my.rec.vid;setVid(f,'v'+Date.now());paintVid();persist(my);
- $('anal').textContent='배경 영상 넣었어. 노래 시각에 맞춰서 재생돼';
+ $('anal').textContent='배경 영상 넣었어. 노래 시각에 맞춰서 재생돼';if(ED.on&&ED.k==='bg'){ED.f.m='v';edForm();edMsg('영상 넣었어. ＋ 넣기를 누르면 지금 위치부터 영상이 배경으로 나와')}
 });
 $('vidoff').onclick=()=>{if(!my)return;my.video=null;my.vself=false;delete my.rec.vblob;delete my.rec.vid;delete my.rec.vtype;setVid(null,null);paintVid();persist(my)};
 function setMode(m){
- mode=m;setTimeout(renderRecents,0);if(scr==='song'&&state==='menu')setTimeout(()=>{if(FLOW==='edit'){if(mode==='custom'&&my&&my.buf)openEd();else $('anal').textContent='채보 직접 만들기는 내가 넣은 곡만 돼. + 곡 추가로 곡을 넣어줘';return}goScr('play')},120);const c=m==='custom'&&my;
+ mode=m;setTimeout(renderRecents,0);if(scr==='song'&&state==='menu'&&m==='custom')setTimeout(()=>{if(FLOW==='edit'){if(mode==='custom'&&my&&my.buf)openEd();else $('anal').textContent='채보 직접 만들기는 내가 넣은 곡만 돼. + 곡 추가로 곡을 넣어줘';return}goScr('play')},120);const c=m==='custom'&&my;
  $('mypanel').classList.toggle('hide',!c);$('sscustom').classList.toggle('hide',!c);$('upbtn').classList.toggle('hide',!c);$('demopanel').classList.toggle('hide',!!c);
  $('songname').textContent=c?my.name:'데모 비트';setTimeout(marq,0);
  if(c&&my.video)setVid(my.video,my.rec&&my.rec.id+(my.vself?'s':'b'));if(c)paintVid();
@@ -2060,8 +2130,7 @@ async function persist(S){
 }
 function renderRecents(){
  const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
- const demo=`<div class="ritem"><span class="rpin demo" aria-hidden="true">♪</span><button class="rplay${mode==='demo'?' now':''}" data-demo="1"><span class="rtx"><b class="mq">데모 비트</b><small>BPM 120→140 · 최고 ${Math.max(0,...Object.values(bestD))?Math.max(...Object.values(bestD)).toLocaleString():'-'}</small></span>${grB(Object.entries(rankD).map(([d,r])=>[d,r]))}</button></div>`;
- $('rlist').innerHTML=demo+(recents.length?'':'<p class="rempty">+ 곡 추가로 내 노래를 넣어봐</p>')+recents.map((r,i)=>{
+ $('rlist').innerHTML=(recents.length?'':'<div class="rempty"><b>아직 곡이 없어</b><span>위에 + 곡 추가로 내 노래를 넣거나 🌐 공유 채보 둘러보기에서 받아봐</span></div>')+recents.map((r,i)=>{
   const bs=Object.values(recB(r)||{}),top=bs.reduce((a,b)=>b.score>(a?a.score:-1)?b:a,null),pl=bs.reduce((a,b)=>a+(b.plays||0),0);
   const info=top&&top.score?`최고 ${top.score.toLocaleString()} · ${pl}판`:`채보 ${Object.keys(r.charts||{}).length}개 · 아직 기록 없음`;
   const gb=grB(Object.entries(recB(r)||{}).filter(([k,o])=>o&&o.score).map(([k,o])=>[k.split('|')[0],o.br||o.rank]));
@@ -2110,7 +2179,6 @@ function showRec(){
 }
 $('rlist').addEventListener('click',async e=>{
  const b=e.target.closest('button');if(!b)return;
- if(b.dataset.demo){setMode('demo');$('anal').textContent='데모 비트로 돌아왔어';return}
  if(b.dataset.del){try{await tx('readwrite',st=>st.delete(b.dataset.del))}catch(err){}if(my&&my.rec&&my.rec.id===b.dataset.del)my.rec=null;loadRecents();return}
  if(b.dataset.pin){
   const id=b.dataset.pin;
@@ -2470,7 +2538,7 @@ addEventListener('popstate',e=>{const t=(e.state&&e.state.sb)||'home';if(state!=
 try{history.replaceState({sb:'home'},'')}catch(e){}
 $('solobtn').onclick=()=>{FLOW='solo';paintFlow();goScr('song')};$('setbtn').onclick=()=>goScr('set');
 try{for(const b of document.querySelectorAll('[data-back]'))b.onclick=goBack}catch(e){}
-$('rlist').addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.rplay');if(b&&b.classList&&b.classList.contains('now'))setTimeout(()=>{if(FLOW==='edit'){if(mode==='custom'&&my&&my.buf&&!ED.on)openEd();else if(b.dataset.demo)$('anal').textContent='채보 직접 만들기는 내가 넣은 곡만 돼. + 곡 추가로 곡을 넣어줘';return}goScr('play')},60)}); // 이미 고른 곡 다시 누르면 바로 다음 화면
+$('rlist').addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.rplay');if(b&&b.classList&&b.classList.contains('now'))setTimeout(()=>{if(FLOW==='edit'){if(mode==='custom'&&my&&my.buf&&!ED.on)openEd();return}if(mode==='custom')goScr('play')},60)}); // 이미 고른 곡 다시 누르면 바로 다음 화면
 function closeDeco(){if($('decopop').classList.contains('hide'))return;$('decopop').classList.add('hide');if(state==='menu'){$('menu').classList.remove('hide');$('decobtn').focus()}}
 $('decobtn').onclick=()=>{closeDrawer();openDeco()};$('decoclose').onclick=closeDeco;$('decodone').onclick=closeDeco;
 $('decopop').addEventListener('click',e=>{if(e.target.id==='decopop')closeDeco()});
@@ -2700,8 +2768,8 @@ function paintRbSet(R){
  $('rbsum').textContent=`🎵 ${c.song?c.song.name:'데모 비트'} · ${DN[c.diff]||''} · 모디파이어: ${mods.length?mods.join(', '):'없음'}`;
  $('rbsetwho').textContent=host?'여기서 바꾸면 친구 화면도 바로 바뀌어':'방장이 바꾸면 같이 바뀌어';
  $('rbctl').classList.toggle('hide',!host);if(!host)return;
- const sel=$('rbsong'),cv=mode==='custom'&&my&&my.rec?String(my.rec.id):'demo';
- const opts=[['demo','데모 비트']].concat(recents.map(r=>[String(r.id),r.name]));
+ const sel=$('rbsong'),cv=mode==='custom'&&my&&my.rec?String(my.rec.id):'';
+ const opts=(recents.length?[]:[['','곡 없음']]).concat(recents.map(r=>[String(r.id),r.name]));
  const key=opts.map(x=>x.join('\u0001')).join('\u0002');
  if(sel.dataset.k!==key){sel.dataset.k=key;sel.innerHTML=opts.map(([v,n])=>`<option value="${escH(v)}">${escH(n)}</option>`).join('')}
  sel.value=cv;sel.disabled=busy;
@@ -2710,7 +2778,7 @@ function paintRbSet(R){
 }
 $('rbsong').addEventListener('change',async e=>{
  if(!RB||!RB.host)return;const v=e.target.value,m=$('btmsg');
- try{if(v==='demo'){if(mode!=='demo')setMode('demo')}else{m.textContent='곡 여는 중';const full=await tx('readonly',s=>s.get(isNaN(+v)?v:(recents.find(r=>String(r.id)===v)||{}).id));if(!full)throw 0;await openRec(full);m.textContent='곡 바꿨어'}}
+ try{if(!v)return;{m.textContent='곡 여는 중';const full=await tx('readonly',s=>s.get(isNaN(+v)?v:(recents.find(r=>String(r.id)===v)||{}).id));if(!full)throw 0;await openRec(full);m.textContent='곡 바꿨어'}}
  catch(err){m.textContent='그 곡을 못 열었어'}
  rbDirty();paintRb();
 });
@@ -2873,6 +2941,7 @@ async function shareSong(){
   let id=S.rec.shared&&S.rec.shared.own?S.rec.shared.id:null;
   const meta={title:S.name.slice(0,120),owner:OL.user.uid,ownerName:olName(),size:S.rec.size,dur:+(S.rec.dur||0).toFixed(2),mult:S.mult,man:clean(S.man||null),sec:clean(S.sec||null),at:F.serverTimestamp()};if(did)meta.drive=did;
   if(id)await F.setDoc(F.doc(FBS.db,'songs',id),meta);else id=(await F.addDoc(F.collection(FBS.db,'songs'),meta)).id;
+  const big=DORD.find(d=>JSON.stringify(S.charts[pk(d)]).length>950000);if(big){st.textContent=`${DN[big]} 채보에 넣은 사진이 너무 커서 공유가 안 돼. 에디터에서 사진 몇 장 빼줘`;return}
   for(const d of DORD)await F.setDoc(F.doc(FBS.db,'songs',id,'charts',d),{raw:clean(S.charts[pk(d)])});
   markShared(S.rec,S.charts,S.mult,id,true);S.rec.drive=did||'';await persist(S);paintShare();unlock('share');
   st.textContent=did?'🌐 온라인에 공유했어! 드라이브 노래도 같이 걸어놨어. 친구는 🌐 공유 채보에서 받기만 누르면 돼':'🌐 온라인에 공유했어! 이제 이 채보로 랭킹이 생겨. 같은 곡 파일 있는 친구는 🌐 공유 채보에서 받으면 돼';
@@ -3051,23 +3120,24 @@ $('pfbtn').onclick=()=>{if(typeof openAc==='function')openAc()};
 const DAILY={on:false,key:'',cfg:null,prev:null};
 const dayKey=()=>new Date(Date.now()+9*3600e3).toISOString().slice(0,10).replace(/-/g,'');
 async function dailyCfg(){
- const key=dayKey();try{const c=JSON.parse(localStorage.getItem('sb_daily')||'null');if(c&&c.key===key)return c}catch(e){}
+ const key=dayKey();try{const c=JSON.parse(localStorage.getItem('sb_daily')||'null');if(c&&c.key===key&&c.song&&c.song.id!=='demo')return c}catch(e){}
  const r=srand(+key),pick=a=>a[Math.floor(r()*a.length)];
  const d=pick(['normal','mid','mid','hard','hard','extreme','master']),o={hold:1,shuffle:0,echo:0,flip:0,merge:0,radial:1,bounce:0,sk:{pair:1,mirror:1,side:1,random:1}};
  for(const k of['shuffle','echo','flip','merge','bounce'])o[k]=r()<.55?1:0;if(['shuffle','echo','flip','merge','bounce'].filter(k=>o[k]).length<2){o.echo=1;o.flip=1}if(FORCED(d))for(const k of['shuffle','echo','flip','merge','bounce'])o[k]=1;
- let song={id:'demo',title:'데모 비트'};const R=r()<.15?1:0;
+ let song=null;const R=r()<.15?1:0;
  try{ // 공유된 곡 중 드라이브 링크 있는 곡에서 하나 (그날 0시 전에 올라온 것만, 모두 같은 곡이 나오게)
   await fbLoad();const F=FBS.F,start=new Date(Date.UTC(+key.slice(0,4),+key.slice(4,6)-1,+key.slice(6,8))-9*3600e3);
   const s=await F.getDocs(F.query(F.collection(FBS.db,'songs'),F.where('at','<',start),F.orderBy('at','desc'),F.limit(60)));
   const L=s.docs.map(x=>({id:x.id,...x.data()})).filter(x=>x.drive).sort((a,b)=>a.id<b.id?-1:1);
   if(L.length){const x=L[Math.floor(r()*L.length)];song={id:x.id,title:String(x.title||'').slice(0,60)}}
  }catch(e){}
- const c={key,diff:d,o,R:song.id==='demo'?R:0,song};try{localStorage.setItem('sb_daily',JSON.stringify(c))}catch(e){}return c;
+ const c={key,diff:d,o,R:0,song};try{localStorage.setItem('sb_daily',JSON.stringify(c))}catch(e){}return c;
 }
 const MODN={hold:'롱노트',shuffle:'셔플',echo:'메아리',flip:'중력 반전',merge:'합체',bounce:'플릭'};
 async function openDy(){
  $('dymsg').textContent='';$('dypop').classList.remove('hide');setTimeout(()=>$('dyclose').focus(),50);$('dyinfo').textContent='오늘의 챌린지 고르는 중';
- const c=await dailyCfg();DAILY.cfg=c;const ds=`${c.key.slice(4,6)}/${c.key.slice(6,8)}`;
+ const c=await dailyCfg();DAILY.cfg=c;const ds=`${c.key.slice(4,6)}/${c.key.slice(6,8)}`;$('dygo').disabled=!c.song;
+ if(!c.song){$('dyinfo').innerHTML=`📅 <b>${ds}</b> 오늘은 챌린지 곡이 없어<br>드라이브 노래 링크까지 걸어서 공유된 곡이 생기면 그중에서 골라져`;$('dyrank').innerHTML='';return}
  const mods=Object.keys(MODN).filter(k=>c.o[k]&&!(c.R&&['shuffle','merge','flip'].includes(k))).map(k=>MODN[k]).concat(c.R?['원형 모드']:[]);
  $('dyinfo').innerHTML=`📅 <b>${ds}</b> 오늘의 챌린지<br>🎵 곡: <b>${escH(c.song.title)}</b><br>🎚️ 난이도: <b>${dTag(c.diff)}</b><br>🧩 모디파이어: <b>${mods.join(', ')||'없음'}</b>${ACH.days.includes(c.key)?'<br>✅ 오늘 도전 완료 · 더 해서 기록 올려봐':''}`;
  const L=$('dyrank');L.innerHTML='<p class="info">랭킹 불러오는 중</p>';
@@ -3079,8 +3149,8 @@ async function dyStart(){
  if(RB){m.textContent='실시간 대결 방에 있을 땐 데일리 챌린지를 못 해. 방에서 먼저 나와줘';return}
  DAILY.prev=DAILY.on?DAILY.prev:{diff,opt:cl(OPT),radial:RADIAL};
  try{
-  if(c.song.id==='demo'){if(mode!=='demo')setMode('demo')}
-  else if(!(mode==='custom'&&my&&isShared(my)&&my.rec.shared.id===c.song.id)){m.textContent='오늘의 곡 받는 중';const ok=await getShared(c.song.id,m);if(!ok)return}
+  if(!c.song)return;
+  if(!(mode==='custom'&&my&&isShared(my)&&my.rec.shared.id===c.song.id)){m.textContent='오늘의 곡 받는 중';const ok=await getShared(c.song.id,m);if(!ok)return}
   diff=c.diff;if(my)my.diff=diff;OPT={...OPT,...c.o,sk:{...c.o.sk}};RADIAL=!!c.R;DAILY.on=true;DAILY.key=c.key;
   paintSettings();if(mode==='custom'&&my){await refreshMine();if(!(my.charts&&my.charts[rawKey(my)])){m.textContent='채보 만드는 중이야. 잠깐 있다가 다시 눌러줘';return}}else{preview=buildChart(CHART);cur=preview}
   closeDy();start();
@@ -3089,56 +3159,250 @@ async function dyStart(){
 function dailyEnd(){if(!DAILY.on)return;DAILY.on=false;const p=DAILY.prev;DAILY.prev=null;if(p){diff=p.diff;OPT=p.opt;RADIAL=p.radial;if(my)my.diff=diff}save();paintSettings();if(mode==='custom'&&my)refreshMine();else{preview=buildChart(CHART);if(state==='menu')cur=preview}}
 $('dybtn').onclick=openDy;$('dyclose').onclick=closeDy;$('dygo').onclick=dyStart;$('dypop').addEventListener('click',e=>{if(e.target.id==='dypop')closeDy()});
 // --- 채보 에디터: 노래 들으면서 레인 눌러서 노트 찍기 (내 노래만) ---
-const ED={on:false,notes:[],q:4,rate:1,src:null,t0:0,pos:0,down:{},raw:null};
+const ED={on:false,notes:[],ev:[],media:{},hist:[],q:4,rate:1,src:null,t0:0,pos:0,down:{},raw:null,tab:'n',k:null,f:{},drag:null,tp:null,dirty:0,fr:0};
 const edNow=()=>ED.src?ED.pos+Math.max(0,heard()-ED.t0-off/1000)*ED.rate:ED.pos; // 귀에 들리는 위치 (싱크 설정 반영)
 function edQ(t){const tm=ED.raw.tm,b=t2b(tm,t),q=1/ED.q;return b2t(tm,Math.round(b/q)*q)}
+const edBeat=b=>{if(!b)return 0;const tm=ED.raw.tm,t=edQ(edNow());return +(b2t(tm,t2b(tm,t)+b)-t).toFixed(3)}; // 지금 위치에서 b박 = 몇 초
+const fmtT=t=>`${Math.floor(Math.max(0,t)/60)}:${(Math.max(0,t)%60).toFixed(1).padStart(4,'0')}`;
+const edMsg=t=>{$('edmsg').textContent=t};
+function edLoad(r){
+ ED.raw=r;ED.notes=r.ed?r.notes.map(n=>({...n})):[];ED.hist=[];
+ ED.ev=(r.ev||[]).filter(e=>e.type!=='bpm').map(e=>{const o={...e};delete o.label;delete o.sub;delete o.perm;return o});
+ ED.media={...(r.media||{})};ED.pos=0;ED.k=null;ED.f={};ED.dirty=0;edForm();edList();
+}
 function openEd(){
  if(!(mode==='custom'&&my&&my.buf)){$('anal').textContent='채보 에디터는 내가 넣은 곡에서만 돼';return}
  const r=my.charts&&my.charts[rawKey(my)];if(!r){$('anal').textContent='자동 채보가 먼저 만들어져야 해. 잠깐만!';return}
- if(!ac)initAudio();ED.raw=r;ED.notes=r.ed?r.notes.map(n=>({...n})):[];ED.pos=0;ED.on=true;ED.down={};
+ if(!ac)initAudio();ED.on=true;ED.down={};edLoad(r);edTab(ED.tab||'n');
  for(const b of $('eddif').children)b.classList.toggle('on',b.dataset.v===my.diff);
  $('edinfo').textContent=`"${my.name}" · ${DN[my.diff]} 채보 · PC는 ${KEYS.join(' ')}`;[...$('edpads').children].forEach((b,i)=>b.textContent=KEYS[i]);
- $('edpop').classList.remove('hide');$('menu').classList.add('hide');state='edit';edPaint();setTimeout(()=>$('edclose').focus(),50);edLoop();
+ $('edpop').classList.remove('hide');$('menu').classList.add('hide');state='edit';edMsg('');edPaint();setTimeout(()=>$('edclose').focus(),50);edLoop();
 }
-function edStop(){if(ED.src){ED.pos=edNow();try{ED.src.stop()}catch(e){}ED.src.disconnect();ED.src=null}$('edplay').classList.remove('on');$('edplay').textContent='▶ 재생하면서 찍기'}
+function edStop(){if(ED.src){ED.pos=edNow();try{ED.src.stop()}catch(e){}ED.src.disconnect();ED.src=null}$('edplay').classList.remove('on');$('edplay').textContent='▶';$('edplay').setAttribute('aria-label','재생')}
 function edPlay(){
  if(ED.src){edStop();return}ac.resume&&ac.resume();if(ED.pos>=my.buf.duration-.2)ED.pos=0;
  const s=ac.createBufferSource();s.buffer=my.buf;if(s.playbackRate)s.playbackRate.value=ED.rate;s.connect(master);ED.t0=ac.currentTime+.05;s.start(ED.t0,ED.pos);ED.src=s;s.onended=()=>{if(ED.src===s)edStop()};
- $('edplay').classList.add('on');$('edplay').textContent='⏸ 멈추기';
+ $('edplay').classList.add('on');$('edplay').textContent='⏸';$('edplay').setAttribute('aria-label','멈추기');
 }
-function closeEd(){if(!ED.on)return;edStop();ED.on=false;$('edpop').classList.add('hide');state='menu';show('menu');setTimeout(()=>$('edbtn').focus(),50)}
+function closeEd(force){
+ if(!ED.on)return;
+ if(!force&&ED.dirty&&typeof confirm==='function'&&!confirm('저장 안 한 게 있어. 그냥 닫을까?'))return;
+ edStop();ED.on=false;$('edpop').classList.add('hide');state='menu';show('menu');setTimeout(()=>$('edbtn').focus(),50);
+}
+const edSnap=()=>{ED.hist.push(ED.notes.map(n=>({...n})));if(ED.hist.length>60)ED.hist.shift();ED.dirty=1};
 function edDown(l){if(!ED.on||ED.down[l]!=null)return;const t=edNow();ED.down[l]=t;$('edpads').children[l].classList.add('on');hitSnd(l,'PERFECT')}
 function edUp(l){
  if(!ED.on||ED.down[l]==null)return;const t0=ED.down[l],t1=edNow();delete ED.down[l];$('edpads').children[l].classList.remove('on');
  const tm=ED.raw.tm,a=edQ(t0),hb=t2b(tm,t1)-t2b(tm,a);let d=0;if(hb>=.75)d=b2t(tm,t2b(tm,a)+Math.round(hb*2)/2)-a; // 0.75박 넘게 누르면 롱노트
- if(a<0||a>my.buf.duration)return;
- ED.notes=ED.notes.filter(n=>!(Math.abs(n.t-a)<.01&&n.l.includes(l)));ED.notes.push({t:+a.toFixed(4),l:[l],d:+d.toFixed(4)});ED.notes.sort((x,y)=>x.t-y.t);edPaint();
+ edPut(a,l,d);
 }
+function edPut(a,l,d){
+ if(a<0||a>my.buf.duration)return;edSnap();
+ ED.notes=ED.notes.filter(n=>!(Math.abs(n.t-a)<.01&&n.l.includes(l)));ED.notes.push({t:+a.toFixed(4),l:[l],d:+Math.max(0,d).toFixed(4)});ED.notes.sort((x,y)=>x.t-y.t);edPaint();
+}
+// 타임라인: 위 띠 = 연출 표시, 아래 4줄 = 레인. 1초 = 폭/6, 지금 위치는 왼쪽 1/3
+const EDTOP=22;
+function edGeo(){const cv=$('edcv'),w=cv.clientWidth||300,H=cv.height;return {cv,w,H,lh:(H-EDTOP)/4,px:w/6,cx:w/3}}
 function edPaint(){
  const n=ED.notes.length;$('edn').textContent=`노트 ${n}개`;const t=edNow(),D=my&&my.buf?my.buf.duration:1;
  $('edt').textContent=`${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,'0')}`;if(document.activeElement!==$('edseek'))$('edseek').value=Math.round(1000*t/D);
  for(const b of $('edq').children)b.classList.toggle('on',+b.dataset.v===ED.q);for(const b of $('edrate').children)b.classList.toggle('on',+b.dataset.v===ED.rate);
- const cv=$('edcv'),w=cv.clientWidth||300;if(cv.width!==w)cv.width=w;const x=cv.getContext('2d'),H=cv.height,lh=H/4,px=w/6,cx=w/3; // 1초 = w/6, 지금 위치는 왼쪽 1/3
- x.clearRect(0,0,w,H);x.fillStyle='rgba(255,255,255,.06)';for(let i=0;i<4;i+=2)x.fillRect(0,i*lh,w,lh);
- const tm=ED.raw.tm;x.strokeStyle='rgba(255,255,255,.12)';for(let b=Math.ceil(t2b(tm,t-2));b2t(tm,b)<t+4;b++){const X=cx+(b2t(tm,b)-t)*px;x.beginPath();x.moveTo(X,0);x.lineTo(X,H);x.stroke()}
- for(const o of ED.notes){if(o.t+o.d<t-2.2||o.t>t+4.2)continue;const X=cx+(o.t-t)*px,l=o.l[0];x.fillStyle=COL[l];if(o.d>0){x.globalAlpha=.45;x.fillRect(X,l*lh+lh*.3,o.d*px,lh*.4);x.globalAlpha=1}x.fillRect(X-3,l*lh+4,6,lh-8)}
+ const {cv,w,H,lh,px,cx}=edGeo();if(cv.width!==w)cv.width=w;const x=cv.getContext('2d');
+ x.clearRect(0,0,w,H);x.fillStyle='rgba(0,0,0,.25)';x.fillRect(0,0,w,EDTOP);x.fillStyle='rgba(255,255,255,.06)';for(let i=0;i<4;i+=2)x.fillRect(0,EDTOP+i*lh,w,lh);
+ const tm=ED.raw.tm;x.strokeStyle='rgba(255,255,255,.12)';for(let b=Math.ceil(t2b(tm,t-2)),q=0;b2t(tm,b)<t+4&&q<200;b++,q++){const X=cx+(b2t(tm,b)-t)*px;x.beginPath();x.moveTo(X,EDTOP);x.lineTo(X,H);x.stroke()}
+ for(const o of ED.notes){if(o.t+o.d<t-2.2||o.t>t+4.2)continue;const X=cx+(o.t-t)*px,l=o.l[0];x.fillStyle=COL[l];if(o.d>0){x.globalAlpha=.45;x.fillRect(X,EDTOP+l*lh+lh*.3,o.d*px,lh*.4);x.globalAlpha=1}x.fillRect(X-3,EDTOP+l*lh+4,6,lh-8)}
+ x.font='13px sans-serif';x.textAlign='center';x.textBaseline='middle';
+ for(const e of ED.ev){if(e.t<t-2.2||e.t>t+4.2)continue;const X=cx+(e.t-t)*px;x.fillStyle='rgba(255,225,77,.5)';x.fillRect(X-.5,EDTOP,1,H-EDTOP);x.fillStyle='#fff';x.fillText(EDK[e.type]||'•',X,EDTOP/2+1)}
  x.fillStyle='#fff';x.fillRect(cx-1,0,2,H);
+ if(ED.tab==='e'){$('edat').textContent=fmtT(ED.raw?edQ(t):t);edPv(t);if(++ED.fr%8===0)try{const near=ED.ev.map(e=>Math.abs(e.t-t)<.6);[...$('edevl').children].forEach((r,i)=>r.classList&&r.classList.toggle('near',!!near[i]))}catch(e){}}
 }
 function edLoop(){if(!ED.on)return;edPaint();requestAnimationFrame(edLoop)}
-$('edbtn').onclick=()=>{FLOW='edit';paintFlow();if(mode==='custom'&&my&&my.buf&&scr==='home'){openEd();return}goScr('song')};$('edclose').onclick=closeEd;$('edplay').onclick=edPlay;
-$('edundo').onclick=()=>{ED.notes.pop();edPaint()};
-$('edclear').onclick=()=>{if(!ED.notes.length)return;if(confirm('찍은 노트를 전부 지울까?')){ED.notes=[];edPaint()}};
+function edTab(v){
+ ED.tab=v;for(const b of $('edtab').children){b.classList.toggle('on',b.dataset.v===v);b.setAttribute('aria-selected',String(b.dataset.v===v))}
+ $('edpn').classList.toggle('hide',v!=='n');$('edpe').classList.toggle('hide',v!=='e');if(v==='e'){edForm();edList()}edPaint();
+}
+// --- 연출 ---
+const EDK={cam:'🎯',lane:'🎹',spd:'🏎️',bg:'🖼️',txt:'💬',fx:'✨',shuffle:'🔀',flip:'🙃',unflip:'🙃',merge:'🤝',split:'🤝',echoOn:'🔁',echoOff:'🔁'};
+const kindOf=e=>({unflip:'flip',split:'merge',echoOn:'echo',echoOff:'echo'})[e.type]||e.type;
+const SFN={pair:'쌍 바꾸기',mirror:'거울',side:'반쪽 바꾸기',random:'랜덤',reset:'원위치'},FXN={flash:'번쩍',shake:'흔들기',zoom:'줌 펀치'};
+const pc=v=>Math.round(v*100)+'%';
+function evDesc(e){
+ switch(e.type){
+  case 'cam':return `판정선 ↔${pc(e.x)} ↕${pc(e.y)} ⟳${Math.round(e.r)}° ×${(+e.z).toFixed(2)}`;
+  case 'lane':return '레인 자리 바꾸기';
+  case 'spd':return `속도 ×${e.v}`;
+  case 'bg':return e.m==='def'?'배경: 기본':e.m==='v'?'배경: 영상'+(e.vs?' (처음부터)':''):'배경: 사진';
+  case 'txt':return `글자 "${e.s}"`;
+  case 'fx':return `효과: ${FXN[e.k]||e.k}`;
+  case 'shuffle':return `셔플: ${SFN[e.kind]||e.kind}`;
+  case 'flip':return '중력 반전';case 'unflip':return '중력 복구';case 'merge':return '레인 합체';case 'split':return '레인 분리';
+  case 'echoOn':return '메아리 시작';case 'echoOff':return '메아리 끝';
+ }
+ return e.type;
+}
+const LPRE={base:Z8,wide:[-.5,0,-.17,0,.17,0,.5,0],narrow:[.35,0,.12,0,-.12,0,-.35,0],stair:[0,-.15,0,-.05,0,.05,0,.15],v:[0,-.12,0,0,0,0,0,-.12],wave:[0,-.07,0,.07,0,-.07,0,.07]};
+const edTracks=()=>fxTracks(ED.ev.slice().sort((a,b)=>a.t-b.t));
+function edPick(k,e){
+ ED.k=ED.k===k&&!e?null:k;const T=edTracks(),t=e?e.t:edQ(edNow()),f={};
+ if(e&&e.t!=null&&Math.abs(edNow()-e.t)>.01){edStop();ED.pos=e.t}
+ if(k==='cam'){const c=e&&e.type==='cam'?[e.x,e.y,e.r,e.z]:twArr(T.cam,CAM0,t);Object.assign(f,{x:+c[0]||0,y:+c[1]||0,r:+c[2]||0,z:c[3]==null?1:+c[3],d:1})}
+ if(k==='lane'){f.p=(e&&e.type==='lane'?e.p:twArr(T.lane,Z8,t)).map(v=>+v||0);f.pre='';f.d=1}
+ if(k==='bg')Object.assign(f,{m:e&&e.type==='bg'?e.m:'def',d:e&&e.type==='bg'?e.d:0,vs:e&&e.vs?1:0});
+ if(k==='txt')Object.assign(f,{s:e&&e.type==='txt'?e.s:'',z:e&&e.z||2,y:e&&e.y!=null?e.y:.45,d:2});
+ ED.f=f;edForm();
+}
+function segH(id,opts,cur){return `<div class="seg full" data-f="${id}">${opts.map(([v,l])=>`<button type="button" data-v="${v}"${cur!=null&&String(v)===String(cur)?' class="on"':''}>${l}</button>`).join('')}</div>`}
+function slH(id,lbl,min,max,step,v,fm){return `<label class="edsl"><span>${lbl}</span><input type="range" data-f="${id}" min="${min}" max="${max}" step="${step}" value="${v}"><b>${fm(v)}</b></label>`}
+const EDFM={x:pc,y:pc,r:v=>Math.round(v)+'°',z:v=>Math.round(v*100)+'%'};
+const DURS=[[0,'바로'],[1,'1박'],[2,'2박'],[4,'4박']],ADDB='<button class="mini edadd" data-a="add" type="button">＋ 넣기</button>';
+function edForm(){
+ const k=ED.k,F=$('edform');for(const b of $('edkinds').children)b.classList.toggle('on',b.dataset.k===k);
+ if(!k||ED.tab!=='e'){F.innerHTML='';return}
+ const f=ED.f,now='<p>누르면 지금 위치에 바로 들어가</p>';let h='';
+ if(k==='shuffle')h=now+segH('pick',[['pair','쌍 바꾸기'],['mirror','거울'],['side','반쪽'],['random','랜덤'],['reset','원위치']]);
+ if(k==='flip')h=now+segH('pick',[['flip','🙃 중력 반전'],['unflip','원래대로']]);
+ if(k==='merge')h=now+segH('pick',[['merge','🤝 합체 (2키)'],['split','분리 (4키)']]);
+ if(k==='echo')h=now+segH('pick',[['echoOn','🔁 메아리 시작'],['echoOff','메아리 끝']]);
+ if(k==='spd')h='<p>노트가 내려오는 속도가 바뀌어. 누르면 바로 들어가</p>'+segH('pick',[[.5,'×0.5'],[.75,'×0.75'],[1,'×1'],[1.5,'×1.5'],[2,'×2'],[3,'×3']]);
+ if(k==='fx')h=now+segH('pick',[['flash','⚡ 번쩍'],['shake','📳 흔들기'],['zoom','💥 줌 펀치']]);
+ if(k==='cam')h='<p>미리보기를 끌어서 옮기거나 아래로 맞춰</p>'+slH('x','좌우',-.4,.4,.01,f.x,pc)+slH('y','위아래',-.4,.4,.01,f.y,pc)+slH('r','기울기',-180,180,5,f.r,EDFM.r)+slH('z','크기',.5,1.5,.05,f.z,EDFM.z)+'<p>바뀌는 시간</p>'+segH('d',DURS,f.d)+'<div class="edbtns"><button class="mini" data-a="reset" type="button">↺ 원래 자리</button>'+ADDB+'</div>';
+ if(k==='lane')h='<p>미리보기에서 레인 동그라미를 끌어서 원하는 자리에 놔</p>'+segH('pre',[['base','기본'],['wide','넓게'],['narrow','좁게'],['stair','계단'],['v','V자'],['wave','지그재그']],f.pre)+'<p>바뀌는 시간</p>'+segH('d',DURS,f.d)+ADDB;
+ if(k==='bg'){
+  const ms=Object.keys(ED.media),hv=!!(my&&my.video);
+  h='<div class="edmed">'+`<button type="button" data-m="def"${f.m==='def'?' class="on"':''}>기본</button>`+(hv?`<button type="button" data-m="v"${f.m==='v'?' class="on"':''}>🎬 영상</button>`:'')
+   +ms.map(id=>`<button type="button" data-m="${id}" style="background-image:url(${ED.media[id]})"${f.m===id?' class="on"':''} aria-label="사진"><i data-del="${id}" aria-label="사진 빼기">✕</i></button>`).join('')
+   +'<button type="button" data-a="img">＋ 사진</button>'+(hv?'':'<button type="button" data-a="vid">＋ 영상</button>')+'</div>'
+   +'<p>바뀌는 시간</p>'+segH('d',[[0,'바로'],[.5,'0.5초'],[1,'1초'],[2,'2초']],f.d)
+   +(f.m==='v'?`<label class="drvok"><input type="checkbox" data-f="vs"${f.vs?' checked':''}> 영상을 이 시점에 처음부터 틀기</label>`:'')+ADDB;
+ }
+ if(k==='txt')h=`<input type="text" data-f="s" maxlength="40" placeholder="화면에 띄울 글자" value="${escH(f.s||'')}">`+'<p>크기</p>'+segH('z',[[1,'작게'],[2,'보통'],[3,'크게']],f.z)+'<p>위치</p>'+segH('y',[[.22,'위'],[.45,'가운데'],[.62,'아래']],f.y)+'<p>보이는 시간</p>'+segH('d',[[1,'1박'],[2,'2박'],[4,'4박'],[8,'8박']],f.d)+ADDB;
+ F.innerHTML=h;
+}
+function edAddEv(o){
+ const t=+edQ(edNow()).toFixed(4);if(t<0||!my||!my.buf||t>my.buf.duration)return;
+ const k=kindOf(o),e={t,...o};ED.ev=ED.ev.filter(x=>!(Math.abs(x.t-t)<.01&&kindOf(x)===k));ED.ev.push(e);ED.ev.sort((a,b)=>a.t-b.t);ED.dirty=1;edList();
+ edMsg(`${fmtT(t)}에 넣었어: ${evDesc(e)}`);
+}
+function edList(){
+ const L=$('edevl');$('edevn').textContent=ED.ev.length?`${ED.ev.length}개`:'';
+ L.innerHTML=ED.ev.length?ED.ev.map((e,i)=>`<div class="edev"><button class="edevt" data-j="${i}" type="button">${fmtT(e.t)}</button><span>${EDK[e.type]||'•'} ${escH(evDesc(e))}</span><button data-x="${i}" type="button" aria-label="이 연출 지우기">✕</button></div>`).join(''):'<p class="edempty">아직 없어. 위에서 골라서 넣어봐</p>';
+}
+// 미리보기: 폰 화면(360×640)을 줄여서 그림. 판정선·레인 자리·속도·배경·글자가 지금 위치 기준으로 보임
+function edPv(t){
+ const cv=$('edpv');if(!cv||!cv.getContext)return;const w=cv.clientWidth||300;if(cv.width!==w)cv.width=w;const x=cv.getContext('2d'),H=cv.height;
+ const vW=360,vH=640,k=H/vH,ox=(w-vW*k)/2,T=edTracks(),appr=SPEEDS[speed];
+ const C=ED.k==='cam'?[ED.f.x,ED.f.y,ED.f.r,ED.f.z]:twArr(T.cam,CAM0,t),P=ED.k==='lane'?ED.f.p:twArr(T.lane,Z8,t);
+ let fl=0;for(const e of ED.ev){if(e.t>t)break;if(e.type==='flip')fl=1;if(e.type==='unflip')fl=0}
+ const yN=vH*LOOK.jl/100,jy=fl?vH-yN:yN,dir=fl?1:-1,travel=yN-vH*.1,cw=vW/4;
+ const VN=T.sv?svV(T.sv,t):t,S=tt=>T.sv?svV(T.sv,tt)-VN:tt-t;
+ const rec=[0,1,2,3].map(i=>({x:cw*(i+.5)+P[i*2]*cw,y:jy+P[i*2+1]*vH}));
+ ED.pv={ox,k,C,rec,cw,jy,vW,vH};
+ x.clearRect(0,0,w,H);x.save();x.translate(ox,0);x.scale(k,k);x.beginPath();x.rect(0,0,vW,vH);x.clip();
+ let be=null;for(const e of T.bg){if(e.t>t)break;be=e}
+ const im=be&&be.m!=='def'&&be.m!=='v'?medImg(ED.media[be.m]):null,vid=be&&be.m==='v'&&VID&&VID.readyState>=2&&VID.videoWidth?VID:null;
+ x.fillStyle='#1f37d6';x.fillRect(0,0,vW,vH);
+ const cov=(m,iw,ih)=>{const s=Math.max(vW/iw,vH/ih);x.drawImage(m,(vW-iw*s)/2,(vH-ih*s)/2,iw*s,ih*s);x.fillStyle='rgba(0,0,0,.35)';x.fillRect(0,0,vW,vH)};
+ if(im&&im.complete&&im.naturalWidth)cov(im,im.naturalWidth,im.naturalHeight);else if(vid)cov(vid,vid.videoWidth,vid.videoHeight);
+ x.save();x.translate(vW/2+C[0]*vW,vH/2+C[1]*vH);x.rotate(C[2]*Math.PI/180);x.scale(C[3],C[3]);x.translate(-vW/2,-vH/2);
+ x.fillStyle='rgba(8,12,60,.45)';x.fillRect(0,-vH,vW,vH*3);
+ x.fillStyle='rgba(255,247,230,.8)';for(const r of rec)x.fillRect(r.x-cw/2+4,r.y-1.5,cw-8,3);
+ for(const o of ED.notes){const s=S(o.t);if(s>appr)break;const e2=S(o.t+o.d);if(e2<-.05)continue;const l=o.l[0],r=rec[l],y=r.y+dir*(s/appr)*travel;x.fillStyle=COL[l];
+  if(o.d>0){const y2=r.y+dir*(Math.min(e2,appr)/appr)*travel;x.globalAlpha=.45;x.fillRect(r.x-cw*.22,Math.min(y,y2),cw*.44,Math.abs(y2-y));x.globalAlpha=1}
+  if(s>=-.05)x.fillRect(r.x-cw/2+8,y-8,cw-16,16)}
+ rec.forEach((r,i)=>{x.lineWidth=4;x.strokeStyle=COL[i];x.fillStyle=hexA(COL[i],ED.k==='lane'?.35:.15);x.beginPath();x.arc(r.x,r.y,26,0,7);x.fill();x.stroke();x.fillStyle=COL[i];x.font=`20px ${FT}`;x.textAlign='center';x.textBaseline='middle';x.fillText(KEYS[i],r.x,r.y)});
+ x.restore();
+ for(const e of T.txt){const p=t-e.t;if(p<0||p>e.d)continue;const sz=[0,24,36,54][clamp(Math.round(e.z),1,3)];x.font=`${sz}px ${FT}`;x.textAlign='center';x.textBaseline='middle';x.lineWidth=Math.max(4,sz/7);x.strokeStyle='rgba(20,10,60,.85)';x.strokeText(e.s,vW/2,vH*e.y);x.fillStyle='#fff7e6';x.fillText(e.s,vW/2,vH*e.y)}
+ if(T.sv){let v=1;for(const s of T.sv){if(s.t>t)break;v=s.v}if(v!==1){x.fillStyle='#ffe14d';x.font=`700 22px ${FB}`;x.textAlign='left';x.fillText('×'+v,12,28)}}
+ x.restore();x.strokeStyle='rgba(255,255,255,.25)';x.strokeRect(ox+.5,.5,vW*k-1,H-1);
+}
+// 미리보기 끌기: 레인 자리 모드면 동그라미 옮기기, 판정선 모드면 판 전체 옮기기
+function pvPt(e){const cv=$('edpv'),b=cv.getBoundingClientRect(),p=ED.pv;if(!p)return null;let X=(e.clientX-b.left-p.ox)/p.k,Y=(e.clientY-b.top)/p.k;const C=p.C,px=p.vW/2,py=p.vH/2,dx=X-(px+C[0]*p.vW),dy=Y-(py+C[1]*p.vH),a=-C[2]*Math.PI/180,c=Math.cos(a),s=Math.sin(a);return {x:px+(dx*c-dy*s)/C[3],y:py+(dx*s+dy*c)/C[3],sx:X,sy:Y}}
+$('edpv').addEventListener('pointerdown',e=>{
+ if(!ED.on||!ED.pv)return;const q=pvPt(e);if(!q)return;
+ if(ED.k==='lane'){let bi=-1,bd=60;ED.pv.rec.forEach((r,i)=>{const d=Math.hypot(r.x-q.x,r.y-q.y);if(d<bd){bd=d;bi=i}});if(bi<0)return;ED.drag={i:bi};}
+ else if(ED.k==='cam')ED.drag={cam:1,sx:q.sx,sy:q.sy,x0:ED.f.x,y0:ED.f.y};else return;
+ e.preventDefault();try{$('edpv').setPointerCapture(e.pointerId)}catch(err){}
+});
+$('edpv').addEventListener('pointermove',e=>{
+ const d=ED.drag;if(!d||!ED.pv)return;const q=pvPt(e);if(!q)return;const p=ED.pv;
+ if(d.cam){ED.f.x=clamp(Math.round((d.x0+(q.sx-d.sx)/p.vW)*100)/100,-.4,.4);ED.f.y=clamp(Math.round((d.y0+(q.sy-d.sy)/p.vH)*100)/100,-.4,.4);edSyncSl();return}
+ const i=d.i,bx=p.cw*(i+.5);ED.f.p[i*2]=clamp(Math.round((q.x-bx)/p.cw*20)/20,-3.5,3.5);ED.f.p[i*2+1]=clamp(Math.round((q.y-p.jy)/p.vH*100)/100,-.7,.12);ED.f.pre='';
+});
+for(const k of ['pointerup','pointercancel'])$('edpv').addEventListener(k,()=>{if(ED.drag){ED.drag=null;edForm()}});
+function edSyncSl(){try{for(const i of $('edform').querySelectorAll('input[type=range]')){const n=i.dataset.f;i.value=ED.f[n];i.nextElementSibling.textContent=EDFM[n](ED.f[n])}}catch(e){}}
+$('edkinds').addEventListener('click',e=>{const b=e.target.closest('button');if(b)edPick(b.dataset.k)});
+$('edform').addEventListener('click',async e=>{
+ const del=e.target.closest('[data-del]');if(del){const id=del.dataset.del,n=ED.ev.filter(x=>x.type==='bg'&&x.m===id).length;if(n&&typeof confirm==='function'&&!confirm(`이 사진을 쓰는 배경 ${n}개도 같이 지워져. 뺄까?`))return;delete ED.media[id];ED.ev=ED.ev.filter(x=>!(x.type==='bg'&&x.m===id));if(ED.f.m===id)ED.f.m='def';ED.dirty=1;edForm();edList();return}
+ const b=e.target.closest('button');if(!b)return;const k=ED.k,f=ED.f,sg=b.parentElement&&b.parentElement.dataset?b.parentElement.dataset.f:null;
+ if(sg==='pick'){const v=b.dataset.v;
+  if(k==='shuffle')edAddEv({type:'shuffle',kind:v});else if(k==='spd')edAddEv({type:'spd',v:+v});else if(k==='fx')edAddEv({type:'fx',k:v});else edAddEv({type:v});return}
+ if(sg){const v=b.dataset.v;f[sg]=isNaN(+v)?v:+v;if(sg==='pre')f.p=LPRE[v].slice();edForm();return}
+ if(b.dataset.m){f.m=b.dataset.m;edForm();return}
+ const a=b.dataset.a;
+ if(a==='reset'){Object.assign(f,{x:0,y:0,r:0,z:1});edForm();return}
+ if(a==='img'){$('edimg').click();return}
+ if(a==='vid'){$('vidfile').click();return}
+ if(a==='add'){
+  if(k==='cam')edAddEv({type:'cam',x:f.x,y:f.y,r:f.r,z:f.z,d:edBeat(f.d)});
+  if(k==='lane')edAddEv({type:'lane',p:f.p.map(v=>+(+v).toFixed(3)),d:edBeat(f.d)});
+  if(k==='bg')edAddEv({type:'bg',m:f.m,d:+f.d||0,vs:f.m==='v'&&f.vs?1:0});
+  if(k==='txt'){const s=String(f.s||'').trim();if(!s){edMsg('띄울 글자를 먼저 써줘');return}edAddEv({type:'txt',s,z:f.z,y:f.y,d:edBeat(f.d)})}
+ }
+});
+$('edform').addEventListener('input',e=>{const n=e.target.dataset&&e.target.dataset.f;if(!n)return;if(e.target.type==='range'){ED.f[n]=+e.target.value;e.target.nextElementSibling.textContent=EDFM[n](ED.f[n])}else if(e.target.type==='checkbox')ED.f[n]=e.target.checked?1:0;else ED.f[n]=e.target.value});
+$('edform').addEventListener('change',e=>{if(e.target.type==='checkbox'){ED.f[e.target.dataset.f]=e.target.checked?1:0}});
+$('edevl').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.x!=null){ED.ev.splice(+b.dataset.x,1);ED.dirty=1;edList();edMsg('지웠어');return}
+ if(b.dataset.j!=null){const ev=ED.ev[+b.dataset.j];if(!ev)return;edStop();ED.pos=ev.t;const k=kindOf(ev);if(['cam','lane','bg','txt'].includes(k)){ED.k=null;edPick(k,ev)}edPaint()}
+});
+$('edevclr').onclick=()=>{if(!ED.ev.length)return;if(typeof confirm!=='function'||confirm('넣은 연출을 전부 지울까?')){ED.ev=[];ED.dirty=1;edList()}};
+async function shrinkImg(f,max,q){
+ const url=URL.createObjectURL(f);
+ try{const im=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=url});
+  const s=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);return c.toDataURL('image/jpeg',q)}
+ finally{URL.revokeObjectURL(url)}
+}
+$('edimg').addEventListener('change',async e=>{
+ const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
+ try{let u=await shrinkImg(f,720,.72);if(u.length>160000)u=await shrinkImg(f,540,.6);
+  const tot=Object.values(ED.media).reduce((a,v)=>a+v.length,0)+u.length;if(tot>700000){edMsg('사진이 너무 많아서 더 못 넣어. 공유할 때 용량 제한이 있어서, 몇 장 빼줘');return}
+  const id='m'+Date.now().toString(36);ED.media[id]=u;ED.f.m=id;ED.dirty=1;edForm();edMsg('사진 넣었어. ＋ 넣기를 누르면 지금 위치부터 이 사진이 배경으로 나와');
+ }catch(err){edMsg('사진을 못 읽었어')}
+});
+$('edcv').addEventListener('pointerdown',e=>{
+ if(!ED.on||!ED.raw)return;const b=$('edcv').getBoundingClientRect(),X=e.clientX-b.left,Y=e.clientY-b.top;
+ if(Y<EDTOP){const {px,cx}=edGeo(),t=edNow()+(X-cx)/px;let best=null,bd=.4;for(const ev of ED.ev){const d=Math.abs(ev.t-t);if(d<bd){bd=d;best=ev}}if(best){edStop();ED.pos=best.t;if(ED.tab!=='e')edTab('e');const k=kindOf(best);if(['cam','lane','bg','txt'].includes(k)){ED.k=null;edPick(k,best)}}return}
+ ED.tp={X,Y,t:edNow()};e.preventDefault();try{$('edcv').setPointerCapture(e.pointerId)}catch(err){}
+});
+$('edcv').addEventListener('pointerup',e=>{
+ const p=ED.tp;ED.tp=null;if(!p||!ED.on)return;const b=$('edcv').getBoundingClientRect(),X=e.clientX-b.left;const {px,cx,lh}=edGeo();
+ const l=clamp(Math.floor((p.Y-EDTOP)/lh),0,3),t0=p.t+(p.X-cx)/px,t1=p.t+(X-cx)/px,a=edQ(t0);
+ if(Math.abs(X-p.X)<12){const tol=12/px,hit=ED.notes.findIndex(n=>n.l.includes(l)&&t0>=n.t-tol&&t0<=n.t+n.d+tol);
+  if(hit>=0){edSnap();ED.notes.splice(hit,1);edPaint();return}edPut(a,l,0);return}
+ if(X>p.X){const z=edQ(t1);if(z>a)edPut(a,l,z-a)}
+});
+$('edcv').addEventListener('pointercancel',()=>{ED.tp=null});
+$('edbtn').onclick=()=>{FLOW='edit';paintFlow();if(mode==='custom'&&my&&my.buf&&scr==='home'){openEd();return}goScr('song')};$('edclose').onclick=()=>closeEd();$('edplay').onclick=edPlay;
+$('edtab').addEventListener('click',e=>{const b=e.target.closest('button');if(b)edTab(b.dataset.v)});
+$('edundo').onclick=()=>{const h=ED.hist.pop();if(h){ED.notes=h;ED.dirty=1;edPaint()}else edMsg('되돌릴 게 없어')};
+$('edclear').onclick=()=>{if(!ED.notes.length)return;if(typeof confirm!=='function'||confirm('찍은 노트를 전부 지울까?')){edSnap();ED.notes=[];edPaint()}};
 $('edq').addEventListener('click',e=>{const b=e.target.closest('button');if(b){ED.q=+b.dataset.v;edPaint()}});
 $('edrate').addEventListener('click',e=>{const b=e.target.closest('button');if(b){const p=!!ED.src;edStop();ED.rate=+b.dataset.v;if(p)edPlay();edPaint()}});
 $('edseek').addEventListener('input',e=>{const p=!!ED.src;edStop();ED.pos=(+e.target.value/1000)*(my&&my.buf?my.buf.duration:0);if(p)edPlay();edPaint()});
 for(const [i,b] of [...$('edpads').children].entries()){b.addEventListener('pointerdown',e=>{e.preventDefault();edDown(i)});for(const k of['pointerup','pointerleave','pointercancel'])b.addEventListener(k,()=>edUp(i))}
-$('edsave').onclick=async()=>{
- const m=$('edmsg');if(ED.notes.length<4){m.textContent='노트를 조금 더 찍어줘 (4개 이상)';return}
- const r=ED.raw,last=ED.notes[ED.notes.length-1],keep=$('edgim').checked;
- const raw={...r,notes:ED.notes.map(n=>({...n})),ev:keep?r.ev:r.ev.filter(e=>e.type==='bpm'),used:keep?r.used:[],end:Math.max(r.end||0,last.t+last.d+2),ed:1};
- my.charts[rawKey(my)]=raw;my.lv={};await persist(my);preview=fromRaw(raw,my.diff);paintLv();paintShare();
- const got=unlock('maker');m.textContent=`저장했어! ${DN[my.diff]}에서 이 채보로 플레이돼. 자동 채보로 돌아가려면 '채보 새로 만들기'를 눌러`+(got?' · 🏅 업적 달성: 작곡가':'');
-};
+async function edSave(){
+ const m=$('edmsg');if(ED.notes.length<4){m.textContent='노트를 조금 더 찍어줘 (4개 이상)';return false}
+ const r=ED.raw,last=ED.notes.reduce((a,n)=>Math.max(a,n.t+n.d),0);
+ const useM=new Set(ED.ev.filter(e=>e.type==='bg').map(e=>e.m)),media={};for(const k in ED.media)if(useM.has(k))media[k]=ED.media[k];
+ const seen=new Set(),used=[];for(const e of ED.ev){const k=kindOf(e);if(['shuffle','flip','merge','echo'].includes(k)&&!seen.has(k)){seen.add(k);used.push({type:k,t:e.t})}}
+ const raw={...r,notes:ED.notes.map(n=>({...n})),ev:(r.ev||[]).filter(e=>e.type==='bpm').concat(ED.ev.map(e=>({...e}))).sort((a,b)=>a.t-b.t),used,end:Math.max(r.end||0,last+2),ed:1};
+ if(Object.keys(media).length)raw.media=media;else delete raw.media;
+ my.charts[rawKey(my)]=raw;my.lv={};await persist(my);preview=fromRaw(raw,my.diff);paintLv();paintShare();ED.raw=raw;ED.dirty=0;
+ const got=unlock('maker');m.textContent=`저장했어! ${DN[my.diff]}에서 이 채보로 플레이돼. 자동 채보로 돌아가려면 '채보 새로 만들기'를 눌러`+(got?' · 🏅 업적 달성: 작곡가':'');return true;
+}
+$('edsave').onclick=()=>edSave();
+$('edtest').onclick=async()=>{const p=ED.pos;if(!await edSave())return;closeEd(true);PR.on=true;PR.a=Math.max(0,+(p-.5).toFixed(2));PR.b=my.buf.duration;PR.r=1;PR.loop=false;AUTO=false;start()};
 
 // 곡 옆 ⚙️(BPM·배경 영상)이랑 공유 버튼 팝업
 function openSs(){$('ssmsg').textContent='';$('sspop').classList.remove('hide');setTimeout(()=>$('ssclose').focus(),50)}
@@ -3154,7 +3418,7 @@ $('bpmedit').addEventListener('click',()=>$('sspop').classList.add('hide'),true)
 // 솔로 / 멀티 / 채보 만들기 흐름: 같은 곡 선택·플레이 설정 화면을 같이 씀
 let FLOW='solo';
 // 버전: GitHub 페이지가 옛날 파일을 캐시해서 보여주면 새 버전으로 자동 새로고침
-const BUILD='r44';
+const BUILD='r45';
 try{$('verv').textContent=BUILD}catch(e){}
 if(typeof location!=='undefined'&&/github\.io$/.test(location.hostname)&&window.fetch)fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();if(!/^r\d+$/.test(v)||v===BUILD)return;let tried='';try{tried=sessionStorage.getItem('sb_upd')||''}catch(e){}if(tried===v)return;try{sessionStorage.setItem('sb_upd',v)}catch(e){}location.replace(location.pathname+'?v='+v)}).catch(()=>{});
 function paintFlow(){
@@ -3175,7 +3439,7 @@ $('eddif').addEventListener('click',async e=>{
  const b=e.target.closest('button');if(!b||!ED.on||!my)return;const v=b.dataset.v;if(v===my.diff)return;
  edStop();diff=v;my.diff=v;save();paintSettings();$('edmsg').textContent='그 난이도 채보 준비 중';
  await refreshMine();const r=my.charts&&my.charts[rawKey(my)];if(!r){$('edmsg').textContent='채보 만드는 중이야. 잠깐 있다가 다시 눌러줘';return}
- ED.raw=r;ED.notes=r.ed?r.notes.map(n=>({...n})):[];ED.pos=0;$('edmsg').textContent='';
+ edLoad(r);$('edmsg').textContent='';
  for(const x of $('eddif').children)x.classList.toggle('on',x.dataset.v===v);
  $('edinfo').textContent=`"${my.name}" · ${DN[my.diff]} 채보 · PC는 ${KEYS.join(' ')}`;edPaint();
 });
