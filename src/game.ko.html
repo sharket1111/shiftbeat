@@ -439,6 +439,7 @@ input[type=number]{user-select:text;-webkit-user-select:text;width:100%;min-heig
 .cnslot{margin:0;padding:6px;min-height:0;font-size:12px;border-radius:8px;background:transparent;border:1.5px dashed rgba(255,255,255,.3);color:var(--ink);opacity:.75}.cnslot.on{border-color:#ffe14d;color:#ffe14d;opacity:1}
 .cnpal{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:5px;margin:0 0 10px}.cnpal button{margin:0;padding:8px 4px;min-height:0;font-size:12.5px;border-radius:10px;background:rgba(255,255,255,.1);color:var(--ink);border-left:4px solid #9aa6ff}.cnpal button:disabled{opacity:.35}
 .edauto{background:rgba(0,0,0,.18);border-radius:12px;padding:8px;margin:0 0 8px}.edauto .optlbl{margin:0 0 6px}.edarow{display:grid;grid-template-columns:1fr auto 1fr auto;gap:6px;align-items:center;margin:0 0 6px}.edarow .mini,.edauto .wide{margin:0;font-size:12px}.edarow b{color:#ffe14d}
+.spdrow{display:grid;grid-template-columns:44px 1fr 44px;gap:8px;align-items:center;margin:0 0 6px}.spdrow .mini{margin:0;padding:6px 0;font-size:18px;min-height:40px}.spdrow input{width:100%}.spdv{color:#ffe14d;font-size:16px;margin-left:4px}
 .edtab{margin:2px 0 8px}.edbtns{grid-template-columns:1fr 1fr!important}
 .edpv{width:100%;display:block;border-radius:12px;background:#0b1250;touch-action:none;margin:0 0 6px}
 .edat{margin:4px 0}.edat b{color:#ffe14d}
@@ -499,8 +500,8 @@ input[type=number]{user-select:text;-webkit-user-select:text;width:100%;min-heig
   <section class="scr" id="sSet" aria-label="설정">
    <div class="shead"><button class="back" type="button" data-back aria-label="뒤로">←</button><h2>⚙️ 설정</h2></div>
    <div class="sbody setbody">
-    <p class="optlbl">노트 속도</p>
-    <div class="seg full" id="spd"><button data-v="slow">느림</button><button data-v="mid">보통</button><button data-v="fast">빠름</button></div>
+    <p class="optlbl">노트 속도 <b id="spdv" class="spdv">4.0</b> <button class="ib" type="button" aria-label="설명" data-i="숫자가 클수록 노트가 빨리 내려와. 1.0부터 10.0까지 0.1씩 조절돼. 예전 느림은 3.1, 보통은 4.0, 빠름은 5.4쯤이야">i</button></p>
+    <div class="spdrow"><button class="mini" id="spdm" type="button" aria-label="노트 속도 0.1 내리기">−</button><input type="range" id="spdr" min="1" max="10" step="0.1" value="4" aria-label="노트 속도"><button class="mini" id="spdp" type="button" aria-label="노트 속도 0.1 올리기">＋</button></div>
     <div class="row"><label for="off">싱크 <b id="offv">0</b>ms <button class="ib" type="button" aria-label="설명" data-i="노트가 소리보다 늦게 오면 − 쪽으로, 빨리 오면 + 쪽으로 옮겨. 🎯 싱크 맞추기 화면에서 자동으로 맞출 수도 있어">i</button></label><input type="range" id="off" min="-300" max="300" step="5" value="0"></div>
     <div class="seg full sprof" id="sprof"><button data-p="spk">🔊 스피커</button><button data-p="bt">🎧 이어폰</button></div>
     <button class="mini wide" id="calbtn">🎯 싱크 맞추기 화면</button>
@@ -971,7 +972,7 @@ const WIN={p:.045,gr:.075,g:.11,b:.15,m:.15},FLW=.3; // 판정 범위(초): PERF
 const JS={PERFECT:1000,GREAT:800,GOOD:500,BAD:100,TICK:200},JA={PERFECT:1,GREAT:.8,GOOD:.5,BAD:.2}; // 판정별 점수, 정확도 비중
 const judgeOf=a=>a<=WIN.p?'PERFECT':a<=WIN.gr?'GREAT':a<=WIN.g?'GOOD':a<=WIN.b?'BAD':'MISS';
 function accOf(s){if(!s)return 0;const t=s.p+(s.gr||0)+s.g+(s.b||0)+s.m;return t?(s.p+(s.gr||0)*JA.GREAT+s.g*JA.GOOD+(s.b||0)*JA.BAD)/t*100:0}
-const SPEEDS={slow:1.35,mid:1.05,fast:.78},VIS=.015; // VIS: 화면 표시 지연(1프레임 정도) 보정
+const SPEEDS={slow:1.35,mid:1.05,fast:.78},VIS=.015,apprOf=v=>4.2/clamp(+v||4,1,10),spdIn=v=>typeof v==='number'&&isFinite(v)?clamp(Math.round(v*10)/10,1,10):({slow:3.1,mid:4,fast:5.4})[v]; // 노트 속도: 숫자(1.0~10.0)가 클수록 빨리 옴. 옛날 느림·보통·빠름도 숫자로 바꿔 읽음 // VIS: 화면 표시 지연(1프레임 정도) 보정
 const JC={PERFECT:'#ffe14d',GREAT:'#7dffb0',GOOD:'#5ff0ff',BAD:'#ff9a5c',MISS:'#ffb3d4',AUTO:'#c9b8ff'};
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 const ease=x=>x<.5?2*x*x:1-(-2*x+2)**2/2;
@@ -1599,7 +1600,7 @@ function interp(tr,now,dur){
 
 let diff='normal',mode='demo',my=null,src=null,preview=buildChart(CHART);
 let cur=preview,lo=0,stats,combo=0,score=0,state='menu',lastJudge=null;
-let flash=[-9,-9,-9,-9],held=[0,0,0,0],speed='mid',off=0,bestD={},rankD={},demoLv={},AUTO=false,cdT=null;
+let flash=[-9,-9,-9,-9],held=[0,0,0,0],speed=4,off=0,bestD={},rankD={},demoLv={},AUTO=false,cdT=null;
 // 연습 모드: PR은 메뉴 설정, PRA는 지금 판에 쓰는 값. SEG0=startAt 순간의 곡 시각, RATE=배속
 let PR={on:false,a:0,b:0,r:.75,loop:true,key:''},PRA=null,PRN=1,SEG0=0,RATE=1,SYNC={p:'spk',v:{spk:0,bt:null}};
 const RO={D:1,C:2,B:3,A:4,S:5,SS:6,FC:7,AP:8},
@@ -1619,7 +1620,7 @@ function layout(now){
  const p=interp(cur.tr.perm,now,.35),m=interp(cur.tr.merge,now,.4)[0],f=interp(cur.tr.flip,now,.5)[0],r=cur.tr.radial?interp(cur.tr.radial,now,.5)[0]:0;
  const lp=laneNow(now),lk=1-r; // lp: 에디터에서 옮긴 레인 위치 [dx0,dy0,...] (dx는 레인 칸, dy는 화면 높이 비율)
  const lx=(i,mm,pp=p)=>fx+cw*(pp[i]+((i<2?.5:2.5)-pp[i])*mm+.5)+(lp?lp[i*2]*cw*lk:0); // mm: 합체 정도 (0 = 4레인, 1 = 2레인), pp: 레인 순서
- const yN=H*LOOK.jl/100,yF=H-yN,travel=yN-H*.1,jy=yN+(yF-yN)*f,dir=-Math.cos(Math.PI*f),appr=SPEEDS[speed];
+ const yN=H*LOOK.jl/100,yF=H-yN,travel=yN-H*.1,jy=yN+(yF-yN)*f,dir=-Math.cos(Math.PI*f),appr=apprOf(speed);
  const ly=i=>lp?lp[i*2+1]*H*lk:0;
  const lanes=[0,1,2,3].map(i=>({x:lx(i,m),w:cw*(1+m),y:jy+ly(i)}));
  // 원형 모드: 화면 가운데 원, D는 왼쪽 F는 아래 J는 위 K는 오른쪽에서 날아옴
@@ -1832,7 +1833,7 @@ function rr(x,y,w,h,r){r=Math.min(r,w/2,h/2);g.beginPath();g.moveTo(x+r,y);g.arc
 function ln(x1,y1,x2,y2){g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke()}
 const FT="'Black Han Sans',sans-serif",FB="'Noto Sans KR',sans-serif";
 function draw(now,live){
- const L=layout(now),{W,H,FW,fx,cw,lanes,m,jy,dir,travel,r,R,cx,cy,TR,pt,lx,lp}=L,spb=spbAt(cur.tm,now),appr=SPEEDS[speed];
+ const L=layout(now),{W,H,FW,fx,cw,lanes,m,jy,dir,travel,r,R,cx,cy,TR,pt,lx,lp}=L,spb=spbAt(cur.tm,now),appr=apprOf(speed);
  const VN=cur.sv?svV(cur.sv,now):now,S=t=>cur.sv?svV(cur.sv,t)-VN:t-now; // 속도 변화: 노트 위치 = 그 사이 속도를 다 더한 거리
  const yOf=t=>jy+dir*(S(t)/appr)*travel,mid=jy+dir*travel/2,fa=1-r;
  const beat=t2b(cur.tm,now),pulse=Math.max(0,1-(beat-Math.floor(beat))*2.5);
@@ -2042,7 +2043,7 @@ function start(loopN,atMs){
  cur=BT?cl(BT.chart):chartNow();curHash=chartHash(cur);curKey=chartKey(cur);MUL=AUTO?1:mulNow();
  PRA=PR.on&&!BT?{a:PR.a,b:PR.b,r:PR.r,loop:PR.loop}:null;RATE=PRA?PRA.r:1;SEG0=0;
  if(PRA){const b=Math.max(PRA.a+1,Math.min(PRA.b,cur.end));cur.notes=cur.notes.filter(n=>n.t>=PRA.a-.02&&n.t<=b);cur.end=b+1;SEG0=PRA.a>0?PRA.a-1.6*RATE:0}
- if(!PRA||PRA.a<=0){const f=cur.notes.reduce((a,n)=>Math.min(a,n.t),1e9),ap=(BT||RB?SPEEDS.slow:SPEEDS[speed])/(cur.vmin||1);if(f<1e9)SEG0=Math.min(0,+(f-ap-.5).toFixed(3))} // 노래 시작 전: 첫 노트가 위에서 내려오는 동안은 조용하다가 노트가 판정선에 닿을 때쯤 노래 시작 (대결은 다 같은 시간)
+ if(!PRA||PRA.a<=0){const f=cur.notes.reduce((a,n)=>Math.min(a,n.t),1e9),ap=(BT||RB?SPEEDS.slow:apprOf(speed))/(cur.vmin||1);if(f<1e9)SEG0=Math.min(0,+(f-ap-.5).toFixed(3))} // 노래 시작 전: 첫 노트가 위에서 내려오는 동안은 조용하다가 노트가 판정선에 닿을 때쯤 노래 시작 (대결은 다 같은 시간)
  lo=0;stats={p:0,gr:0,g:0,b:0,m:0,mc:0};combo=0;score=0;lastJudge=null;
  held=[0,0,0,0];flash=[-9,-9,-9,-9];holds=[];FL=[];lastFk=-9;FX=[];RFX=[];RTX=[];RKICK=[];comboAt=-9;missAt=-9;mile=null;$('sc').textContent='0';
  MAXS=calcMax(cur);HITS=[];GHS=[];ghostSetup();initGauge();paintGauge();startAt=ac.currentTime+(atMs?Math.max(.05,(atMs-Date.now())/1000):.6);nextStep=0;while(SEG0>0&&b2t(cur.tm,nextStep/4)<SEG0)nextStep++;state='play';show(null);$('pz').classList.toggle('hide',noPause());
@@ -2142,7 +2143,7 @@ function lvRaw(d){
 }
 function paintLv(){for(const b of $('dif').children){const v=lvFor(b.dataset.v),em=b.querySelector?b.querySelector('em'):null;if(em)em.textContent='Lv '+(v==null?'?':v)}}
 function paintSettings(){
- for(const b of $('spd').children)b.classList.toggle('on',b.dataset.v===speed);
+ try{$('spdv').textContent=(+speed).toFixed(1);if(document.activeElement!==$('spdr'))$('spdr').value=speed}catch(e){}
  for(const b of $('dif').children)b.classList.toggle('on',b.dataset.v===diff);try{$('difnow').innerHTML=dTag(diff)}catch(e){}
  const OP=OPT;$('gm').classList.remove('forced');
  $('gmmul').textContent=' · 점수 ×'+mulNow().toFixed(2);
@@ -2169,7 +2170,7 @@ $('radbtn').addEventListener('click',()=>{RADIAL=!RADIAL;optChanged()});
 $('keyset').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  if(b.id==='kreset'){kWait=-1;setKeys(KB0);save();$('keymsg').textContent='D F J K, 플릭은 스페이스로 돌려놨어';paintSettings();return}
  kWait=+b.dataset.i;$('keymsg').textContent=(kWait===4?'플릭 키로':`${kWait+1}번 레인에`)+` 쓸 키를 눌러 (Esc는 취소)`;paintSettings()});
-$('spd').addEventListener('click',e=>{const v=e.target.dataset&&e.target.dataset.v;if(v){speed=v;save();paintSettings()}});
+const setSpd=v=>{speed=spdIn(+v)||speed;save();paintSettings()};$('spdr').addEventListener('input',e=>setSpd(e.target.value));$('spdm').onclick=()=>setSpd(speed-.1);$('spdp').onclick=()=>setSpd(speed+.1);
 $('off').addEventListener('input',e=>{off=+e.target.value;SYNC.v[SYNC.p]=off;save();paintSettings()});
 const goNormal=()=>{AUTO=false;PR.on=false;start()};
 $('go').onclick=()=>FLOW==='multi'?multiGo():goNormal();$('again').onclick=()=>BT?btAgain():start();$('restart').onclick=()=>{ac.resume();start()};
@@ -3696,7 +3697,7 @@ function edList(){
 // 미리보기: 폰 화면(360×640)을 줄여서 그림. 판정선·레인 자리·속도·배경·글자가 지금 위치 기준으로 보임
 function edPv(t){
  const cv=$('edpv');if(!cv||!cv.getContext)return;const w=cv.clientWidth||300;if(cv.width!==w)cv.width=w;const x=cv.getContext('2d'),H=cv.height;
- const vW=360,vH=640,k=H/vH,ox=(w-vW*k)/2,T=edTracks(),appr=SPEEDS[speed];
+ const vW=360,vH=640,k=H/vH,ox=(w-vW*k)/2,T=edTracks(),appr=apprOf(speed);
  const C=ED.k==='cam'?[ED.f.x,ED.f.y,ED.f.r,ED.f.z]:twArr(T.cam,CAM0,t),P=ED.k==='lane'?ED.f.p:twArr(T.lane,Z8,t);
  let fl=0;for(const e of ED.ev){if(e.t>t)break;if(e.type==='flip')fl=1;if(e.type==='unflip')fl=0}
  const yN=vH*LOOK.jl/100,jy=fl?vH-yN:yN,dir=fl?1:-1,travel=yN-vH*.1,cw=vW/4;
@@ -3999,7 +4000,7 @@ $('bpmedit').addEventListener('click',()=>$('sspop').classList.add('hide'),true)
 // 솔로 / 멀티 / 채보 만들기 흐름: 같은 곡 선택·플레이 설정 화면을 같이 씀
 let FLOW='solo';
 // 버전: GitHub 페이지가 옛날 파일을 캐시해서 보여주면 새 버전으로 자동 새로고침
-const BUILD='r50';
+const BUILD='r51';
 try{$('verv').textContent=BUILD}catch(e){}
 if(typeof location!=='undefined'&&/github\.io$/.test(location.hostname)&&window.fetch)fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();if(!/^r\d+$/.test(v)||v===BUILD)return;let tried='';try{tried=sessionStorage.getItem('sb_upd')||''}catch(e){}if(tried===v)return;try{sessionStorage.setItem('sb_upd',v)}catch(e){}location.replace(location.pathname+'?v='+v)}).catch(()=>{});
 function paintFlow(){
@@ -4107,12 +4108,12 @@ $('tpcheck').onclick=()=>{
 $('tpok').onclick=()=>{const r=TP.res;if(!r)return;tpStop();tpClickStop();$('tappop').classList.add('hide');useTempo([{t:Math.max(0,r.t),bpm:r.bpm}])};
 
 function boot(d){
- try{const s=JSON.parse(localStorage.getItem('nj4k')||'{}');if(s.speed in SPEEDS)speed=s.speed;if(typeof s.off==='number')off=s.off;if(s.bestD&&typeof s.bestD==='object')bestD=s.bestD;else if(typeof s.best==='number'&&s.best>0)bestD={hard:s.best};if(s.rankD&&typeof s.rankD==='object')rankD=s.rankD;if(s.sync&&s.sync.v&&(s.sync.p==='spk'||s.sync.p==='bt'))SYNC={p:s.sync.p,v:{spk:s.sync.v.spk??0,bt:s.sync.v.bt??null}};if(s.pr){if([.5,.75,1].includes(s.pr.r))PR.r=s.pr.r;PR.loop=s.pr.loop!==false}if(s.diff in DIFF)diff=s.diff;AUTO=s.auto===true;RADIAL=s.radial===true;if(Array.isArray(s.keys)&&s.keys.length===4&&new Set(s.keys).size===4&&s.keys.every(k=>typeof k==='string'))setKeys(s.keys);if(s.opt&&s.opt.sk)OPT={...OPT,...s.opt,sk:{...OPT.sk,...s.opt.sk}};if(s.look)LOOK={...LOOK,...s.look};COL=LOOK.col.slice()}catch(e){}
+ try{const s=JSON.parse(localStorage.getItem('nj4k')||'{}');{const v=spdIn(s.speed);if(v)speed=v}if(typeof s.off==='number')off=s.off;if(s.bestD&&typeof s.bestD==='object')bestD=s.bestD;else if(typeof s.best==='number'&&s.best>0)bestD={hard:s.best};if(s.rankD&&typeof s.rankD==='object')rankD=s.rankD;if(s.sync&&s.sync.v&&(s.sync.p==='spk'||s.sync.p==='bt'))SYNC={p:s.sync.p,v:{spk:s.sync.v.spk??0,bt:s.sync.v.bt??null}};if(s.pr){if([.5,.75,1].includes(s.pr.r))PR.r=s.pr.r;PR.loop=s.pr.loop!==false}if(s.diff in DIFF)diff=s.diff;AUTO=s.auto===true;RADIAL=s.radial===true;if(Array.isArray(s.keys)&&s.keys.length===4&&new Set(s.keys).size===4&&s.keys.every(k=>typeof k==='string'))setKeys(s.keys);if(s.opt&&s.opt.sk)OPT={...OPT,...s.opt,sk:{...OPT.sk,...s.opt.sk}};if(s.look)LOOK={...LOOK,...s.look};COL=LOOK.col.slice()}catch(e){}
  try{const im=localStorage.getItem('nj4k_bg');if(im)loadBg(im)}catch(e){}
  try{const im=localStorage.getItem('nj4k_note');if(im)loadNoteImg(im)}catch(e){}
  plLoad();paintPl();paintOl();loadRecents();loadSlots();
  try{if(localStorage.getItem('sb_ol')==='1')fbLoad().catch(()=>{})}catch(e){} // 전에 로그인했으면 세션 복구
- if(d&&d.speed in SPEEDS)speed=d.speed;if(d&&d.diff in DIFF)diff=d.diff;if(d&&typeof d.off==='number')off=d.off;
+ if(d&&spdIn(d.speed))speed=spdIn(d.speed);if(d&&d.diff in DIFF)diff=d.diff;if(d&&typeof d.off==='number')off=d.off;
  if(mode==='demo'){preview=buildChart(CHART);if(state==='menu')cur=preview} // 저장된 난이도·원형 모드로 미리보기 다시 만들기
  AUTO=false;PR.on=false; // 오토·연습은 버튼 누를 때만 그 판에 켜짐
  paintSettings();

@@ -51,8 +51,8 @@ T = [
 ('양쪽 교체: 왼쪽 두 줄이랑 오른쪽 두 줄이 통째로 자리 바꿈">양쪽 교체', 'Side swap: the left two and right two lanes trade places">Side swap'),
 ('랜덤: 아무렇게나 섞임">랜덤', 'Random: any order">Random'),
 
-('<p class="optlbl">노트 속도</p>', '<p class="optlbl">Note speed</p>'),
-('<button data-v="slow">느림</button><button data-v="mid">보통</button><button data-v="fast">빠름</button>', '<button data-v="slow">Slow</button><button data-v="mid">Normal</button><button data-v="fast">Fast</button>'),
+
+
 
 
 ('🎨 꾸미기', '🎨 Customize'),
@@ -1144,6 +1144,12 @@ T = [
 ("edMsg('곡 분석을 못 했어. 다시 해봐')", "edMsg('Could not analyze the song. Try again')"),
 ("edMsg('자동 생성을 못 했어. 다시 해봐')", "edMsg('Could not auto generate. Try again')"),
 ('edMsg(`${fmtT(a)} ~ ${fmtT(b)}에 자동 노트 ${add.length}개 넣었어`)', 'edMsg(`Added ${add.length} auto notes at ${fmtT(a)} ~ ${fmtT(b)}`)'),
+('<p class="optlbl">노트 속도 <b id="spdv"', '<p class="optlbl">Note speed <b id="spdv"'),
+('data-i="숫자가 클수록 노트가 빨리 내려와. 1.0부터 10.0까지 0.1씩 조절돼. 예전 느림은 3.1, 보통은 4.0, 빠름은 5.4쯤이야"', 'data-i="Bigger numbers make notes fall faster. Goes from 1.0 to 10.0 in steps of 0.1. The old Slow is about 3.1, Normal 4.0 and Fast 5.4"'),
+('aria-label="노트 속도 0.1 내리기"', 'aria-label="Lower note speed by 0.1"'),
+('aria-label="노트 속도"', 'aria-label="Note speed"'),
+('aria-label="노트 속도 0.1 올리기"', 'aria-label="Raise note speed by 0.1"'),
+('// 노트 속도: 숫자(1.0~10.0)가 클수록 빨리 옴. 옛날 느림·보통·빠름도 숫자로 바꿔 읽음', '// note speed: bigger number (1.0~10.0) = faster. Old slow/normal/fast are read as numbers'),
 # leftovers
 ('// 저장 공간 아끼려고 줄여서 JPG로 보관 (사진은 이 기기 밖으로 안 나감)', '// downscaled to JPG to save space (photos never leave this device)'),
 
