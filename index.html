@@ -440,7 +440,7 @@ input[type=number]{user-select:text;-webkit-user-select:text;width:100%;min-heig
 .cnpal{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:5px;margin:0 0 10px}.cnpal button{margin:0;padding:8px 4px;min-height:0;font-size:12.5px;border-radius:10px;background:rgba(255,255,255,.1);color:var(--ink);border-left:4px solid #9aa6ff}.cnpal button:disabled{opacity:.35}
 .edauto{background:rgba(0,0,0,.18);border-radius:12px;padding:8px;margin:0 0 8px}.edauto .optlbl{margin:0 0 6px}.edarow{display:grid;grid-template-columns:1fr auto 1fr auto;gap:6px;align-items:center;margin:0 0 6px}.edarow .mini,.edauto .wide{margin:0;font-size:12px}.edarow b{color:#ffe14d}
 .spdrow{display:grid;grid-template-columns:44px 1fr 44px;gap:8px;align-items:center;margin:0 0 6px}.spdrow .mini{margin:0;padding:6px 0;font-size:18px;min-height:40px}.spdrow input{width:100%}.spdv{color:#ffe14d;font-size:16px;margin-left:4px}
-#tutpop{z-index:45}.tutcard{max-width:420px;text-align:center}.tutstep{margin:0;font-weight:700;opacity:.7;font-size:13px}.tutt{font:400 30px 'Black Han Sans',sans-serif;margin:4px 0 8px}.tutd{line-height:1.6;margin:0 0 10px;font-size:15px}.tutd small{opacity:.8}.tutr{font-size:20px;font-weight:700;color:#ffe14d;margin:6px 0 12px}.tutr.hide,.tutdots.hide{display:none}
+#tutpop{z-index:45}.tutcard{max-width:420px;text-align:center}.tutcard .tutstep,.tutcard .tutt,.tutcard .tutd,.tutcard .tutr{text-align:center}.tutstep{margin:0;font-weight:700;opacity:.7;font-size:13px}.tutt{font:400 30px 'Black Han Sans',sans-serif;margin:4px 0 8px}.tutd{line-height:1.6;margin:0 0 10px;font-size:15px}.tutd small{opacity:.8}.tutr{font-size:20px;font-weight:700;color:#ffe14d;margin:6px 0 12px}.tutr.hide,.tutdots.hide{display:none}
 .tutdots{display:flex;justify-content:center;gap:6px;margin:0 0 8px}.tutdots i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.22)}.tutdots i.ok{background:#7dffb0}.tutdots i.now{background:#ffe14d;transform:scale(1.25)}
 .tutl{text-align:left;margin:0;padding-left:4px;list-style:none;display:grid;gap:7px;font-size:14px}.tutbtns{display:grid;gap:6px}.tutbtns .big{margin:0}.tutbtns .mini{margin:0}.tutbtns .hide{display:none}
 .edtab{margin:2px 0 8px}.edbtns{grid-template-columns:1fr 1fr!important}
@@ -2060,7 +2060,7 @@ function start(loopN,atMs){
  ac.resume&&ac.resume().catch(()=>{});
  if(!TUT&&mode==='custom'&&my&&!(my.charts&&my.charts[rawKey(my)])){$('anal').textContent='아직 채보 만드는 중이야. 잠깐만!';return}
  stopSrc();
- cur=BT?cl(BT.chart):chartNow();curHash=chartHash(cur);curKey=chartKey(cur);MUL=AUTO?1:mulNow();
+ cur=BT?cl(BT.chart):chartNow();curHash=chartHash(cur);curKey=chartKey(cur);MUL=AUTO||TUT?1:mulNow();
  PRA=PR.on&&!BT?{a:PR.a,b:PR.b,r:PR.r,loop:PR.loop}:null;RATE=PRA?PRA.r:1;SEG0=0;
  if(PRA){const b=Math.max(PRA.a+1,Math.min(PRA.b,cur.end));cur.notes=cur.notes.filter(n=>n.t>=PRA.a-.02&&n.t<=b);cur.end=b+1;SEG0=PRA.a>0?PRA.a-1.6*RATE:0}
  if(!PRA||PRA.a<=0){const f=cur.notes.reduce((a,n)=>Math.min(a,n.t),1e9),ap=(BT||RB?SPEEDS.slow:apprOf(speed))/(cur.vmin||1);if(f<1e9)SEG0=Math.min(0,+(f-ap-.5).toFixed(3))} // 노래 시작 전: 첫 노트가 위에서 내려오는 동안은 조용하다가 노트가 판정선에 닿을 때쯤 노래 시작 (대결은 다 같은 시간)
@@ -4026,7 +4026,7 @@ function tutChart(){const L=TUTL[TUT.i],po=OPT,pr=RADIAL;OPT={...ALLON,sk:{...AL
 function tutSet(o){
  $('tutstep').textContent=o.step||'';$('tutt').textContent=o.t||'';$('tutd').innerHTML=o.d||'';$('tutr').textContent=o.r||'';$('tutr').classList.toggle('hide',!o.r);
  $('tutgo').textContent=o.go;$('tutalt').textContent=o.alt||'';$('tutalt').classList.toggle('hide',!o.alt);TUT.go=o.onGo;TUT.alt=o.onAlt;
- $('tutdots').innerHTML=TUTL.map((_,i)=>`<i class="${i<TUT.i||(i===TUT.i&&o.passed)?'ok':i===TUT.i?'now':''}"></i>`).join('');$('tutdots').classList.toggle('hide',!!o.nodots);
+ $('tutdots').innerHTML=TUTL.map((_,i)=>`<i class="${(TUT.ok||[]).includes(i)?'ok':i===TUT.i?'now':''}"></i>`).join('');$('tutdots').classList.toggle('hide',!!o.nodots);
  $('tutpop').classList.remove('hide');setTimeout(()=>{try{$('tutgo').focus()}catch(e){}},50);
 }
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
@@ -4049,6 +4049,7 @@ function tutNext(){TUT.i++;if(TUT.i<TUTL.length)tutLesson();else tutDone()}
 function tutResult(){ // finish()에서 부름: 레슨 하나 끝
  show(null);$('hud').classList.add('hide');
  const hit=stats.p+(stats.gr||0)+stats.g+(stats.b||0),tot=hit+stats.m,L=TUTL[TUT.i],ok=!tot||hit/tot>=L.need,last=TUT.i===TUTL.length-1;
+ if(ok&&!(TUT.ok=TUT.ok||[]).includes(TUT.i))TUT.ok.push(TUT.i);
  if(ok)tutSet({passed:1,step:`${TUT.i+1} / ${TUTL.length}`,t:`${L.e} ${L.t}`,d:'',r:`👍 ${tot}개 중 ${hit}개 쳤어!`,go:last?'🎉 끝내기':`다음: ${TUTL[TUT.i+1].e} ${TUTL[TUT.i+1].t}`,alt:'한 번 더',onGo:tutNext,onAlt:tutPlay});
  else tutSet({step:`${TUT.i+1} / ${TUTL.length}`,t:`${L.e} ${L.t}`,d:esc(L.d),r:`😅 ${tot}개 중 ${hit}개. 조금만 더!`,go:'한 번 더',alt:'그냥 넘어가기',onGo:tutPlay,onAlt:tutNext});
 }
