@@ -418,7 +418,7 @@ input[type=number]{user-select:text;-webkit-user-select:text;width:100%;min-heig
 .edpads{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 8px}.edpads button{min-height:84px;font:400 26px 'Black Han Sans',sans-serif;background:rgba(255,255,255,.12);color:var(--ink);touch-action:none}.edpads button.on{background:#ffe14d;color:#13208c}
 .edtime{grid-template-columns:auto auto 1fr auto!important}#edplay{margin:0;min-width:44px;font-size:16px}
 .edrow2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 6px}.edrow2 .seg{margin:0}.edrow2 .seg button{font-size:12px;padding:6px 2px}
-#aspop,#cnpop,#sbpop{z-index:40}#sbpop .popcard{background:#13208c}.sbta{width:100%;box-sizing:border-box;resize:vertical;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.25);color:inherit;font:inherit;font-size:13px;padding:8px 10px;margin:0 0 8px}.sbcode{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;line-height:1.45;white-space:pre;tab-size:2}.sblog{white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;opacity:.85;max-height:220px;overflow:auto;margin:4px 0 8px;background:rgba(0,0,0,.2);border-radius:8px;padding:6px 8px}.sblog:empty{display:none}#sbai{background:linear-gradient(90deg,#8a6bff,#ff5ca8)}#edsbo{margin-top:2px}
+#aspop,#cnpop,#sbpop{z-index:40}.verrow{margin:2px 0 4px;display:flex;gap:6px;align-items:center}.verrow .seg{flex:1}#vernote:empty{display:none}#vermine{margin:0 0 6px}#shver{margin:0 0 6px}#sbpop .popcard{background:#13208c}.sbta{width:100%;box-sizing:border-box;resize:vertical;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.25);color:inherit;font:inherit;font-size:13px;padding:8px 10px;margin:0 0 8px}.sbcode{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;line-height:1.45;white-space:pre;tab-size:2}.sblog{white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;opacity:.85;max-height:220px;overflow:auto;margin:4px 0 8px;background:rgba(0,0,0,.2);border-radius:8px;padding:6px 8px}.sblog:empty{display:none}#sbai{background:linear-gradient(90deg,#8a6bff,#ff5ca8)}#edsbo{margin-top:2px}
 .edrow2{grid-template-columns:1fr 1fr auto!important}#edvert{margin:0;font-size:12px;padding:6px 10px;min-height:0}#edvert.on{background:#ffe14d;color:#13208c}
 .edcv.vert{touch-action:none}
 #ednt{margin:0 0 6px}#ednt button{font-size:12.5px}.ednth{margin:2px 0 4px}
@@ -540,6 +540,8 @@ input[type=number]{user-select:text;-webkit-user-select:text;width:100%;min-heig
      <div class="seg full dseg" id="dif"><button data-v="easy">쉬움<em>Lv -</em></button><button data-v="normal">보통<em>Lv -</em></button><button data-v="mid">어려움<em>Lv -</em></button><button data-v="hard">익스트림<em>Lv -</em></button><button data-v="extreme">마스터<em>Lv -</em></button><button data-v="master">그랜드<wbr>마스터<em>Lv -</em></button></div>
      <div id="demopanel"></div>
      <div id="mypanel" class="hide">
+      <div class="verrow hide" id="verrow"><div class="seg full hide" id="versel" role="radiogroup" aria-label="채보 버전"><button data-v="auto" type="button">🤖 자동 채보</button><button data-v="mine" type="button">✏️ 내 채보</button></div><button class="ib" type="button" aria-label="설명" data-i="내가 에디터에서 고친 채보는 자동 채보를 덮어쓰지 않고 &quot;내 채보&quot;로 따로 저장돼. 여기서 어느 버전으로 할지 골라. 안 고친 난이도는 내 채보 버전에서도 자동 채보로 나와. 기록·랭킹은 버전마다 따로야.">i</button></div>
+      <p class="info" id="vernote"></p><button class="mini hide" id="vermine" type="button">🗑 이 난이도 내 채보 지우기</button>
       <p class="info" id="chinfo"></p>
       <p class="info" id="myrec"></p>
      </div>
@@ -647,6 +649,7 @@ input[type=number]{user-select:text;-webkit-user-select:text;width:100%;min-heig
    <div id="shup" class="hide">
     <p class="optlbl">올릴 곡</p>
     <div class="shsongrow"><select id="shsong" aria-label="올릴 곡"></select><label class="filebtn small" for="file">+ 새 곡</label></div>
+    <div class="seg full hide" id="shver" role="radiogroup" aria-label="올릴 버전"><button data-v="auto" type="button">🤖 자동 채보 올리기</button><button data-v="mine" type="button">✏️ 내 채보 올리기</button></div>
     <p class="info" id="shinfo"></p>
     <p class="optlbl">태그 <button class="ib" type="button" aria-label="설명" data-i="쉼표나 띄어쓰기로 나눠서 최대 5개. 다른 사람이 태그로 검색해서 찾을 수 있어. 예: 보컬로이드, 빡셈, 힐링">i</button></p>
     <input id="shtagin" class="shq" maxlength="80" placeholder="예: 보컬로이드 빡셈 힐링" aria-label="태그">
@@ -1488,6 +1491,17 @@ const GNAME={shuffle:'셔플',echo:'메아리',flip:'중력 반전',merge:'합�
 const EVL={echoOn:['메아리 노트','친 박자가 2박 뒤에 점선 노트로 돌아옴'],echoOff:['',''],flip:['중력 반전!','노트가 아래에서 올라옴'],unflip:['중력 복구',''],merge:['레인 합체!','D·F = 왼쪽, J·K = 오른쪽'],split:['레인 분리!','다시 4키'],radial:['원형 모드!','D← F↓ J↑ K→ 가운데 원으로 오는 노트를 막아'],unradial:['레인 복귀','']};
 const relabel=e=>EVL[e.type]?{...e,label:EVL[e.type][0],sub:EVL[e.type][1]}:{...e};
 const rawKey=S=>S.diff+'|'+S.mult;
+/* 채보 버전: S.charts = 자동 채보(받은 공유 채보 포함, 내가 고친 건 절대 안 덮음), S.mine = 내가 에디터에서 고친 채보(난이도별), S.ver = 플레이할 버전 */
+const hasMine=S=>!!(S&&S.mine&&Object.keys(S.mine).length);
+const MV=S=>!!(S&&S.ver==='mine'&&hasMine(S));
+const actRaw=(S,k)=>{if(!S)return null;k=k||rawKey(S);return MV(S)&&S.mine[k]||(S.charts&&S.charts[k])||null};
+const bestKey=S=>(MV(S)&&S.mine[rawKey(S)]?'m:':'')+rawKey(S); // 기록은 버전마다 따로
+const shRec=S=>S&&S.rec?(MV(S)?S.rec.sharedMy:S.rec.shared)||null:null;
+function migVer(o){ // 예전엔 고친 채보가 자동 채보 칸을 덮었음 → 내 채보로 옮김 (받은 공유 채보는 그대로)
+ if(!o||o.mine)return false;o.mine={};const sh=o.shared;if(sh&&!sh.own)return true;const ch=o.charts||{};
+ for(const k of Object.keys(ch))if(ch[k]&&ch[k].ed){o.mine[k]=ch[k];delete ch[k]}
+ if(Object.keys(o.mine).length){o.ver='mine';if(sh&&sh.own){o.sharedMy=sh;delete o.shared}}return true;
+}
 function unmerge(notes){if(O().merge)return;const alt=[0,0];for(const n of notes)if(n.lanes.length>1){const sd=n.lanes[0]<2?0:1;n.lanes=[sd*2+(alt[sd]++%2)]}}
 /* 저장된 채보(노트 그대로) → 플레이용 채보. 기믹 켜기/끄기는 여기서 적용 */
 function fromRaw(r,d=diff){return withDiff(d,()=>fromRaw0(r,d))}
@@ -1503,7 +1517,7 @@ function fromRaw0(r,d){
 function genChart(S){
  S.charts=S.charts||{};const k=rawKey(S);
  if(!S.charts[k])S.charts[k]=genRaw(S);
- return fromRaw(S.charts[k],S.diff);
+ return fromRaw(actRaw(S,k),S.diff);
 }
 /* 난이도 숫자(Lv): 초당 칠 개수(평균·가장 빡센 5초), 동시치기, 롱노트, 기믹 수로 계산 */
 function levelOf(ch){
@@ -2120,7 +2134,7 @@ function start(loopN,atMs){
  PRA=PR.on&&!BT?{a:PR.a,b:PR.b,r:PR.r,loop:PR.loop}:null;RATE=PRA?PRA.r:1;SEG0=0;
  if(PRA){const b=Math.max(PRA.a+1,Math.min(PRA.b,cur.end));cur.notes=cur.notes.filter(n=>n.t>=PRA.a-.02&&n.t<=b);cur.end=b+1;SEG0=PRA.a>0?PRA.a-1.6*RATE:0}
  if(!PRA||PRA.a<=0){const f=cur.notes.reduce((a,n)=>Math.min(a,n.t),1e9),ap=(BT||RB?SPEEDS.slow:apprOf(speed))/(cur.vmin||1);if(f<1e9)SEG0=Math.min(0,+(f-ap-.5).toFixed(3))} // 노래 시작 전: 첫 노트가 위에서 내려오는 동안은 조용하다가 노트가 판정선에 닿을 때쯤 노래 시작 (대결은 다 같은 시간)
- lo=0;stats={p:0,gr:0,g:0,b:0,m:0,mc:0};combo=0;score=0;lastJudge=null;
+ lo=0;stats={p:0,gr:0,g:0,b:0,m:0,mc:0};combo=0;score=0;lastJudge=null;if(ED.test&&(BT||mode!=='custom'))ED.test=null;edBackPaint();
  held=[0,0,0,0];flash=[-9,-9,-9,-9];holds=[];FL=[];lastFk=-9;FX=[];RFX=[];RTX=[];RKICK=[];RRT=[];RWQ=null;RSUM=[];RWN=0;comboAt=-9;missAt=-9;mile=null;$('sc').textContent='0';
  MAXS=calcMax(cur);HITS=[];GHS=[];ghostSetup();initGauge();paintGauge();startAt=ac.currentTime+(atMs?Math.max(.05,(atMs-Date.now())/1000):.6);nextStep=0;while(SEG0>0&&b2t(cur.tm,nextStep/4)<SEG0)nextStep++;state='play';show(null);$('pz').classList.toggle('hide',noPause());
  if(cur.custom){
@@ -2141,8 +2155,8 @@ function resume(){ // 3초 세고 다시 시작
   const go=()=>{if(state!=='cnt')return;clk=null;state='play';const now=songTime();for(const h of holds.slice())if(!held[h.hl])endHold(h,false,now)};
   Promise.resolve(ac.resume&&ac.resume()).then(go,go)}; // 소리가 진짜 다시 나기 시작한 다음에 플레이 재개
  tick()}
-function stopSrc(){if(src){try{src.stop()}catch(e){}src.disconnect();src=null}}
-function toMenu(){if(TUT){TUT=null;$('tutpop').classList.add('hide')}stopSrc();state='menu';dailyEnd();cur=preview;if(ac&&ac.state==='suspended')ac.resume();show('menu');renderRecents()}
+function stopSrc(){if(src){try{src.stop()}catch(e){}try{src.disconnect()}catch(e){}src=null}}
+function toMenu(){if(TUT){TUT=null;$('tutpop').classList.add('hide')}if(ED.test){Object.assign(PR,ED.test.pr);AUTO=ED.test.auto;ED.test=null;edBackPaint()}stopSrc();state='menu';dailyEnd();cur=preview;if(ac&&ac.state==='suspended')ac.resume();show('menu');renderRecents()}
 function finish(){
  state='result';frozen=songTime();stopSrc();
  if(TUT){tutResult();return} // 튜토리얼 레슨: 기록 안 남기고 다음 단계 카드
@@ -2150,9 +2164,9 @@ function finish(){
  const rk=tot&&stats.p===tot?'AP':tot&&!stats.m&&!stats.b?'FC':rankOf(score,MAXS); // 올퍼펙트 UNIVERSE, GOOD 이상 풀콤 GALAXY
  const cd=cur.diff||diff,au=AUTO||!!PRA;let nb=!au&&!!cur.demo&&score>(bestD[cd]||0);if(nb)bestD[cd]=score;if(!au&&cur.demo&&tot&&(RO[rk]||0)>(RO[rankD[cd]]||0))rankD[cd]=rk;if(!au&&cur.demo)save()
  let shown=bestD[cd]||0,plays=0;
- if(cur.custom&&my&&my.rec&&au){const o=(recB(my.rec)||{})[rawKey(my)];shown=o?o.score:0}
+ if(cur.custom&&my&&my.rec&&au){const o=(recB(my.rec)||{})[bestKey(my)];shown=o?o.score:0}
  if(cur.custom&&my&&my.rec&&!au){
-  const R=my.rec,k=rawKey(my),RB=recB(R,1),o=RB[k]||{score:0,plays:0};
+  const R=my.rec,k=bestKey(my),RB=recB(R,1),o=RB[k]||{score:0,plays:0};
   o.plays=(o.plays||0)+1;plays=o.plays;nb=score>o.score;
   if(nb)Object.assign(o,{score,rank:rk,combo:stats.mc,acc:+acc.toFixed(1),at:Date.now()});
   if(tot&&(RO[rk]||0)>(RO[o.br||o.rank]||0))o.br=rk;
@@ -2217,7 +2231,7 @@ function save(){const me=PL.cur==='me';try{if(!me)localStorage.setItem('sb_pb_'+
 // 화면에 보이는 Lv: 위 난이도는 항상 아래 난이도보다 1 이상 높게
 function lvFor(d){let prev=0;for(const x of DORD){const r=lvRaw(x);if(r==null){if(x===d)return null;continue}const v=Math.max(r,prev+1);prev=v;if(x===d)return v}return null}
 function lvRaw(d){
- if(mode==='custom'&&my){const r=my.charts&&my.charts[d+'|'+my.mult];if(!r)return null;my.lv=my.lv||{};const k=d+'|'+my.mult+'|'+RADIAL+JSON.stringify(OPT);if(!(k in my.lv))my.lv[k]=levelOf(fromRaw(r,d));return my.lv[k]}
+ if(mode==='custom'&&my){const r=actRaw(my,d+'|'+my.mult);if(!r)return null;my.lv=my.lv||{};const k=d+'|'+my.mult+'|'+(MV(my)&&my.mine[d+'|'+my.mult]?'m':'a')+'|'+RADIAL+JSON.stringify(OPT);if(!(k in my.lv))my.lv[k]=levelOf(fromRaw(r,d));return my.lv[k]}
  const k=d+'|'+RADIAL+JSON.stringify(OPT);if(!(k in demoLv))demoLv[k]=levelOf(buildChart(CHART,d));return demoLv[k];
 }
 function paintLv(){for(const b of $('dif').children){const v=lvFor(b.dataset.v),em=b.querySelector?b.querySelector('em'):null;if(em)em.textContent='Lv '+(v==null?'?':v)}}
@@ -2253,7 +2267,7 @@ const setSpd=v=>{speed=spdIn(+v)||speed;save();paintSettings()};$('spdr').addEve
 $('off').addEventListener('input',e=>{off=+e.target.value;SYNC.v[SYNC.p]=off;save();paintSettings()});
 const goNormal=()=>{AUTO=false;PR.on=false;start()};
 $('go').onclick=()=>FLOW==='multi'?multiGo():goNormal();$('again').onclick=()=>BT?btAgain():start();$('restart').onclick=()=>{ac.resume();start()};
-$('resume').onclick=resume;$('tomenu').onclick=()=>{btEnd();toMenu();if(RB)openBt()};$('tomenu2').onclick=()=>{btEnd();toMenu();if(RB)openBt()};
+$('resume').onclick=resume;$('tomenu').onclick=()=>{if(ED.test&&!BT&&edResume())return;btEnd();toMenu();if(RB)openBt()};$('tomenu2').onclick=()=>{if(ED.test&&!BT&&edResume())return;btEnd();toMenu();if(RB)openBt()};
 $('turngo').onclick=()=>start();$('turnquit').onclick=async()=>{await rbLeave();toMenu()};
 $('pz').onclick=pause;
 function previewT(){
@@ -2266,7 +2280,7 @@ const mm=t=>`${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,'0')}`;
 let busy=false;
 async function refreshMine(){
  if(!my)return;const S=my;S.charts=S.charts||{};
- if(!(S.rec&&S.rec.shared))for(const k in S.charts){const r=S.charts[k];if(r&&!r.ed&&!r.gv){delete S.charts[k];S.lv={}}} // 옛날 자동 채보(초반 비어 있던 것)는 새로 만듦. 직접 고친 채보·받은 채보는 그대로
+ if(!(S.rec&&(S.rec.shared||S.rec.sharedMy)))for(const k in S.charts){const r=S.charts[k];if(r&&!r.ed&&!r.gv){delete S.charts[k];S.lv={}}} // 옛날 자동 채보(초반 비어 있던 것)는 새로 만듦. 직접 고친 채보·받은 채보는 그대로
  if(!S.charts[rawKey(S)]){
   if(!S.A){
    if(busy)return;busy=true;const st=$('anal');
@@ -2277,7 +2291,7 @@ async function refreshMine(){
   S.charts[rawKey(S)]=genRaw(S);S.lv={};persist(S);
  }
  if(my!==S)return;
- preview=fromRaw(S.charts[rawKey(S)],S.diff);if(state==='menu')cur=preview;paintLv();paintShare();rbDirty();
+ preview=fromRaw(actRaw(S),S.diff);if(state==='menu')cur=preview;paintLv();paintShare();paintVer();rbDirty();
  const n=preview.notes.length;
  $('bpmv').textContent=tmBpm(preview.tm).join('→');
  $('mul').classList.toggle('hide',!!my.man);$('manlbl').classList.toggle('hide',!my.man);
@@ -2344,7 +2358,7 @@ async function addSongFile(f){ // 곡 추가: 파일 읽고 박자 분석해서 
   if(buf.duration<20)throw new Error('short');
   const A=await analyze(buf,p=>{st.textContent=`박자 분석 중 ${Math.round(p*100)}%`});
   const name=f.name.replace(/\.[^.]+$/,''),old=recents.find(r=>r.name===name&&r.size===f.size),isV=/^video\//.test(f.type)||/\.(mp4|webm|mov|m4v)$/i.test(f.name);
-  my={name,buf,A,mult:old?old.mult||1:1,diff,ph:{},man:old&&old.man||null,sec:old&&old.sec||null,charts:old&&old.charts?old.charts:{},rec:{id:old?old.id:Date.now()+'-'+Math.random().toString(36).slice(2,7),name,size:f.size,dur:buf.duration,added:Date.now(),data:copy}};
+  if(old)migVer(old);my={name,buf,A,mult:old?old.mult||1:1,diff,ph:{},man:old&&old.man||null,sec:old&&old.sec||null,charts:old&&old.charts?old.charts:{},mine:old&&old.mine||{},ver:old&&old.ver==='mine'?'mine':'auto',rec:{id:old?old.id:Date.now()+'-'+Math.random().toString(36).slice(2,7),name,size:f.size,dur:buf.duration,added:Date.now(),data:copy}};
   if(isV){my.video=f;my.vself=true;my.rec.vid='self';my.rec.vtype=f.type||'video/mp4'}else if(old&&old.vblob){my.video=old.vblob;my.rec.vblob=old.vblob}
   vidKey=null;setMode('custom');await persist(my);ok=true;
   st.textContent='분석 끝! 시작 누르면 이 곡으로 플레이함';
@@ -2369,7 +2383,7 @@ async function loadRecents(){
  renderRecents();if(mode==='custom'&&my)showRec();
 }
 async function persist(S){
- if(!S||!S.rec)return;const r=S.rec;r.charts=S.charts;r.mult=S.mult;r.man=S.man||null;r.sec=S.sec||null;r.diff=S.diff;r.last=Date.now();
+ if(!S||!S.rec)return;const r=S.rec;r.charts=S.charts;r.mine=S.mine||{};r.ver=MV(S)?'mine':'auto';r.mult=S.mult;r.man=S.man||null;r.sec=S.sec||null;r.diff=S.diff;r.last=Date.now();
  try{
   await tx('readwrite',st=>st.put(r));
   await loadRecents();
@@ -2382,7 +2396,7 @@ function renderRecents(){
  $('rlist').innerHTML=(recents.length?'':'<div class="rempty"><b>아직 곡이 없어</b><span>위에 + 곡 추가로 내 노래를 넣거나 🌐 공유 채보 둘러보기에서 받아봐</span></div>')+recents.map((r,i)=>{
   const bs=Object.values(recB(r)||{}),top=bs.reduce((a,b)=>b.score>(a?a.score:-1)?b:a,null),pl=bs.reduce((a,b)=>a+(b.plays||0),0);
   const info=top&&top.score?`최고 ${top.score.toLocaleString()} · ${pl}판`:`채보 ${Object.keys(r.charts||{}).length}개 · 아직 기록 없음`;
-  const gb=grB(Object.entries(recB(r)||{}).filter(([k,o])=>o&&o.score).map(([k,o])=>[k.split('|')[0],o.br||o.rank]));
+  const gb=grB(Object.entries(recB(r)||{}).filter(([k,o])=>o&&o.score).map(([k,o])=>[k.replace(/^m:/,'').split('|')[0],o.br||o.rank]));
   return `<div class="ritem" style="animation-delay:${i*40}ms"><button class="rpin${r.pin?' on':''}" data-pin="${esc(r.id)}" aria-label="${esc(r.name)} ${r.pin?'고정 풀기':'고정하기'}">${r.pin?'★':'☆'}</button><button class="rplay${my&&my.rec&&my.rec.id===r.id&&mode==='custom'?' now':''}" data-id="${esc(r.id)}"><span class="rtx"><b class="mq">${esc(r.name)}</b><small>${mm(r.dur||0)} · ${info}</small></span>${gb}</button><button class="rdel" data-del="${esc(r.id)}" aria-label="${esc(r.name)} 목록에서 지우기">✕</button></div>`;
  }).join('');
  try{if(!$('shpop').classList.contains('hide')&&SHT==='up')paintShUp()}catch(e){}
@@ -2424,7 +2438,7 @@ function marq(){
 addEventListener('resize',()=>{clearTimeout(mqT);mqT=setTimeout(marq,200)});
 function showRec(){
  if(!my){$('myrec').textContent='';return}
- const o=my.rec&&(recB(my.rec)||{})[rawKey(my)];
+ const o=my.rec&&(recB(my.rec)||{})[bestKey(my)];
  $('myrec').textContent=o&&o.score?`${DN[my.diff]} 최고 기록: ${gName(o.rank)} · ${o.score.toLocaleString()}점 · 콤보 ${o.combo} · 정확도 ${o.acc}% · ${o.plays}판`:`${DN[my.diff]} 기록 없음. 한 판 하면 여기 저장돼`;
 }
 $('rlist').addEventListener('click',async e=>{
@@ -2448,7 +2462,7 @@ async function openRec(r){
   if(!ac)initAudio();
   const buf=await new Promise((res,rej)=>{const p=ac.decodeAudioData(r.data.slice(0),res,rej);if(p&&p.then)p.then(res,rej)});
   if(r.diff in DIFF)diff=r.diff;
-  my={name:r.name,buf,A:null,mult:r.mult||1,diff,ph:{},man:r.man||null,sec:r.sec||null,charts:r.charts||{},rec:r};
+  migVer(r);my={name:r.name,buf,A:null,mult:r.mult||1,diff,ph:{},man:r.man||null,sec:r.sec||null,charts:r.charts||{},mine:r.mine||{},ver:r.ver==='mine'?'mine':'auto',rec:r};
   if(r.vid==='self'){my.video=new Blob([r.data],{type:r.vtype||'video/mp4'});my.vself=true}else if(r.vblob)my.video=r.vblob;
   vidKey=null;
   save();paintSettings();setMode('custom');await persist(my);
@@ -2855,7 +2869,7 @@ async function exportPack(){
    if(!S.A){if(busy)return;busy=true;try{S.A=await analyze(S.buf,p=>{st.textContent=`곡 파일 준비 중 ${Math.round(p*100)}%`})}finally{busy=false}}
    for(const d of DORD)if(!S.charts[pk(d)])S.charts[pk(d)]=genRaw(S,d);persist(S);
   }
-  const meta={sb:1,name:S.name,size:S.rec.size,dur:S.rec.dur,mult:S.mult,man:S.man||null,sec:S.sec||null,charts:S.charts,diff:S.diff};
+  const meta={sb:1,name:S.name,size:S.rec.size,dur:S.rec.dur,mult:S.mult,man:S.man||null,sec:S.sec||null,charts:S.charts,mine:S.mine||{},ver:MV(S)?'mine':'auto',diff:S.diff};
   if(S.rec.vid==='self'){meta.vid='self';meta.vtype=S.rec.vtype||'video/mp4'}
   const ext=(S.rec.vid==='self'?'mp4':'audio');meta.file='song.'+ext;
   const blob=zipStore([{name:'shiftbeat.json',data:new TextEncoder().encode(JSON.stringify(meta))},{name:meta.file,data:new Uint8Array(S.rec.data)}]),fn=S.name.replace(/[\\/:*?"<>|]/g,'_')+'.shiftbeat.zip';
@@ -2878,6 +2892,7 @@ async function importPack(f){
   const r={id:o?o.id:Date.now()+'-'+Math.random().toString(36).slice(2,7),name:String(m.name).slice(0,120),size:m.size||data.byteLength,dur:m.dur||0,added:Date.now(),last:Date.now(),data,charts:m.charts,mult:m.mult||1,man:m.man||null,sec:m.sec||null,diff:m.diff in DIFF?m.diff:diff};
   if(o){if(o.best)r.best=o.best;if(o.bp)r.bp=o.bp;if(o.pin)r.pin=o.pin;if(o.vblob&&m.vid!=='self')r.vblob=o.vblob}
   if(m.vid==='self'){r.vid='self';r.vtype=m.vtype||'video/mp4'}
+  if(m.mine&&typeof m.mine==='object'){r.mine=m.mine;r.ver=m.ver==='mine'?'mine':'auto'}else migVer(r);
   await tx('readwrite',s=>s.put(r));await loadRecents();await openRec(r);
   st.textContent=`${r.name} 곡 파일 불러왔어. 보낸 사람이랑 똑같은 채보야`;
  }catch(err){st.textContent='곡 파일(.shiftbeat.zip)을 못 읽었어. 다시 받아서 넣어줘'}
@@ -2891,10 +2906,10 @@ const chartNow=()=>TUT?tutChart():mode==='custom'&&my?genChart(my):buildChart(CH
 function chartHash(ch){let h=2166136261;const s=ch.notes.filter(n=>!n.echo).map(n=>Math.round(n.t*1000)+':'+n.lanes.join('')+(n.bounce?'f':'')+(n.dur>0?'h'+Math.round(n.dur*100):'')).join(',');for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(36)}
 let RB=null;const RBA='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const rbRef=(...p)=>FBS.F.doc(FBS.db,'rooms',...p);
-function rbCfg(){return{song:mode==='custom'&&my&&my.rec?{name:my.name.slice(0,120),size:my.rec.size,dur:Math.round(my.rec.dur||0)}:0,diff,mult:mode==='custom'&&my?my.mult:1,o:{...OPT,sk:{...OPT.sk}},R:RADIAL?1:0}}
+function rbCfg(){return{ver:mode==='custom'&&MV(my)?'mine':'auto',song:mode==='custom'&&my&&my.rec?{name:my.name.slice(0,120),size:my.rec.size,dur:Math.round(my.rec.dur||0)}:0,diff,mult:mode==='custom'&&my?my.mult:1,o:{...OPT,sk:{...OPT.sk}},R:RADIAL?1:0}}
 const OK6=['hold','shuffle','echo','flip','merge','bounce'];
 // 방 설정 요약 문자열: 둘이 같으면 같은 설정
-function cfgSig(c){if(!c)return '';const o=c.o||{},sk=o.sk||{};return [c.song?c.song.name+'|'+c.song.size:'demo',c.diff,c.mult||1,OK6.map(k=>o[k]?1:0).join(''),['pair','mirror','side','random'].map(k=>sk[k]?1:0).join(''),c.R?1:0].join('/')}
+function cfgSig(c){if(!c)return '';const o=c.o||{},sk=o.sk||{};return [c.song?c.song.name+'|'+c.song.size:'demo',c.diff,c.mult||1,OK6.map(k=>o[k]?1:0).join(''),['pair','mirror','side','random'].map(k=>sk[k]?1:0).join(''),c.R?1:0,c.ver==='mine'?'m':'a'].join('/')}
 function warmAudio(){try{if(!ac)initAudio();ac.resume&&ac.resume().catch(()=>{})}catch(e){}} // 버튼 누를 때 소리 미리 깨워둠 (시작할 때 렉 방지)
 // 서버 시계랑 내 시계 차이: 두 기기가 같은 순간에 시작하려고 씀
 let SOFF=0,SRTT=1e9;
@@ -2933,7 +2948,8 @@ async function applyCfg(c,say){
   my.mult=c.mult||1;
  }else if(mode!=='demo')setMode('demo');
  diff=c.diff in DIFF?c.diff:diff;if(my)my.diff=diff;OPT={...OPT,...(c.o||{}),sk:{...OPT.sk,...((c.o||{}).sk||{})}};RADIAL=!!c.R;
- if(c.song){say('채보 맞추는 중');await refreshMine();if(!(my.charts&&my.charts[rawKey(my)]))return '채보가 아직 안 만들어졌어. 조금 있다 다시 들어와줘'}
+ if(c.song&&my){my.ver=c.ver==='mine'&&hasMine(my)?'mine':'auto'}
+ if(c.song){say('채보 맞추는 중');await refreshMine();if(!(my.charts&&my.charts[rawKey(my)]))return '채보가 아직 안 만들어졌어. 조금 있다 다시 들어와줘';if(c.ver==='mine'&&!MV(my))return '방장은 자기가 고친 "내 채보" 버전으로 해. 방장한테 💾 곡 파일을 받아서 넣으면 같은 채보로 할 수 있어'}
  else preview=buildChart(CHART);
  paintSettings();return '';
 }
@@ -3111,8 +3127,8 @@ $('olsave').onclick=async()=>{const v=$('olname').value.trim().slice(0,20);if(!v
 // 채보 이름표: 곡 + 난이도 + 노트 지문 (모디파이어·BPM이 다르면 노트가 달라서 다른 랭킹)
 const songFp=()=>mode==='custom'&&my&&my.rec?'s'+(my.rec.size||0).toString(36)+'-'+Math.round(my.rec.dur||0).toString(36):'demo';
 // 랭킹은 데모 곡이랑 공유된 채보만. 개인 채보는 '' (랭킹 없음)
-const chartKey=ch=>{if(DAILY.on&&(mode!=='custom'||isShared(my)))return 'daily'+DAILY.key;const sp=mode==='custom'&&my?(isShared(my)?'sh'+my.rec.shared.id:''):'demo';return sp?`${sp}_${ch.diff||diff}`.replace(/[^A-Za-z0-9_-]/g,'').slice(0,100):''}; // 모디파이어가 달라도 같은 랭킹 (배율 반영 점수로 비교)
-const chartTitle=ch=>DAILY.on?('📅 데일리 '+DAILY.key.slice(4,6)+'/'+DAILY.key.slice(6,8)+' · '+(mode==='custom'&&my?my.name:'데모 비트')+' · '+DN[ch.diff||diff]).slice(0,120):((mode==='custom'&&my?my.name:'데모 비트')+' · '+DN[ch.diff||diff]).slice(0,120);
+const chartKey=ch=>{if(DAILY.on&&(mode!=='custom'||isShared(my)))return 'daily'+DAILY.key;const sp=mode==='custom'&&my?(isShared(my)?'sh'+shRec(my).id:''):'demo';return sp?`${sp}_${ch.diff||diff}`.replace(/[^A-Za-z0-9_-]/g,'').slice(0,100):''}; // 모디파이어가 달라도 같은 랭킹 (배율 반영 점수로 비교)
+const chartTitle=ch=>DAILY.on?('📅 데일리 '+DAILY.key.slice(4,6)+'/'+DAILY.key.slice(6,8)+' · '+(mode==='custom'&&my?my.name:'데모 비트')+' · '+DN[ch.diff||diff]).slice(0,120):((mode==='custom'&&my?my.name+(MV(my)&&my.mine[(ch.diff||diff)+'|'+my.mult]?' (내 채보)':''):'데모 비트')+' · '+DN[ch.diff||diff]).slice(0,120);
 async function olTop(id,n){const F=FBS.F,s=await F.getDocs(F.query(F.collection(FBS.db,'charts',id,'runs'),F.orderBy('score','desc'),F.limit(n)));return s.docs.map(d=>({uid:d.id,...d.data()}))}
 const olRows=rs=>(rs.length&&setTimeout(()=>loadProfiles(rs.map(x=>x.uid),document),0),rs.length?rs.map((x,i)=>`<div class="olrow${OL.user&&x.uid===OL.user.uid?' me':''}"><span>${i+1}</span>${pfHTML(x.uid,x.name)}<em>${(x.score||0).toLocaleString()}</em><small>${GN[x.rank]?gIcon(x.rank,16):''}${escH(gName(x.rank))} · ${x.acc}%${x.mul?' · ×'+Number(x.mul).toFixed(2):''}</small></div>`).join(''):'<p class="info">아직 기록이 없어. 첫 번째로 올려봐!</p>');
 async function olUpload(rk,acc){
@@ -3151,11 +3167,14 @@ $('rkpop').addEventListener('click',e=>{if(e.target.id==='rkpop')closeRk()});
    노래 파일은 안 올림(저작권 + 무료 요금제). 채보 다섯 난이도·BPM·구간만 올리고, 받는 사람은 같은 곡 파일이 있어야 함.
    공유된 채보(받은 그대로, 안 바꾼 것)만 온라인 랭킹이 있고, 내가 만든 개인 채보는 랭킹 없음 */
 function strHash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(36)}
-const isShared=S=>!!(S&&S.rec&&S.rec.shared&&S.charts&&S.charts[rawKey(S)]&&S.rec.shared.ks&&S.rec.shared.ks[rawKey(S)]===strHash(JSON.stringify(S.charts[rawKey(S)])));
-function markShared(r,charts,mult,id,own){const ks={};for(const d of DORD){const k=d+'|'+mult;if(charts[k])ks[k]=strHash(JSON.stringify(charts[k]))}r.shared={id,own:!!own,ks}}
+const isShared=S=>{const sh=shRec(S),r=actRaw(S);return !!(sh&&r&&sh.ks&&sh.ks[rawKey(S)]===strHash(JSON.stringify(r)))};
+function markShared(r,charts,mult,id,own,slot='shared'){const ks={};for(const d of DORD){const k=d+'|'+mult;if(charts[k])ks[k]=strHash(JSON.stringify(charts[k]))}r[slot]={id,own:!!own,ks}}
+function paintVer(){try{const on=mode==='custom'&&hasMine(my);$('verrow').classList.toggle('hide',!on);for(const id of ['versel','shver']){const el=$(id);el.classList.toggle('hide',!on);for(const b of el.children)b.classList.toggle('on',b.dataset.v===(MV(my)?'mine':'auto'))}
+ if(on){const k=rawKey(my);$('vermine').classList.toggle('hide',!MV(my));$('vernote').textContent=MV(my)?(my.mine[k]?`이 난이도는 내가 고친 채보야`:`이 난이도는 안 고쳐서 자동 채보로 나와`):''}else{$('vermine').classList.add('hide');$('vernote').textContent=''}}catch(e){}}
+async function setVer(v){if(!my||!hasMine(my))return;const nv=v==='mine'?'mine':'auto';if(my.ver===nv)return;my.ver=nv;my.lv={};await persist(my);await refreshMine();paintVer();paintLv();paintShare();rbDirty()}
 function paintShare(){
- if(!my)return;const sh=isShared(my),own=sh&&my.rec.shared.own;
- $('shinfo').textContent=sh?'🌐 공유된 채보 · 온라인 랭킹 있음':'개인 채보 · 온라인 랭킹 없음 (🌐 공유하면 랭킹이 생겨)';
+ if(!my)return;const sh=isShared(my),own=sh&&shRec(my).own,vt=hasMine(my)?(MV(my)?'✏️ 내 채보 버전 · ':'🤖 자동 채보 버전 · '):'';
+ $('shinfo').textContent=vt+(sh?'🌐 공유된 채보 · 온라인 랭킹 있음':MV(my)?'개인 채보 · 공유하면 자동 채보와 따로 올라가':'개인 채보 · 온라인 랭킹 없음 (🌐 공유하면 랭킹이 생겨)');
  const b=$('sharebtn');b.classList.toggle('hide',sh&&!own);paintDrv();b.textContent=own?'🌐 공유한 채보 업데이트':'🌐 온라인에 채보 공유';
 }
 /* 구글 드라이브 노래: 공유할 때 링크의 파일 ID만 저장, 받을 때 Drive API 키로 공개 파일을 받아옴 */
@@ -3174,7 +3193,7 @@ async function driveFetch(id,onp){
  for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;if(onp&&tot)onp(got/tot)}
  return new Blob(parts,{type:ty});
 }
-function paintDrv(){try{const own=my&&my.rec&&my.rec.shared&&my.rec.shared.own,sh=my&&isShared(my);$('drvbox').classList.toggle('hide',!my||(sh&&!own));if(my&&my.rec&&$('drvlink')._for!==my.rec.id){$('drvlink')._for=my.rec.id;$('drvlink').value=my.rec.drive?driveView(my.rec.drive):'';$('drvok').checked=!!my.rec.drive}}catch(e){}}
+function paintDrv(){try{const own=!!(shRec(my)&&shRec(my).own),sh=my&&isShared(my);$('drvbox').classList.toggle('hide',!my||(sh&&!own));if(my&&my.rec&&$('drvlink')._for!==my.rec.id){$('drvlink')._for=my.rec.id;$('drvlink').value=my.rec.drive?driveView(my.rec.drive):'';$('drvok').checked=!!my.rec.drive}}catch(e){}}
 async function shareSong(){
  const st=$('anal'),S=my;if(!S||!S.rec)return;
  if(!OL.user||!FBS){st.textContent='공유하려면 첫 화면 오른쪽 위 🔑 로그인 버튼으로 구글 로그인해줘';return}
@@ -3188,17 +3207,20 @@ async function shareSong(){
    for(const d of DORD)if(!S.charts[pk(d)])S.charts[pk(d)]=genRaw(S,d);
   }
   st.textContent='채보 올리는 중';
-  let id=S.rec.shared&&S.rec.shared.own?S.rec.shared.id:null;
+  const mv=MV(S),slot=mv?'sharedMy':'shared',set={};for(const d of DORD)set[pk(d)]=actRaw(S,pk(d));
+  let id=S.rec[slot]&&S.rec[slot].own?S.rec[slot].id:null;
   const tags=tagsOf($('shtagin').value);S.rec.tags=tags;
-  const meta={title:S.name.slice(0,120),owner:OL.user.uid,ownerName:olName(),size:S.rec.size,dur:+(S.rec.dur||0).toFixed(2),mult:S.mult,man:clean(S.man||null),sec:clean(S.sec||null),tags,cust:DORD.some(d=>!!(S.charts[pk(d)]&&S.charts[pk(d)].ed)),at:F.serverTimestamp()};if(did)meta.drive=did;
+  const meta={title:(S.name.slice(0,108)+(mv?' (내 채보)':'')).slice(0,120),owner:OL.user.uid,ownerName:olName(),size:S.rec.size,dur:+(S.rec.dur||0).toFixed(2),mult:S.mult,man:clean(S.man||null),sec:clean(S.sec||null),tags,cust:mv||DORD.some(d=>!!(set[pk(d)]&&set[pk(d)].ed)),at:F.serverTimestamp()};if(did)meta.drive=did;
   if(id)await F.setDoc(F.doc(FBS.db,'songs',id),meta);else id=(await F.addDoc(F.collection(FBS.db,'songs'),meta)).id;
-  const big=DORD.find(d=>JSON.stringify(S.charts[pk(d)]).length>950000);if(big){st.textContent=`${DN[big]} 채보에 넣은 사진이 너무 커서 공유가 안 돼. 에디터에서 사진 몇 장 빼줘`;return}
-  for(const d of DORD)await F.setDoc(F.doc(FBS.db,'songs',id,'charts',d),{raw:clean(S.charts[pk(d)])});
-  markShared(S.rec,S.charts,S.mult,id,true);S.rec.drive=did||'';await persist(S);paintShare();unlock('share');
+  const big=DORD.find(d=>JSON.stringify(set[pk(d)]).length>950000);if(big){st.textContent=`${DN[big]} 채보에 넣은 사진이 너무 커서 공유가 안 돼. 에디터에서 사진 몇 장 빼줘`;return}
+  for(const d of DORD)await F.setDoc(F.doc(FBS.db,'songs',id,'charts',d),{raw:clean(set[pk(d)])});
+  markShared(S.rec,set,S.mult,id,true,slot);S.rec.drive=did||'';await persist(S);paintShare();unlock('share');
   st.textContent=did?'🌐 온라인에 공유했어! 드라이브 노래도 같이 걸어놨어. 친구는 🌐 공유 채보에서 받기만 누르면 돼':'🌐 온라인에 공유했어! 이제 이 채보로 랭킹이 생겨. 같은 곡 파일 있는 친구는 🌐 공유 채보에서 받으면 돼';
  }catch(e){st.textContent='공유 못 했어. 파이어베이스 규칙을 새로 붙여넣었는지 확인해줘'}
 }
 $('sharebtn').onclick=shareSong;
+for(const id of ['versel','shver'])$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(b)setVer(b.dataset.v)});
+$('vermine').onclick=async()=>{if(!my||!MV(my))return;const k=rawKey(my);if(!my.mine[k])return;if(typeof confirm==='function'&&!confirm(`${DN[my.diff]} 내 채보를 지울까? 자동 채보는 그대로야`))return;delete my.mine[k];if(!hasMine(my))my.ver='auto';my.lv={};await persist(my);await refreshMine();paintVer();paintLv();paintShare();$('anal').textContent='내 채보를 지웠어. 이 난이도는 자동 채보로 나와'};
 let shDocs=[],SHT='all',SHF='';
 async function loadSh(){
  const L=$('shlist');L.innerHTML='<p class="info">불러오는 중</p>';$('shtags').innerHTML='';
@@ -3448,7 +3470,7 @@ async function getShared(id,mEl){
   const cs=await Promise.all(DORD.map(k=>F.getDoc(F.doc(FBS.db,'songs',id,'charts',k))));
   const full=await tx('readonly',x=>x.get(r.id));if(!full)throw 0;full.charts=full.charts||{};
   cs.forEach((c,i)=>{if(c.exists()&&c.data().raw)full.charts[DORD[i]+'|'+d.mult]=c.data().raw});
-  full.mult=d.mult||1;full.man=d.man||null;full.sec=d.sec||null;full.drive=did||'';markShared(full,full.charts,full.mult,id,OL.user&&d.owner===OL.user.uid);
+  full.mult=d.mult||1;full.man=d.man||null;full.sec=d.sec||null;full.drive=did||'';migVer(full);full.ver='auto';markShared(full,full.charts,full.mult,id,OL.user&&d.owner===OL.user.uid);
   await tx('readwrite',x=>x.put(full));await loadRecents();await openRec(full);closeSh();
   $('anal').textContent=`🌐 "${d.title}" 공유 채보 받았어! 이 채보는 온라인 랭킹이 있어.`+warn;
  return true;
@@ -3457,7 +3479,7 @@ async function getShared(id,mEl){
 async function delShared(id){
  const m=$('shmsg'),F=FBS.F;
  try{for(const k of DORD)await F.deleteDoc(F.doc(FBS.db,'songs',id,'charts',k));await F.deleteDoc(F.doc(FBS.db,'songs',id));
-  for(const r of recents)if(r.shared&&r.shared.id===id){const full=await tx('readonly',x=>x.get(r.id));if(full){delete full.shared;await tx('readwrite',x=>x.put(full))}if(my&&my.rec&&my.rec.id===r.id)delete my.rec.shared}
+  for(const r of recents)for(const sl of ['shared','sharedMy'])if(r[sl]&&r[sl].id===id){const full=await tx('readonly',x=>x.get(r.id));if(full){delete full[sl];await tx('readwrite',x=>x.put(full))}if(my&&my.rec&&my.rec.id===r.id)delete my.rec[sl]}
   await loadRecents();paintShare();m.textContent='공유를 지웠어';loadSh();
  }catch(e){m.textContent='못 지웠어. 다시 해봐'}
 }
@@ -3620,7 +3642,7 @@ async function dyStart(){
  DAILY.prev=DAILY.on?DAILY.prev:{diff,opt:cl(OPT),radial:RADIAL};
  try{
   if(!c.song)return;
-  if(!(mode==='custom'&&my&&isShared(my)&&my.rec.shared.id===c.song.id)){m.textContent='오늘의 곡 받는 중';const ok=await getShared(c.song.id,m);if(!ok)return}
+  if(!(mode==='custom'&&my&&isShared(my)&&shRec(my).id===c.song.id)){m.textContent='오늘의 곡 받는 중';const ok=await getShared(c.song.id,m);if(!ok)return}
   diff=c.diff;if(my)my.diff=diff;OPT={...OPT,...c.o,sk:{...c.o.sk}};RADIAL=!!c.R;DAILY.on=true;DAILY.key=c.key;
   paintSettings();if(mode==='custom'&&my){await refreshMine();if(!(my.charts&&my.charts[rawKey(my)])){m.textContent='채보 만드는 중이야. 잠깐 있다가 다시 눌러줘';return}}else{preview=buildChart(CHART);cur=preview}
   closeDy();start();
@@ -3642,7 +3664,7 @@ function edLoad(r){
 }
 function openEd(){
  if(!(mode==='custom'&&my&&my.buf)){$('anal').textContent='채보 에디터는 내가 넣은 곡에서만 돼';return}
- const r=my.charts&&my.charts[rawKey(my)];if(!r){$('anal').textContent='자동 채보가 먼저 만들어져야 해. 잠깐만!';return}
+ const r=(my.mine&&my.mine[rawKey(my)])||(my.charts&&my.charts[rawKey(my)]);if(!r){$('anal').textContent='자동 채보가 먼저 만들어져야 해. 잠깐만!';return}
  if(!ac)initAudio();ED.on=true;ED.down={};edLoad(r);try{ED.vert=localStorage.getItem('sb_edv')==='1'}catch(e){}edVertPaint();edNtPaint();edTab(ED.tab||'n');
  for(const b of $('eddif').children)b.classList.toggle('on',b.dataset.v===my.diff);
  $('edinfo').textContent=`"${my.name}" · ${DN[my.diff]} 채보 · PC는 ${KEYS.join(' ')}`;[...$('edpads').children].forEach((b,i)=>b.textContent=KEYS[i]);
@@ -4154,7 +4176,7 @@ function sbApply(R,S,a,b,dk){
  notes.sort((x,y)=>x.t-y.t);
  ED.hist.push({n:ED.notes.map(n=>({...n})),e:ED.ev.map(e=>({...e})),c:JSON.parse(JSON.stringify(ED.cn||{}))});if(ED.hist.length>60)ED.hist.shift();ED.dirty=1;
  ED.notes=ED.notes.filter(n=>n.t<a-1e-3||n.t>b+1e-3).concat(notes).sort((x,y)=>x.t-y.t);
- Object.assign(ED.cn,cn);
+ Object.assign(ED.cn,cn);for(const [id,d] of Object.entries(cn))cnLibPut(d,id);cnSaveLib();
  if(kinds.size){ED.ev=ED.ev.filter(e=>!(kinds.has(kindOf(e))&&e.t>=a-1e-3&&e.t<=b+1e-3)).concat(ev);aiFixEv();edList()}
  edPaint();return {n:notes.length,e:ev.length,c:Object.keys(cn).length};
 }
@@ -4226,11 +4248,14 @@ async function edSave(){
  if(Object.keys(media).length)raw.media=media;else delete raw.media;
  const vids={};for(const k in ED.vids)if(useM.has('v:'+k))vids[k]=ED.vids[k];if(Object.keys(vids).length)raw.vids=vids;else delete raw.vids;
  const cn={};for(const n of ED.notes)if(n.c&&ED.cn[n.c])cn[n.c]=ED.cn[n.c];if(Object.keys(cn).length)raw.cn=JSON.parse(JSON.stringify(cn));else delete raw.cn;
- my.charts[rawKey(my)]=raw;my.lv={};await persist(my);preview=fromRaw(raw,my.diff);paintLv();paintShare();ED.raw=raw;ED.dirty=0;
- const got=unlock('maker');m.textContent=`저장했어! ${DN[my.diff]}에서 이 채보로 플레이돼. 자동 채보로 돌아가려면 '채보 새로 만들기'를 눌러`+(got?' · 🏅 업적 달성: 작곡가':'');return true;
+ my.mine=my.mine||{};my.mine[rawKey(my)]=raw;my.ver='mine';my.lv={};await persist(my);preview=fromRaw(raw,my.diff);paintLv();paintShare();paintVer();ED.raw=raw;ED.dirty=0;
+ const got=unlock('maker');m.textContent=`✏️ 내 채보로 저장했어! 자동 채보는 그대로 있고, 플레이 설정에서 🤖 자동 / ✏️ 내 채보를 골라서 할 수 있어`+(got?' · 🏅 업적 달성: 작곡가':'');return true;
 }
 $('edsave').onclick=()=>edSave();
-$('edtest').onclick=async()=>{const p=ED.pos;if(!await edSave())return;closeEd(true);PR.on=true;PR.a=Math.max(0,+(p-.5).toFixed(2));PR.b=my.buf.duration;PR.r=1;PR.loop=false;AUTO=false;start()};
+$('edtest').onclick=async()=>{const p=ED.pos;if(!await edSave())return;const back={pos:p,pr:{...PR},auto:AUTO,tab:ED.tab,ra:ED.ra,rb:ED.rb,rset:ED.rset};closeEd(true);ED.test=back;PR.on=true;PR.a=Math.max(0,+(p-.5).toFixed(2));PR.b=my.buf.duration;PR.r=1;PR.loop=false;AUTO=false;start()};
+// 에디터에서 해보기 → 일시정지·결과 화면의 '메뉴로' 자리가 '편집 재개하기'가 됨 (보던 위치로 돌아감)
+function edBackPaint(){const t=!!ED.test;for(const id of ['tomenu','tomenu2'])$(id).textContent=t?'✏️ 편집 재개하기':'메뉴로'}
+function edResume(){const b=ED.test;ED.test=null;edBackPaint();if(!b)return false;stopSrc();clearTimeout(cdT);cdT=null;if(ac&&ac.state==='suspended')ac.resume();Object.assign(PR,b.pr);AUTO=b.auto;state='menu';show(null);$('paused').classList.add('hide');openEd();if(!ED.on)return true;ED.pos=clamp(b.pos,0,my.buf.duration);ED.ra=b.ra;ED.rb=b.rb;ED.rset=b.rset;edRange();edTab(b.tab||'n');edPaint();edMsg('✏️ 편집 다시 시작! 해본 위치 그대로야');return true}
 
 // --- 🧩 커스텀 노트: 블록코딩 편집기. 블록 = {op, 값..., k:[안쪽], e:[아니면]} (게임 쪽은 cnStatic/cnRun이 실행) ---
 const CNB={
@@ -4271,6 +4296,8 @@ try{const v=localStorage.getItem('sb_cn');if(v==null){CNLIB={ // 처음엔 예�
  ex2:{name:'🦘 점프',col:'#4fffb0',b:{fly:[{op:'move',to:'mir',at:60},{op:'spd',v:.8}],hit:[{op:'kick',r:10},{op:'burst',n:16}],miss:[]}},
  ex3:{name:'👣 분신',col:'#ffb02e',b:{fly:[{op:'rep',n:3,k:[{op:'echo',bt:.5,ln:'next'}]}],hit:[{op:'if',c:{k:'judge',v:'PERFECT'},k:[{op:'zoom'}],e:[{op:'shake'}]}],miss:[{op:'shake'}]}}}}else CNLIB=JSON.parse(v)||{}}catch(e){CNLIB={}}
 const cnSaveLib=()=>{try{localStorage.setItem('sb_cn',JSON.stringify(CNLIB))}catch(e){}};
+// 보관함에 넣기: 이름·내용이 같은 게 있으면 그대로, 이름만 같으면 새 내용으로 바꿈 (SB 코드로 만든 노트도 여기로)
+function cnLibPut(d,id){const s=JSON.stringify({c:d.col,b:d.b});for(const [k,v] of Object.entries(CNLIB))if(v&&v.name===d.name){if(JSON.stringify({c:v.col,b:v.b})!==s)CNLIB[k]=cnCopy(d);return k}const nk=id&&!CNLIB[id]?id:'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);CNLIB[nk]=cnCopy(d);return nk}
 const cnMsgT=t=>{$('cnmsg').textContent=t};
 const cnCount=L=>Array.isArray(L)?L.reduce((a,b)=>a+1+cnCount(b&&b.k)+cnCount(b&&b.e),0):0;
 const cnTotal=d=>cnCount(d.b.fly)+cnCount(d.b.hit)+cnCount(d.b.miss);
@@ -4340,7 +4367,7 @@ function openCn(id){
  const src=id&&(ED.cn[id]||CNLIB[id]);cnSet(src?id:null,src);cnLibPaint();cnMsgT('');
  $('cnpop').classList.remove('hide');CN.on=true;cnPvReset();cnPvLoop();setTimeout(()=>$('cnclose').focus(),50);
 }
-function closeCn(){if(!CN.on)return;CN.on=false;$('cnpop').classList.add('hide');setTimeout(()=>{try{$('edcnedit').focus()}catch(e){}},50)}
+function closeCn(){if(!CN.on)return;try{const d=CN.def;if(d&&cnTotal(d)){d.name=($('cnname').value||'').trim().slice(0,16)||d.name||'내 노트';d.col=$('cncol').value||d.col;const id=CN.id||('c'+Date.now().toString(36));CN.id=id;if(JSON.stringify(CNLIB[id]||null)!==JSON.stringify(d)){CNLIB[id]=cnCopy(d);cnSaveLib();edMsg(`🧩 "${d.name}" 보관함에 저장해뒀어`)}}}catch(e){}CN.on=false;$('cnpop').classList.add('hide');setTimeout(()=>{try{$('edcnedit').focus()}catch(e){}},50)}
 function cnSave(){
  const d=CN.def;d.name=($('cnname').value||'').trim().slice(0,16)||'내 노트';d.col=$('cncol').value;
  if(!cnTotal(d)){cnMsgT('블록을 하나 이상 넣어줘');return}
@@ -4459,7 +4486,7 @@ $('bpmedit').addEventListener('click',()=>$('sspop').classList.add('hide'),true)
 // 솔로 / 멀티 / 채보 만들기 흐름: 같은 곡 선택·플레이 설정 화면을 같이 씀
 let FLOW='solo';
 // 버전: GitHub 페이지가 옛날 파일을 캐시해서 보여주면 새 버전으로 자동 새로고침
-const BUILD='r55';
+const BUILD='r56';
 try{$('verv').textContent=BUILD}catch(e){}
 if(typeof location!=='undefined'&&/github\.io$/.test(location.hostname)&&window.fetch)fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();if(!/^r\d+$/.test(v)||v===BUILD)return;let tried='';try{tried=sessionStorage.getItem('sb_upd')||''}catch(e){}if(tried===v)return;try{sessionStorage.setItem('sb_upd',v)}catch(e){}location.replace(location.pathname+'?v='+v)}).catch(()=>{});
 function paintFlow(){
@@ -4479,7 +4506,7 @@ $('mjbtn').onclick=()=>{openBt();setTimeout(()=>{const c=$('rbcode');if(c&&!c.di
 $('eddif').addEventListener('click',async e=>{
  const b=e.target.closest('button');if(!b||!ED.on||!my)return;const v=b.dataset.v;if(v===my.diff)return;
  edStop();diff=v;my.diff=v;save();paintSettings();$('edmsg').textContent='그 난이도 채보 준비 중';
- await refreshMine();const r=my.charts&&my.charts[rawKey(my)];if(!r){$('edmsg').textContent='채보 만드는 중이야. 잠깐 있다가 다시 눌러줘';return}
+ await refreshMine();const r=(my.mine&&my.mine[rawKey(my)])||(my.charts&&my.charts[rawKey(my)]);if(!r){$('edmsg').textContent='채보 만드는 중이야. 잠깐 있다가 다시 눌러줘';return}
  edLoad(r);$('edmsg').textContent=ED.auto?'자동 채보를 불러왔어. 고쳐서 저장하면 내 채보가 돼':'';
  for(const x of $('eddif').children)x.classList.toggle('on',x.dataset.v===v);
  $('edinfo').textContent=`"${my.name}" · ${DN[my.diff]} 채보 · PC는 ${KEYS.join(' ')}`;edPaint();
