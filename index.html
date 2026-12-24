@@ -2047,7 +2047,7 @@ function draw(now,live){
  g.fillStyle='#ffe14d';g.fillRect(0,0,W*clamp(now/cur.end),4);
  if(live)rbHud();
  if(live&&MUL>1){g.save();g.textAlign='right';g.font=`700 13px ${FB}`;g.fillStyle='rgba(255,225,77,.85)';g.fillText('×'+MUL.toFixed(2),W-14,72);g.restore()}
- if(live&&TUT&&TUT.cap){g.save();g.textAlign='center';g.font=`700 16px ${FB}`;const tw=(g.measureText?g.measureText(TUT.cap).width:200)+28;g.fillStyle='rgba(8,14,70,.6)';rr(W/2-tw/2,96,tw,30,15);g.fill();g.fillStyle='#fff';g.fillText(TUT.cap,W/2,117);g.restore()} // 튜토리얼 안내
+ if(live&&TUT&&TUT.cap){g.save();g.textAlign='center';g.font=`700 16px ${FB}`;const tw=(g.measureText?g.measureText(TUT.cap).width:200)+28;const ty=jy<H*.5?H-80:96;g.fillStyle='rgba(8,14,70,.6)';rr(W/2-tw/2,ty,tw,30,15);g.fill();g.fillStyle='#fff';g.fillText(TUT.cap,W/2,ty+21);g.restore()} // 튜토리얼 안내
  if(live&&PRA){g.save();g.textAlign='right';g.font=`700 13px ${FB}`;g.fillStyle='rgba(125,255,176,.9)';g.fillText(`연습 ${RATE}배 · ${PRN}회차`,W-14,92);g.restore()
   if(now<PRA.a&&PRA.a>0){g.save();g.globalAlpha=.9;g.fillStyle='#fff7e6';g.font=`40px ${FT}`;g.fillText(PRN>1?`${PRN}회차`:'연습 시작',W/2,mid);g.restore()}}
  if(live&&now<0&&SEG0<0){g.save();g.globalAlpha=.8*clamp(-now/.4);g.fillStyle='#fff7e6';g.font=`36px ${FT}`;g.fillText('READY',W/2,mid);g.restore()} // 노래 나오기 전
