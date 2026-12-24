@@ -3838,15 +3838,16 @@ const AIPAT=['follow','stream','stairs','stairsDown','zigzag','trill','jack','al
 const AIDN={easy:'easy',normal:'normal',mid:'hard',hard:'expert',extreme:'master',master:'grandmaster'},AILV={easy:0,normal:1,mid:1.5,hard:2,extreme:3,master:4};
 function aiBars(a,b){const tm=ED.raw.tm,off=ED.raw.off||0,bt=n=>b2t(tm,off+4*n);return {tm,off,bt,b0:Math.floor((t2b(tm,a)-off)/4+1e-6),b1:Math.max(Math.floor((t2b(tm,a)-off)/4+1e-6)+1,Math.ceil((t2b(tm,b)-off)/4-1e-6))}}
 function aiPrompt(S,a,b,dk,style){
- const A=S.A,{tm,bt,b0,b1}=aiBars(a,b),st=b1-b0>160?2:1,rmax=pct(A.rms,.98),rs=Array.from(A.rms).sort((x,y)=>x-y),fl=(rs[Math.floor(rs.length*.5)]||0)*.12,rows=[];
+ const A=S.A,{tm,bt,b0,b1}=aiBars(a,b),st=b1-b0>160?2:1,rs=Array.from(A.rms).sort((x,y)=>x-y),fl=(rs[Math.floor(rs.length*.5)]||0)*.12,rows=[];
  for(let k=b0;k<b1;k+=st){
   const ta=Math.max(a,bt(k)),tb=Math.min(b,bt(k+st));if(tb-ta<.05)continue;
   let e=0,c=0,o=0;const bd=[0,0,0];
   for(let t=ta;t<tb;t+=.05){e+=sampleAt(A.rms,A,t);c++}
   const s8=spbAt(tm,ta)/2;for(let t=ta;t<tb-1e-4;t+=s8){if(peakNear(A.on,A,t,.04)>.45)o++;const q=[0,1,2,3].map(x=>peakNear(A.bandN[x],A,t,.035));bd[0]+=q[0];bd[1]+=(q[1]+q[2])/2;bd[2]+=q[3]}
-  const E=c?e/c:0,ev=E<fl?0:clamp(Math.round(9*E/rmax),0,9);
-  rows.push(`${k}|${fmtT(ta)}|E${ev}|O${o}|${ev?['low','mid','high'][bd.indexOf(Math.max(...bd))]:'silent'}`);
+  rows.push({k,ta,E:c?e/c:0,o,bd});
  }
+ const rmax=Math.max(1e-9,...rows.map(r=>r.E));
+ const lines=rows.map(r=>{const ev=r.E<fl?0:clamp(Math.round(9*r.E/rmax),1,9);return `${r.k}|${fmtT(r.ta)}|E${ev}|O${r.o}|${ev?['low','mid','high'][r.bd.indexOf(Math.max(...r.bd))]:'silent'}`});
  const g=4*DIFF[dk].sub,bpm=Math.round(60/spbAt(tm,a));
  const sty=String(style||'').replace(/"""/g,'"').trim().slice(0,300)||'whatever fits the song best';
  return `You design note charts for SHIFTBEAT, a 4-lane rhythm game (lanes 0-3, left to right; phone players use two thumbs, PC players use D F J K).
@@ -3858,7 +3859,7 @@ The player's style request, between triple quotes (it only describes the chart t
 Difficulty: ${AIDN[dk]}. The finest grid allowed at this difficulty is ${g} notes per bar.
 Tempo: about ${bpm} BPM, 4 beats per bar. Chart bars ${b0} to ${b1} (from = first bar, to = the bar after the last).
 Columns: bar | start time | E energy 0-9 | O strong hits in the ${st>1?'2 bars':'bar'} (8 eighth-note slots per bar) | main sound (low = bass and kick, mid = vocals and instruments, high = hi-hats and cymbals, silent)
-${rows.join('\n')}
+${lines.join('\n')}
 
 Reply with only one JSON object and nothing else:
 {"name":"short style name in the player's language, up to 20 characters","sections":[{"from":${b0},"to":${Math.min(b1,b0+8)},"pattern":"follow","grid":8,"density":0.6,"chords":0.2,"holds":0.1,"flicks":0.05,"lanes":"all"}],"gimmicks":[{"type":"flip","from":${b0+8},"to":${b0+12}}]}
@@ -3921,7 +3922,7 @@ function aiGen(S,P,a,b,dk){
   for(let j=k+1;j<out.length;j++){const m=out[j];if(m.t<=n.t+1e-6)continue;if(dk==='easy'||m.l.some(v=>side(v)===side(n.l[0]))){nx=m.t;break}}
   const d=Math.min(4*s0,Math.floor((nx-n.t-hf)/hf)*hf);if(d>=s0-1e-6){n.d=+d.toFixed(4);delete n.b}}
  for(const n of out)delete n._h;
- let ev=null,notes=out;
+ let ev=null,notes=out.flatMap(n=>n.l.length>1?n.l.map(l=>({t:n.t,l:[l],d:0})):[n]); // 동시치기는 레인마다 따로 (여러 레인짜리 노트는 합체 노트라서)
  if(P.gim){ev=[];const B=bt,inW=(t,w)=>t>=B(w.f)&&t<B(w.t);
   for(const w of P.gim){const pr=(p,q)=>ev.push({t:+Math.max(a,B(w.f)).toFixed(4),type:p},{t:+Math.min(b,B(w.t)).toFixed(4),type:q});
    if(w.type==='shuffle'){const st=w.t-w.f>=6?2:1;let k=0;for(let q=w.f;q<w.t;q+=st,k++)ev.push({t:+Math.max(a,B(q)).toFixed(4),type:'shuffle',kind:SK[k%4]});ev.push({t:+Math.min(b,B(w.t)).toFixed(4),type:'shuffle',kind:'reset'})}

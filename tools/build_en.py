@@ -1193,6 +1193,7 @@ T = [
 ("edMsg(c==='rate_limited'?'AI를 너무 자주 불렀대. 조금 있다가 다시 해봐':'AI가 답을 못 줬어. 다시 해봐')", "edMsg(c==='rate_limited'?'The AI was asked too often. Try again in a bit':'The AI didn\\'t answer. Try again')"),
 ("edMsg(ok?'📋 요청 복사했어. AI 채팅에 붙여넣고, 받은 답을 📥 답 붙여넣기에 넣어줘':'복사가 안 됐어. 브라우저에서 복사를 허용해줘')", "edMsg(ok?'📋 Request copied. Paste it into an AI chat, then put the answer into 📥 Paste AI answer':'Couldn\\'t copy. Allow copying in your browser')"),
 ("edMsg('AI한테 받은 답을 먼저 붙여넣어줘')", "edMsg('Paste the AI\\'s answer first')"),
+('// 동시치기는 레인마다 따로 (여러 레인짜리 노트는 합체 노트라서)', '// chords become one note per lane (a multi-lane note means a merged note)'),
 # leftovers
 ('// 저장 공간 아끼려고 줄여서 JPG로 보관 (사진은 이 기기 밖으로 안 나감)', '// downscaled to JPG to save space (photos never leave this device)'),
 
