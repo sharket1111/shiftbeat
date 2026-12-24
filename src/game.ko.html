@@ -1256,7 +1256,7 @@ function finalize(notes,events,tm,barOff,end){
 /* ===== 채보 연출 (에디터에서 직접 넣은 것): 속도·판정선·레인 위치·배경·글자·효과 ===== */
 const Z8=[0,0,0,0,0,0,0,0],CAM0=[0,0,0,1];
 function fxTracks(events){
- const sv=[{t:-1e4,v:1,V:-1e4}],cam=[],lane=[],bg=[],txt=[],efx=[];
+ const sv=[{t:-1e4,v:1,V:-1e4}],cam=[],lane=[],bg=[],txt=[],efx=[],rt=[];
  for(const e of events){
   if(e.type==='spd')sv.push({t:e.t,v:clamp(+e.v||1,.1,4)});
   else if(e.type==='cam')cam.push({t:e.t,d:+e.d||0,v:[+e.x||0,+e.y||0,+e.r||0,e.z==null?1:clamp(+e.z,.3,2)]});
@@ -1264,14 +1264,15 @@ function fxTracks(events){
   else if(e.type==='bg')bg.push({t:e.t,m:String(e.m||'def'),d:+e.d||0,vs:e.vs?1:0});
   else if(e.type==='txt'&&e.s)txt.push({t:e.t,s:String(e.s).slice(0,40),d:+e.d||1,y:e.y==null?.3:+e.y,z:+e.z||2});
   else if(e.type==='fx')efx.push({t:e.t,k:e.k});
+  else if(e.type==='rt'&&RTK.has(e.k))rt.push(e.k==='rw'?{t:e.t,k:'rw',v:clamp(+e.v||2,.25,8)}:{t:e.t,k:e.k,v:+e.v||0,d:clamp(+e.d||1,...RTD[e.k])});
  }
  for(let i=1;i<sv.length;i++)sv[i].V=sv[i-1].V+(sv[i].t-sv[i-1].t)*sv[i-1].v;
- return {sv:sv.length>1?sv:null,cam,lane,bg,txt,efx};
+ return {sv:sv.length>1?sv:null,cam,lane,bg,txt,efx,rt};
 }
 /* ===== 커스텀 노트: 블록코딩으로 만든 노트 =====
    정의 = {name, col, b:{fly:[...], hit:[...], miss:[...]}}, 블록 = {op, 값들..., k:[안쪽 블록], e:[아니면 블록]}
    fly(날아올 때)는 채보 만들 때 한 번 계산(모양·움직임·레인 이동·분신), hit·miss는 칠 때마다 실행 */
-const CN_MAXN=6;
+const CN_MAXN=6,CV0={v:1,zw:0,zc:0,hide:0,show:0,blink:0,size:1,spin:0,col:'',mv:null};
 const laneOf=(m,l0,R)=>m==='mir'?3-l0:m==='next'?(l0+1)%4:m==='prev'?(l0+3)%4:m==='rnd'?Math.floor(R()*4):l0;
 function cnStatic(n,def,R,tm){
  const st={v:1,zw:0,zc:0,hide:0,show:0,blink:0,size:1,spin:0,col:/^#[0-9a-f]{6}$/i.test(def.col||'')?def.col:'',mv:null},sp=[],l0=n.lanes[0];let ops=0;
@@ -1303,7 +1304,8 @@ function cnApply(notes,r,tm){
  for(const m of add)if(!notes.some(o=>Math.abs(o.t-m.t)<.01&&o.lanes.includes(m.lanes[0])))notes.push(m);
  notes.sort((a,b)=>a.t-b.t);return vmin;
 }
-let RFX=[],RTX=[],RKICK=[];
+let RFX=[],RTX=[],RKICK=[],RRT=[],RWQ=null,RSUM=[],RWN=0; // RRT: 판 돌리기·흔들기·줌·어둠·글리치, RWQ: 되감기 예약, RSUM: 소환할 노트
+const RTK=new Set(['roll','wob','zin','blind','glitch','rw']),RTD={roll:[.2,4],wob:[.3,6],zin:[.3,6],blind:[.3,6],glitch:[.2,4]};
 function cnCond(c,ctx,n){if(!c)return false;switch(c.k){case 'rand':return Math.random()*100<clamp(+c.v||0,0,100);case 'lane':return !!(n&&n.lanes)&&n.lanes[0]===clamp((+c.v|0)-1,0,3);case 'judge':return ctx.r===c.v;case 'combo':return ctx.combo>=(+c.v||0)}return false}
 function cnRun(L,ctx,now,n){
  let ops=0;
@@ -1313,9 +1315,17 @@ function cnRun(L,ctx,now,n){
   case 'flash':case 'shake':case 'zoom':RFX.push({k:b.op,t:now});break;
   case 'txt':RTX.push({t:now,s:String(b.s||'').slice(0,24),d:clamp(+b.d||1,.3,4),y:clamp(b.y==null?.4:+b.y,.05,.95),z:clamp(+b.z|0||2,1,3)});break;
   case 'kick':RKICK.push({t:now,r:clamp(+b.r||0,-45,45)});break;
+  case 'rewind':if(!RWQ&&!(n&&n.rwc))RWQ={bt:clamp(+b.bt||2,1,4),at:n&&n.t!=null?n.t:now};break;
+  case 'summon':if(n&&n.lanes&&RSUM.length<16)RSUM.push({t:n.t==null?now:n.t,bt:clamp(+b.bt||2,.5,8),l:laneOf(b.ln,n.lanes[0],Math.random),col:n.cv&&n.cv.col||(n.cx&&n.cx.col)||''});break;
+  case 'hidenx':{if(!cur||!cur.notes)break;let c=clamp(+b.n|0||4,1,8);for(let k=lo;k<cur.notes.length&&c>0;k++){const m=cur.notes[k];if(m.done||m.t<=now+.05)continue;m.cv={...(m.cv||CV0),hide:.45};c--}break}
+  case 'roll':RRT.push({t:now,k:'roll',v:clamp(+b.r||0,-720,720),d:clamp(+b.d||1,.2,4)});break;
+  case 'wob':RRT.push({t:now,k:'wob',v:clamp(+b.r||10,1,30),d:clamp(+b.d||2,.3,6)});break;
+  case 'zin':RRT.push({t:now,k:'zin',v:clamp(+b.z||1.3,.6,1.8),d:clamp(+b.d||2,.3,6)});break;
+  case 'blind':RRT.push({t:now,k:'blind',v:0,d:clamp(+b.d||2,.3,6)});break;
+  case 'glitch':RRT.push({t:now,k:'glitch',v:0,d:clamp(+b.d||1,.2,4)});break;
   case 'burst':{try{const L=layout(now),ls=n&&n.lanes||[0],P=L.pt(ls,0),c=clamp(+b.n|0||12,1,40),col=(n&&n.cv&&n.cv.col)||COL[ls[0]];for(let j=0;j<c;j++){const a=Math.random()*6.283,sp=60+Math.random()*170;FX.push({x:P.x,y:P.y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,t:now,life:.6,c:col})}}catch(e){}break}
  }}};
- run(L,0);if(RFX.length>40)RFX.splice(0,RFX.length-40);if(RTX.length>12)RTX.splice(0,RTX.length-12);if(RKICK.length>12)RKICK.splice(0,RKICK.length-12);
+ run(L,0);if(RRT.length>24)RRT.splice(0,RRT.length-24);if(RFX.length>40)RFX.splice(0,RFX.length-40);if(RTX.length>12)RTX.splice(0,RTX.length-12);if(RKICK.length>12)RKICK.splice(0,RKICK.length-12);
 }
 
 function svV(sv,t){let i=0;while(i+1<sv.length&&sv[i+1].t<=t)i++;const s=sv[i];return s.V+(t-s.t)*s.v}
@@ -1848,7 +1858,23 @@ function release(lane,fa){
  if(state!=='play'||(AUTO&&!fa))return;const now=songTime();
  for(const h of holds.slice())if(h.hl===lane)endHold(h,now>=h.t+h.dur-WIN.g,now);
 }
+/* ⏪ 되감기: 노래를 N박 전으로 돌리고, 그 사이에 이미 친 노트를 한 번 더 내려보냄 (내 노래 채보만, 대결 중엔 안 됨, 한 판에 16번까지) */
+function doRewind(bt,now,base=now){
+ if(!cur||!cur.custom||!src||!my||!my.buf||BT||RB||state!=='play'||RWN>=16)return false;
+ const T=Math.max(Math.min(0,SEG0),b2t(cur.tm,t2b(cur.tm,Math.min(now,base))-clamp(+bt||2,.25,8)));if(now-T<.2)return false;RWN++;
+ const add=[];for(const n of cur.notes){if(n.t<T-1e-3)continue;if(n.t>now+1e-3)break;if(!n.done||n.ghost)continue;const m=mk(n.t,n.lanes.slice(),n.echo);m.dur=n.dur;m.bounce=n.bounce;if(n.cv)m.cv={...n.cv};if(n.cx){m.cx=n.cx;m.rwc=1}if(n.ol){m.ol=n.ol.slice();m.sl=n.sl}if(n.ck)m.ck=n.ck;add.push(m)}
+ for(const h of holds.slice())endHold(h,true,now);FL=[];
+ for(const m of add)addNote(m);if(add.length)MAXS=calcMax(cur);
+ lo=0;stopSrc();const at=ac.currentTime+.06;src=ac.createBufferSource();src.buffer=my.buf;if(src.playbackRate)src.playbackRate.value=RATE;src.connect(master);
+ if(T>=0)src.start(at,T);else src.start(at-T/RATE,0);SEG0=T;startAt=at;clk=null;
+ const keep=e=>e.t<=T;RFX=RFX.filter(keep);RTX=RTX.filter(keep);RKICK=RKICK.filter(keep);RRT=RRT.filter(keep);
+ RRT.push({t:T,k:'glitch',v:0,d:.45});RTX.push({t:T,s:'⏪ REWIND',d:.8,y:.4,z:2});
+ return true;
+}
 function update(now){
+ if(RWQ){const q=RWQ;RWQ=null;if(doRewind(q.bt,now,q.at))return}
+ if(cur.rt)for(const e of cur.rt)if(e.k==='rw'&&!e.fired&&now>=e.t&&now<e.t+.5){e.fired=1;if(doRewind(e.v,now,e.t))return}
+ if(RSUM.length){const q=RSUM.splice(0);for(const s of q){const t=b2t(cur.tm,t2b(cur.tm,s.t)+s.bt);if(t<=now+.15||t>cur.end-.2||cur.notes.some(o=>!o.done&&Math.abs(o.t-t)<.06&&o.lanes.includes(s.l)))continue;const m=mk(t,[s.l]);m.spawn=1;m.cv={...CV0,col:s.col,show:.25};addNote(m);MAXS=calcMax(cur)}lo=0}
  const notes=cur.notes;
  // 오토 플레이: 노트 시각이 되면 대신 눌러줌 (롱노트는 끝까지 누르고 있다가 뗌)
  if(AUTO){
@@ -1897,7 +1923,16 @@ function draw(now,live){
  // 판정선 연출 (이동·회전·확대) + 흔들기·줌 펀치 효과: 판 전체를 캔버스 변환으로 움직임
  const CM=camNow(now);let shx=0,shy=0,zp=1;
  let kr=0;for(const e of RKICK){const p=(now-e.t)/.45;if(p>=0&&p<1)kr+=e.r*(1-p)*(1-p)}
+ const RT=(cur.rt||[]).concat(RRT);let blindA=0,glA=0,zRT=1;
+ for(const e of RT){if(e.k==='rw')continue;const q=now-e.t;if(q<0)continue;const p=q/e.d;
+  if(e.k==='roll'){if(p<1)kr+=e.v*ease(p);else{const rs=e.v%360,z=(q-e.d)/.4;if(rs&&z<1)kr+=rs*(1-ease(z))}}
+  else if(p>=1)continue;
+  else if(e.k==='wob')kr+=e.v*Math.sin(q*Math.PI*4)*(1-p*.6);
+  else if(e.k==='zin')zRT*=1+(e.v-1)*clamp(Math.min(q/.2,(e.d-q)/.25));
+  else if(e.k==='blind')blindA=Math.max(blindA,clamp(Math.min(q/.2,(e.d-q)/.3)));
+  else if(e.k==='glitch')glA=Math.max(glA,1-p*.5)}
  for(const e of (cur.efx||[]).concat(RFX)){const p=(now-e.t);if(p<0||p>.6)continue;if(e.k==='shake'&&p<.5){const a=12*(1-p/.5);shx+=(Math.random()*2-1)*a;shy+=(Math.random()*2-1)*a}if(e.k==='zoom'&&p<.4)zp*=1+.09*(1-p/.4)**2}
+ if(glA){shx+=(Math.random()-.5)*16*glA;if(Math.random()<.3)shy+=(Math.random()-.5)*10*glA}zp*=zRT;
  const camOn=!!CM||shx||shy||zp!==1||!!kr;
  const camApply=()=>{if(!camOn)return;const C=CM||CAM0,px=W/2,py=H/2;g.save();g.translate(px+C[0]*W+shx,py+C[1]*H+shy);g.rotate((C[2]+kr)*Math.PI/180);g.scale(C[3]*zp,C[3]*zp);g.translate(-px,-py)};
  camApply();
@@ -2029,7 +2064,9 @@ function draw(now,live){
  g.globalAlpha=1;
  // 롱노트 누르는 동안 반짝이
  if(live)for(const h of holds){if(Math.random()>=.35)continue;const P=pt(h.lanes,0),Q=pt(h.lanes,.2),ux=Q.x-P.x,uy=Q.y-P.y,ul=Math.hypot(ux,uy)||1,sp=30+Math.random()*40,j=(Math.random()-.5)*wOf(h)*.6;FX.push({x:P.x-uy/ul*j,y:P.y+ux/ul*j,vx:ux/ul*sp+(Math.random()-.5)*20,vy:uy/ul*sp,t:now,life:.35,c:COL[h.lanes[0]]})}
+ if(blindA&&r<.5){const fy=jy+dir*travel,ny=jy+dir*travel*.36,gr=g.createLinearGradient(0,fy,0,ny);gr.addColorStop(0,`rgba(6,10,40,${.97*blindA})`);gr.addColorStop(1,'rgba(6,10,40,0)');g.fillStyle=gr;g.fillRect(-W,Math.min(fy,ny),3*W,Math.abs(ny-fy));g.fillStyle=`rgba(6,10,40,${.97*blindA})`;if(dir<0)g.fillRect(-W,-2*H,3*W,fy+2*H);else g.fillRect(-W,fy,3*W,3*H)} // 🌑 어둠: 판정선 근처만 보임
  if(camOn)g.restore();
+ if(glA){for(let i=0;i<7;i++){const y=Math.random()*H,h=4+Math.random()*26;g.fillStyle=i%2?`rgba(0,255,240,${.18*glA})`:`rgba(255,40,140,${.2*glA})`;g.fillRect((Math.random()-.5)*30,y,W,h)}} // 📺 글리치
  // 에디터에서 넣은 글자·번쩍 효과
  for(const e of (cur.efx||[]).concat(RFX)){if(e.k!=='flash')continue;const p=(now-e.t)/.4;if(p<0||p>1)continue;g.fillStyle=`rgba(255,255,255,${.55*(1-p)*(1-p)})`;g.fillRect(0,0,W,H)}
  for(const e of (cur.txt||[]).concat(RTX)){const p=now-e.t;if(p<0||p>e.d)continue;const a=Math.min(1,p/.12,(e.d-p)/.25),sz=[0,24,36,54][clamp(Math.round(e.z),1,3)],pop=p<.15?.7+.3*ease(p/.15):1;
@@ -2084,7 +2121,7 @@ function start(loopN,atMs){
  if(PRA){const b=Math.max(PRA.a+1,Math.min(PRA.b,cur.end));cur.notes=cur.notes.filter(n=>n.t>=PRA.a-.02&&n.t<=b);cur.end=b+1;SEG0=PRA.a>0?PRA.a-1.6*RATE:0}
  if(!PRA||PRA.a<=0){const f=cur.notes.reduce((a,n)=>Math.min(a,n.t),1e9),ap=(BT||RB?SPEEDS.slow:apprOf(speed))/(cur.vmin||1);if(f<1e9)SEG0=Math.min(0,+(f-ap-.5).toFixed(3))} // 노래 시작 전: 첫 노트가 위에서 내려오는 동안은 조용하다가 노트가 판정선에 닿을 때쯤 노래 시작 (대결은 다 같은 시간)
  lo=0;stats={p:0,gr:0,g:0,b:0,m:0,mc:0};combo=0;score=0;lastJudge=null;
- held=[0,0,0,0];flash=[-9,-9,-9,-9];holds=[];FL=[];lastFk=-9;FX=[];RFX=[];RTX=[];RKICK=[];comboAt=-9;missAt=-9;mile=null;$('sc').textContent='0';
+ held=[0,0,0,0];flash=[-9,-9,-9,-9];holds=[];FL=[];lastFk=-9;FX=[];RFX=[];RTX=[];RKICK=[];RRT=[];RWQ=null;RSUM=[];RWN=0;comboAt=-9;missAt=-9;mile=null;$('sc').textContent='0';
  MAXS=calcMax(cur);HITS=[];GHS=[];ghostSetup();initGauge();paintGauge();startAt=ac.currentTime+(atMs?Math.max(.05,(atMs-Date.now())/1000):.6);nextStep=0;while(SEG0>0&&b2t(cur.tm,nextStep/4)<SEG0)nextStep++;state='play';show(null);$('pz').classList.toggle('hide',noPause());
  if(cur.custom){
   src=ac.createBufferSource();src.buffer=my.buf;if(src.playbackRate)src.playbackRate.value=RATE;src.connect(master);if(SEG0>=0)src.start(startAt,SEG0);else src.start(startAt-SEG0/RATE,0);
@@ -3670,10 +3707,11 @@ function edTab(v){
  $('edpn').classList.toggle('hide',v!=='n');$('edpe').classList.toggle('hide',v!=='e');if(v==='e'){edForm();edList()}edPaint();
 }
 // --- 연출 ---
-const EDK={cam:'🎯',lane:'🎹',spd:'🏎️',bg:'🖼️',txt:'💬',fx:'✨',shuffle:'🔀',flip:'🙃',unflip:'🙃',merge:'🤝',split:'🤝',echoOn:'🔁',echoOff:'🔁'};
+const EDK={rt:'🌀',cam:'🎯',lane:'🎹',spd:'🏎️',bg:'🖼️',txt:'💬',fx:'✨',shuffle:'🔀',flip:'🙃',unflip:'🙃',merge:'🤝',split:'🤝',echoOn:'🔁',echoOff:'🔁'};
 const kindOf=e=>({unflip:'flip',split:'merge',echoOn:'echo',echoOff:'echo'})[e.type]||e.type;
 const SFN={pair:'쌍 바꾸기',mirror:'거울',side:'반쪽 바꾸기',random:'랜덤',reset:'원위치'},FXN={flash:'번쩍',shake:'흔들기',zoom:'줌 펀치'};
 const pc=v=>Math.round(v*100)+'%';
+const RTN={roll:'🎡 판 돌리기',wob:'🫨 판 흔들흔들',zin:'🔭 줌 유지',blind:'🌑 어둠',glitch:'📺 글리치 화면'};
 function evDesc(e){
  switch(e.type){
   case 'cam':return `판정선 ↔${pc(e.x)} ↕${pc(e.y)} ⟳${Math.round(e.r)}° ×${(+e.z).toFixed(2)}`;
@@ -3685,6 +3723,7 @@ function evDesc(e){
   case 'shuffle':return `셔플: ${SFN[e.kind]||e.kind}`;
   case 'flip':return '중력 반전';case 'unflip':return '중력 복구';case 'merge':return '레인 합체';case 'split':return '레인 분리';
   case 'echoOn':return '메아리 시작';case 'echoOff':return '메아리 끝';
+  case 'rt':return e.k==='rw'?`⏪ ${e.v}박 되감기`:(RTN[e.k]||e.k)+(e.d?` ${(+e.d).toFixed(1)}초`:'');
  }
  return e.type;
 }
@@ -4019,6 +4058,12 @@ const SB_RUN=`function RUN(d){
   text(b,s,o){o=o||{};out.ev.push({k:'txt',b:N(b),s:String(s).slice(0,40),z:N(o.size)||2,y:o.y==null?.3:N(o.y),d:o.beats==null?2:N(o.beats)});cap()},
   fx(b,k){out.ev.push({k:'fx',b:N(b),fx:String(k)});cap()},
   gimmick(t,f,to,kind){out.ev.push({k:'gim',t:String(t),f:N(f),to:N(to),kind:kind==null?null:String(kind)});cap()},
+  roll(b,deg,len){out.ev.push({k:'rt',rk:'roll',b:N(b),v:N(deg),d:N(len)||2});cap()},
+  wobble(b,deg,len){out.ev.push({k:'rt',rk:'wob',b:N(b),v:N(deg)||10,d:N(len)||4});cap()},
+  zoomHold(b,z,len){out.ev.push({k:'rt',rk:'zin',b:N(b),v:N(z)||1.3,d:N(len)||4});cap()},
+  blind(b,len){out.ev.push({k:'rt',rk:'blind',b:N(b),v:0,d:N(len)||4});cap()},
+  glitch(b,len){out.ev.push({k:'rt',rk:'glitch',b:N(b),v:0,d:N(len)||2});cap()},
+  rewind(b,beats){out.ev.push({k:'rt',rk:'rw',b:N(b),v:N(beats)||2,d:0});cap()},
   customNote(n,def){n=String(n).slice(0,16);if(Object.keys(out.cn).length<12)out.cn[n]=JSON.parse(JSON.stringify(def||{}));return n},
   log(...a){if(out.logs.length<30)out.logs.push(a.map(x=>{try{return typeof x==='string'?x:JSON.stringify(x)}catch(e){return String(x)}}).join(' ').slice(0,200))}};
  Object.freeze(sb);
@@ -4060,7 +4105,8 @@ sb.lanes(beat, [[dx,dy],[dx,dy],[dx,dy],[dx,dy]], beats to move) offsets each la
 sb.text(beat, 'TEXT', {size: 1-3, y: 0.05-0.95 of the screen, beats: how long})
 sb.fx(beat, 'flash'|'shake'|'zoom')
 sb.gimmick('flip'|'merge'|'echo'|'shuffle', fromBar, toBar, kind) flip = notes rise from the bottom, merge = 4 lanes join into 2, echo = hit notes come back 2 beats later, shuffle = lanes swap (kind 'pair'|'mirror'|'side'|'random')
-sb.customNote(name, {color: '#rrggbb', fly: [blocks], hit: [blocks], miss: [blocks]}) -> name to pass as {custom: name}. fly runs once when the chart is built (look and movement), hit/miss run each time the note is hit or missed. Blocks are objects like {op:'spd', v:1.5} or {op:'rep', n:3, k:[...]}. Available blocks:
+Timed screen gimmicks (play at that beat whatever the player does): sb.roll(beat, degrees -720..720, beats) spins the whole board (360 = one full turn); sb.wobble(beat, degrees 1-30, beats) rocks it side to side; sb.zoomHold(beat, zoom 0.6-1.8, beats) zooms and holds; sb.blind(beat, beats) darkens everything except near the judge line; sb.glitch(beat, beats) glitchy screen; sb.rewind(beat, beats 0.25-8) when the song reaches that beat it jumps back that many beats and the notes in between come again (once each, at most 8)
+sb.customNote(name, {color: '#rrggbb', fly: [blocks], hit: [blocks], miss: [blocks]}) -> name to pass as {custom: name}. fly runs once when the chart is built (look and movement), hit/miss run each time the note is hit or missed. hit/miss-only blocks like rewind (song and notes jump back N beats when hit, e.g. a glitch note), summon (a new note appears), hidenx (next notes turn invisible near the line), roll, wob, zin, blind and glitch let a note trigger gimmicks. Blocks are objects like {op:'spd', v:1.5} or {op:'rep', n:3, k:[...]}. Available blocks:
 ${bl}
 Limits: 6000 notes, 4000 effects, 12 custom notes, 4 seconds of run time. There is no DOM, network or storage; only sb.`;
 }
@@ -4087,10 +4133,10 @@ function sbApply(R,S,a,b,dk){
  const names={},cn={};let nc=0;
  for(const [k,d0] of Object.entries(R.cn&&typeof R.cn==='object'?R.cn:{}).slice(0,12)){if(!d0||typeof d0!=='object')continue;const nm=String(k).replace(/[\u0000-\u001f<>]/g,'').slice(0,16)||'SB';
   const d=cnFix({name:nm,col:d0.color||d0.col,b:d0.b&&typeof d0.b==='object'?d0.b:{fly:d0.fly,hit:d0.hit,miss:d0.miss}});if(cnTotal(d)>80)continue;const id='sb_'+(++nc)+'_'+Date.now().toString(36);cn[id]=d;names[k]=id}
- let notes=[];const seen=new Set();
+ let notes=[];const seen=new Map();
  for(const n of Array.isArray(R.notes)?R.notes.slice(0,6000):[]){if(!n||typeof n!=='object')continue;const be=Number(n.b),l=Number(n.l);if(!isFinite(be)||!Number.isInteger(l)||l<0||l>3)continue;
-  const t=bt(be);if(t<a-1e-3||t>b+1e-3||t<0||t>dur)continue;const key=t.toFixed(3)+'|'+l;if(seen.has(key))continue;seen.add(key);
-  const h=num(n.h,0,16,0),o={t:+t.toFixed(4),l:[l],d:0};if(h>=.25){o.d=+Math.max(0,Math.min(dur-t,bt(be+h)-t)).toFixed(4)}if(n.f&&!o.d)o.b=1;if(n.c!=null&&names[n.c])o.c=names[n.c];notes.push(o)}
+  const t=bt(be);if(t<a-1e-3||t>b+1e-3||t<0||t>dur)continue;const key=t.toFixed(3)+'|'+l,dup=seen.get(key);if(dup&&!(n.c!=null&&names[n.c]&&!dup.c))continue; // 같은 자리 겹치면 앞의 걸 쓰되, 커스텀 노트가 일반 노트를 덮음
+  const h=num(n.h,0,16,0),o={t:+t.toFixed(4),l:[l],d:0};if(h>=.25){o.d=+Math.max(0,Math.min(dur-t,bt(be+h)-t)).toFixed(4)}if(n.f&&!o.d)o.b=1;if(n.c!=null&&names[n.c])o.c=names[n.c];if(dup)notes[notes.indexOf(dup)]=o;else notes.push(o);seen.set(key,o)}
  const ev=[],kinds=new Set(),wins=[];
  for(const e of Array.isArray(R.ev)?R.ev.slice(0,4000):[]){if(!e||typeof e!=='object')continue;
   if(e.k==='gim'){const f=Math.round(Number(e.f)),to=Math.round(Number(e.to));if(!isFinite(f)||!isFinite(to)||to<=f)continue;const ta=Math.max(a,bt(4*f)),tb=Math.min(b,bt(4*Math.min(to,f+32)));if(tb<=ta+.05)continue;
@@ -4102,6 +4148,7 @@ function sbApply(R,S,a,b,dk){
   else if(e.k==='lane'&&Array.isArray(e.p)&&e.p.length===8){ev.push({t:T,type:'lane',p:e.p.map((v,i)=>+num(v,i%2?-.45:-1.5,i%2?.45:1.5,0).toFixed(3)),d:D(e.d)});kinds.add('lane')}
   else if(e.k==='txt'){const s=String(e.s||'').replace(/[\u0000-\u001f]/g,' ').trim().slice(0,40);if(s){ev.push({t:T,type:'txt',s,z:Math.round(num(e.z,1,3,2)),y:num(e.y,.05,.95,.3),d:Math.max(.3,Math.min(8,D(e.d)||1))});kinds.add('txt')}}
   else if(e.k==='fx'&&FXN[e.fx]){ev.push({t:T,type:'fx',k:e.fx});kinds.add('fx')}
+  else if(e.k==='rt'&&RTK.has(e.rk)){if(e.rk==='rw'){if(ev.filter(x=>x.type==='rt'&&x.k==='rw').length<8)ev.push({t:T,type:'rt',k:'rw',v:+num(e.v,.25,8,2).toFixed(2)})}else{const R=RTD[e.rk],v=e.rk==='roll'?num(e.v,-720,720,360):e.rk==='wob'?num(e.v,1,30,10):e.rk==='zin'?num(e.v,.6,1.8,1.3):0;ev.push({t:T,type:'rt',k:e.rk,v:+v.toFixed(3),d:+clamp(D(e.d)||R[0],R[0],R[1]).toFixed(3)})}kinds.add('rt')}
  }
  for(const [ta,tb] of wins){const sn=new Set();notes=notes.filter(n=>{if(n.t<ta||n.t>=tb)return true;n.l=n.l[0]<2?[0,1]:[2,3];const k=n.t.toFixed(3)+n.l[0];if(sn.has(k))return false;sn.add(k);return true})}
  notes.sort((x,y)=>x.t-y.t);
@@ -4149,6 +4196,10 @@ for(let b=fromBar*4;b<toBar*4;b+=1){
   sb.lanes(b,[[0,w],[0,-w],[0,w],[0,-w]],1);
 }
 sb.text(fromBar*4,'START!',{size:3,beats:2});
+// 글리치 노트: 치면 노래랑 노트가 2박 전으로 되감김
+const gl=sb.customNote('글리치',{color:'#ff3df0',fly:[{op:'blink',r:8}],hit:[{op:'rewind',bt:2},{op:'glitch',d:.6}]});
+sb.note(Math.max(fromBar*4+6,toBar*4-6.5),3,{custom:gl});
+sb.wobble(fromBar*4+16,8,4);
 sb.log('노트',i,'개');`;
 function openSb(){if(!ED.on||!my)return;aiUI();$('sbrange').textContent=`${fmtT(ED.ra)} ~ ${fmtT(ED.rb)} 구간 · ${DN[my.diff]} 채보에 깔려`;$('sbpop').classList.remove('hide');ED.sbo=1;sbMsg('');setTimeout(()=>{try{$('sbclose').focus()}catch(e){}},50)}
 function closeSb(){if(!ED.sbo)return;ED.sbo=0;$('sbpop').classList.add('hide');setTimeout(()=>{try{$('edsbo').focus()}catch(e){}},50)}
@@ -4201,9 +4252,17 @@ const CNB={
  zoom:{g:'hit',ic:'💥',t:'줌 펀치',p:[]},
  txt:{g:'hit',ic:'💬',t:'글자',p:[['s','txt','NICE!'],['z','sel','2',[['1','작게'],['2','보통'],['3','크게']]],['y','sel','.4',[['.2','위'],['.4','가운데'],['.65','아래']]],['d','num',1,.3,4,'초']]},
  kick:{g:'hit',ic:'↪️',t:'판정선 기울이기',p:[['r','num',8,-45,45,'도']]},
- burst:{g:'hit',ic:'🎆',t:'불꽃',p:[['n','num',14,1,40,'개']]}
+ burst:{g:'hit',ic:'🎆',t:'불꽃',p:[['n','num',14,1,40,'개']]},
+ rewind:{g:'hit',ic:'⏪',t:'되감기',p:[['bt','num',2,1,4,'박 전으로']]},
+ summon:{g:'hit',ic:'🪄',t:'노트 소환',p:[['bt','num',2,.5,8,'박 뒤'],['ln','sel','mir',[['same','같은 레인'],['mir','거울 자리'],['next','오른쪽'],['prev','왼쪽'],['rnd','랜덤']]]]},
+ hidenx:{g:'hit',ic:'🙈',t:'다음 노트 숨기기',p:[['n','num',4,1,8,'개']]},
+ roll:{g:'hit',ic:'🎡',t:'판 돌리기',p:[['r','num',360,-720,720,'도'],['d','num',1,.2,4,'초']]},
+ wob:{g:'hit',ic:'🫨',t:'판 흔들흔들',p:[['r','num',10,1,30,'도'],['d','num',2,.3,6,'초']]},
+ zin:{g:'hit',ic:'🔭',t:'줌 유지',p:[['z','num',1.3,.6,1.8,'배'],['d','num',2,.3,6,'초']]},
+ blind:{g:'hit',ic:'🌑',t:'어둠',p:[['d','num',2,.3,6,'초']]},
+ glitch:{g:'hit',ic:'📺',t:'글리치 화면',p:[['d','num',1,.2,4,'초']]}
 };
-const CNG={fly:['rep','if','spd','move','zig','spin','size','col','hide','show','blink','echo','chord'],hit:['rep','if','flash','shake','zoom','txt','kick','burst']};CNG.miss=CNG.hit;
+const CNG={fly:['rep','if','spd','move','zig','spin','size','col','hide','show','blink','echo','chord'],hit:['rep','if','flash','shake','zoom','txt','kick','burst','rewind','summon','hidenx','roll','wob','zin','blind','glitch']};CNG.miss=CNG.hit;
 const CNC={rand:'확률 %',lane:'레인이',judge:'판정이',combo:'콤보가'};
 const CN={on:false,def:null,id:null,g:'fly',tgt:null,t0:0,sim:null};
 let CNLIB={};
@@ -4300,7 +4359,7 @@ function cnPvDraw(){
  const S=CN.sim,st=S.st,tt=((typeof performance!=='undefined'?performance.now():Date.now())-CN.t0)/1000;if(tt>S.len){cnPvReset();return}
  const L=Math.min(w-24,300),x0=(w-L)/2,cw=L/4,top=8,ly=H*.82,e=tt-S.T,lx=l=>x0+cw*(l+.5);
  x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,w,H);x.save();
- let sh=0,zm=1,kk=0;if(e>=0)for(const f of S.fx){if(f.op==='shake'&&e<.4)sh=Math.sin(e*80)*6*(1-e/.4);if(f.op==='zoom'&&e<.3)zm=Math.max(zm,1+.12*(1-e/.3));if(f.op==='kick'&&e<.6)kk+=(+f.r||0)*(1-e/.6)}
+ let sh=0,zm=1,kk=0;if(e>=0)for(const f of S.fx){if(f.op==='shake'&&e<.4)sh=Math.sin(e*80)*6*(1-e/.4);if(f.op==='zoom'&&e<.3)zm=Math.max(zm,1+.12*(1-e/.3));if(f.op==='kick'&&e<.6)kk+=(+f.r||0)*(1-e/.6);const fd=+f.d||1;if(f.op==='roll'&&e<fd+.4)kk+=e<fd?(+f.r||0)*ease(e/fd):((+f.r||0)%360)*(1-ease((e-fd)/.4));if(f.op==='wob'&&e<fd)kk+=(+f.r||10)*Math.sin(e*Math.PI*4);if(f.op==='zin'&&e<fd)zm=Math.max(zm,1+((+f.z||1.3)-1)*clamp(Math.min(e/.2,(fd-e)/.25)));if(f.op==='glitch'&&e<fd)sh+=(Math.random()-.5)*12}
  x.translate(w/2+sh,ly);x.rotate(kk*Math.PI/180);x.scale(zm,zm);x.translate(-w/2,-ly);
  x.fillStyle='rgba(255,255,255,.05)';for(let i=0;i<4;i+=2)x.fillRect(x0+i*cw,0,cw,H);x.fillStyle='rgba(255,255,255,.85)';x.fillRect(x0,ly-1.5,L,3);
  const note=(A,l0,main)=>{let p=1-(A-tt)/S.T;if(p<0)return;if(p>=1&&!S.miss)return;if(p>1.35)return;
@@ -4313,6 +4372,9 @@ function cnPvDraw(){
  if(e>=0)for(const f of S.fx)if(f.op==='burst'){const c=clamp(+f.n|0||12,1,40),X=st.mv?lx(st.mv.to):lx(1);for(let j=0;j<c;j++){const a=j*2.399,v=60+(j*37)%110;x.globalAlpha=clamp(1-e/.6);x.fillStyle=st.col||d.col;x.fillRect(X+Math.cos(a)*v*e-2,ly+Math.sin(a)*v*e-2,4,4)}x.globalAlpha=1}
  x.restore();
  if(e>=0)for(const f of S.fx){if(f.op==='flash'&&e<.3){x.fillStyle=`rgba(255,255,255,${.5*(1-e/.3)})`;x.fillRect(0,0,w,H)}
+  if(f.op==='blind'&&e<(+f.d||2)){const gr=x.createLinearGradient(0,0,0,H*.6);gr.addColorStop(0,'rgba(6,10,40,.95)');gr.addColorStop(1,'rgba(6,10,40,0)');x.fillStyle=gr;x.fillRect(0,0,w,H*.6)}
+  if(f.op==='glitch'&&e<(+f.d||1))for(let i=0;i<5;i++){x.fillStyle=i%2?'rgba(0,255,240,.2)':'rgba(255,40,140,.22)';x.fillRect(0,Math.random()*H,w,4+Math.random()*16)}
+  if((f.op==='rewind'||f.op==='summon'||f.op==='hidenx')&&e<1){x.globalAlpha=clamp(1-e);x.fillStyle='#fff';x.font='700 18px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(f.op==='rewind'?`⏪ ${+f.bt||2}박 되감기`:f.op==='summon'?'🪄 노트 소환':'🙈 다음 노트 숨김',w/2,H*.3);x.globalAlpha=1}
   if(f.op==='txt'&&e<(+f.d||1)){const z=[14,20,28][clamp((+f.z|0)-1,0,2)];x.globalAlpha=clamp(((+f.d||1)-e)/.25);x.fillStyle='#fff';x.font=`700 ${z}px sans-serif`;x.textAlign='center';x.textBaseline='middle';x.fillText(String(f.s||'').slice(0,24),w/2,H*clamp(+f.y||.4,.05,.95));x.globalAlpha=1}}
  x.font='12px sans-serif';x.textAlign='left';x.textBaseline='top';x.fillStyle='rgba(255,255,255,.7)';x.fillText(e<0?'':S.miss?'💥 놓쳤을 때':'🎯 쳤을 때',8,8);
 }
@@ -4397,7 +4459,7 @@ $('bpmedit').addEventListener('click',()=>$('sspop').classList.add('hide'),true)
 // 솔로 / 멀티 / 채보 만들기 흐름: 같은 곡 선택·플레이 설정 화면을 같이 씀
 let FLOW='solo';
 // 버전: GitHub 페이지가 옛날 파일을 캐시해서 보여주면 새 버전으로 자동 새로고침
-const BUILD='r54';
+const BUILD='r55';
 try{$('verv').textContent=BUILD}catch(e){}
 if(typeof location!=='undefined'&&/github\.io$/.test(location.hostname)&&window.fetch)fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();if(!/^r\d+$/.test(v)||v===BUILD)return;let tried='';try{tried=sessionStorage.getItem('sb_upd')||''}catch(e){}if(tried===v)return;try{sessionStorage.setItem('sb_upd',v)}catch(e){}location.replace(location.pathname+'?v='+v)}).catch(()=>{});
 function paintFlow(){
