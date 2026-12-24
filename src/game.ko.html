@@ -1499,7 +1499,8 @@ const bestKey=S=>(MV(S)&&S.mine[rawKey(S)]?'m:':'')+rawKey(S); // 기록은 버�
 const shRec=S=>S&&S.rec?(MV(S)?S.rec.sharedMy:S.rec.shared)||null:null;
 function migVer(o){ // 예전엔 고친 채보가 자동 채보 칸을 덮었음 → 내 채보로 옮김 (받은 공유 채보는 그대로)
  if(!o||o.mine)return false;o.mine={};const sh=o.shared;if(sh&&!sh.own)return true;const ch=o.charts||{};
- for(const k of Object.keys(ch))if(ch[k]&&ch[k].ed){o.mine[k]=ch[k];delete ch[k]}
+ const mvB=(b,k)=>{if(b&&b[k]){b['m:'+k]=b[k];delete b[k]}}; // 그 칸 기록도 고친 채보로 세운 거라 같이 옮김
+ for(const k of Object.keys(ch))if(ch[k]&&ch[k].ed){o.mine[k]=ch[k];delete ch[k];mvB(o.best,k);for(const p in (o.bp||{}))mvB(o.bp[p],k)}
  if(Object.keys(o.mine).length){o.ver='mine';if(sh&&sh.own){o.sharedMy=sh;delete o.shared}}return true;
 }
 function unmerge(notes){if(O().merge)return;const alt=[0,0];for(const n of notes)if(n.lanes.length>1){const sd=n.lanes[0]<2?0:1;n.lanes=[sd*2+(alt[sd]++%2)]}}
@@ -4255,7 +4256,7 @@ $('edsave').onclick=()=>edSave();
 $('edtest').onclick=async()=>{const p=ED.pos;if(!await edSave())return;const back={pos:p,pr:{...PR},auto:AUTO,tab:ED.tab,ra:ED.ra,rb:ED.rb,rset:ED.rset};closeEd(true);ED.test=back;PR.on=true;PR.a=Math.max(0,+(p-.5).toFixed(2));PR.b=my.buf.duration;PR.r=1;PR.loop=false;AUTO=false;start()};
 // 에디터에서 해보기 → 일시정지·결과 화면의 '메뉴로' 자리가 '편집 재개하기'가 됨 (보던 위치로 돌아감)
 function edBackPaint(){const t=!!ED.test;for(const id of ['tomenu','tomenu2'])$(id).textContent=t?'✏️ 편집 재개하기':'메뉴로'}
-function edResume(){const b=ED.test;ED.test=null;edBackPaint();if(!b)return false;stopSrc();clearTimeout(cdT);cdT=null;if(ac&&ac.state==='suspended')ac.resume();Object.assign(PR,b.pr);AUTO=b.auto;state='menu';show(null);$('paused').classList.add('hide');openEd();if(!ED.on)return true;ED.pos=clamp(b.pos,0,my.buf.duration);ED.ra=b.ra;ED.rb=b.rb;ED.rset=b.rset;edRange();edTab(b.tab||'n');edPaint();edMsg('✏️ 편집 다시 시작! 해본 위치 그대로야');return true}
+function edResume(){const b=ED.test;ED.test=null;edBackPaint();if(!b)return false;stopSrc();clearTimeout(cdT);cdT=null;if(ac&&ac.state==='suspended')ac.resume();Object.assign(PR,b.pr);AUTO=b.auto;state='menu';show(null);$('hud').classList.add('hide');$('paused').classList.add('hide');openEd();if(!ED.on)return true;ED.pos=clamp(b.pos,0,my.buf.duration);ED.ra=b.ra;ED.rb=b.rb;ED.rset=b.rset;edRange();edTab(b.tab||'n');edPaint();edMsg('✏️ 편집 다시 시작! 해본 위치 그대로야');return true}
 
 // --- 🧩 커스텀 노트: 블록코딩 편집기. 블록 = {op, 값..., k:[안쪽], e:[아니면]} (게임 쪽은 cnStatic/cnRun이 실행) ---
 const CNB={

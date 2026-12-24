@@ -1272,6 +1272,7 @@ T = [
 
 ("' · 🏅 업적 달성: 작곡가'", "' · 🏅 Badge unlocked: Composer'"),
 ("''):'데모 비트')+' · '+DN[ch.diff||diff]", "''):'Demo beat')+' · '+DN[ch.diff||diff]"),
+('// 그 칸 기록도 고친 채보로 세운 거라 같이 옮김', '// records there were set on the edited chart, move them too'),
 # leftovers
 ('// 저장 공간 아끼려고 줄여서 JPG로 보관 (사진은 이 기기 밖으로 안 나감)', '// downscaled to JPG to save space (photos never leave this device)'),
 
