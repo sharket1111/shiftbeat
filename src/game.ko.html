@@ -356,7 +356,7 @@ input[type=number]{user-select:text;-webkit-user-select:text;width:100%;min-heig
 @keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-4px) rotate(-6deg)}}
 .ht{flex:1;min-width:0}.ht b{display:block;font:400 24px 'Black Han Sans',sans-serif}.ht small{display:block;font-size:13px;opacity:.8}
 .ha{font-size:30px;font-weight:700;opacity:.6;transition:transform .2s}.hbig:hover .ha{transform:translateX(4px)}
-.hsub{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;width:100%;max-width:440px;margin:0 auto;animation:rise .5s .55s both}.hsub .mini{margin:0}
+.hsub{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;max-width:440px;margin:0 auto;animation:rise .5s .55s both}.hsub .mini{margin:0}
 .hsub #dybtn{background:#7dffb0;color:#13208c;font-weight:700}
 .mini,.big,.filebtn{transition:transform .12s}.mini:active,.big:active,.filebtn:active{transform:scale(.96)}
 #go{animation:goPulse 2s ease-in-out infinite}
@@ -440,6 +440,9 @@ input[type=number]{user-select:text;-webkit-user-select:text;width:100%;min-heig
 .cnpal{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:5px;margin:0 0 10px}.cnpal button{margin:0;padding:8px 4px;min-height:0;font-size:12.5px;border-radius:10px;background:rgba(255,255,255,.1);color:var(--ink);border-left:4px solid #9aa6ff}.cnpal button:disabled{opacity:.35}
 .edauto{background:rgba(0,0,0,.18);border-radius:12px;padding:8px;margin:0 0 8px}.edauto .optlbl{margin:0 0 6px}.edarow{display:grid;grid-template-columns:1fr auto 1fr auto;gap:6px;align-items:center;margin:0 0 6px}.edarow .mini,.edauto .wide{margin:0;font-size:12px}.edarow b{color:#ffe14d}
 .spdrow{display:grid;grid-template-columns:44px 1fr 44px;gap:8px;align-items:center;margin:0 0 6px}.spdrow .mini{margin:0;padding:6px 0;font-size:18px;min-height:40px}.spdrow input{width:100%}.spdv{color:#ffe14d;font-size:16px;margin-left:4px}
+#tutpop{z-index:45}.tutcard{max-width:420px;text-align:center}.tutstep{margin:0;font-weight:700;opacity:.7;font-size:13px}.tutt{font:400 30px 'Black Han Sans',sans-serif;margin:4px 0 8px}.tutd{line-height:1.6;margin:0 0 10px;font-size:15px}.tutd small{opacity:.8}.tutr{font-size:20px;font-weight:700;color:#ffe14d;margin:6px 0 12px}.tutr.hide,.tutdots.hide{display:none}
+.tutdots{display:flex;justify-content:center;gap:6px;margin:0 0 8px}.tutdots i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.22)}.tutdots i.ok{background:#7dffb0}.tutdots i.now{background:#ffe14d;transform:scale(1.25)}
+.tutl{text-align:left;margin:0;padding-left:4px;list-style:none;display:grid;gap:7px;font-size:14px}.tutbtns{display:grid;gap:6px}.tutbtns .big{margin:0}.tutbtns .mini{margin:0}.tutbtns .hide{display:none}
 .edtab{margin:2px 0 8px}.edbtns{grid-template-columns:1fr 1fr!important}
 .edpv{width:100%;display:block;border-radius:12px;background:#0b1250;touch-action:none;margin:0 0 6px}
 .edat{margin:4px 0}.edat b{color:#ffe14d}
@@ -495,7 +498,7 @@ input[type=number]{user-select:text;-webkit-user-select:text;width:100%;min-heig
     <button class="hbig edit" id="edbtn" type="button"><span class="hi">✏️</span><span class="ht"><b>채보 직접 만들기</b></span><span class="ha">›</span></button>
     <button class="hbig sett" id="setbtn" type="button"><span class="hi">⚙️</span><span class="ht"><b>설정</b></span><span class="ha">›</span></button>
    </nav>
-   <div class="hsub"><button class="mini" id="dybtn">📅 데일리</button><button class="mini" id="asbtn">🛒 에셋 스토어</button><button class="mini" id="pfbtn">👤 프로필</button></div>
+   <div class="hsub"><button class="mini" id="dybtn">📅 데일리</button><button class="mini" id="asbtn">🛒 에셋 스토어</button><button class="mini" id="pfbtn">👤 프로필</button><button class="mini" id="tutbtn">📖 튜토리얼</button></div>
   </section>
   <section class="scr" id="sSet" aria-label="설정">
    <div class="shead"><button class="back" type="button" data-back aria-label="뒤로">←</button><h2>⚙️ 설정</h2></div>
@@ -775,6 +778,20 @@ input[type=number]{user-select:text;-webkit-user-select:text;width:100%;min-heig
  </div>
 </div>
 
+<div id="tutpop" class="pop hide" role="dialog" aria-modal="true" aria-labelledby="tutt">
+ <div class="popcard tutcard">
+  <div class="pophead"><h2 id="tuth">📖 튜토리얼</h2><button id="tutclose" aria-label="튜토리얼 그만하기">✕</button></div>
+  <div class="popbody">
+   <div class="tutdots" id="tutdots" aria-hidden="true"></div>
+   <p class="tutstep" id="tutstep"></p>
+   <h3 class="tutt" id="tutt"></h3>
+   <p class="tutd" id="tutd"></p>
+   <p class="tutr hide" id="tutr" role="status"></p>
+   <div class="tutbtns"><button class="big" id="tutgo" type="button">▶ 해보기</button><button class="mini wide" id="tutalt" type="button">건너뛰기</button></div>
+  </div>
+ </div>
+</div>
+
 <div id="rkpop" class="pop hide" role="dialog" aria-modal="true" aria-labelledby="rkh">
  <div class="popcard">
   <div class="pophead"><h2 id="rkh">🏆 온라인 랭킹 <button class="ib" type="button" aria-label="설명" data-i="곡·난이도별 랭킹이야. 모디파이어를 꺼도 같은 랭킹에 들어가고, 켠 만큼 점수 배율이 붙어">i</button></h2><button id="rkclose" aria-label="랭킹 창 닫기">✕</button></div>
@@ -987,7 +1004,7 @@ const FORCED=d=>d==='extreme'||d==='master';
 const MB={hold:.05,shuffle:.10,echo:.05,flip:.10,merge:.05,bounce:.05}; // 원형 모드는 보너스 없음
 function mulNow(){const o=O();let m=1;for(const k of['hold','shuffle','echo','flip','merge','bounce'])if(o[k]&&(k!=='shuffle'||Object.values(o.sk).some(Boolean)))m+=MB[k];return Math.round(m*100)/100}
 let MUL=1;
-let OPF=null,CUR_D=null,RADIAL=false;
+let OPF=null,CUR_D=null,RADIAL=false,TUT=null;
 // 원형 모드(곡 전체)가 켜져 있으면 레인 모양이 바뀌는 기믹(셔플·합체·중력 반전)은 빠짐
 const O=()=>{const b=OPF||OPT;return RADIAL?{...b,shuffle:0,merge:0,flip:0}:b};
 function withDiff(d,f){const p=OPF,pd=CUR_D;OPF=null;CUR_D=d;try{return f()}finally{OPF=p;CUR_D=pd}}
@@ -2028,6 +2045,7 @@ function draw(now,live){
  g.fillStyle='#ffe14d';g.fillRect(0,0,W*clamp(now/cur.end),4);
  if(live)rbHud();
  if(live&&MUL>1){g.save();g.textAlign='right';g.font=`700 13px ${FB}`;g.fillStyle='rgba(255,225,77,.85)';g.fillText('×'+MUL.toFixed(2),W-14,72);g.restore()}
+ if(live&&TUT&&TUT.cap){g.save();g.textAlign='center';g.font=`700 16px ${FB}`;const tw=(g.measureText?g.measureText(TUT.cap).width:200)+28;g.fillStyle='rgba(8,14,70,.6)';rr(W/2-tw/2,96,tw,30,15);g.fill();g.fillStyle='#fff';g.fillText(TUT.cap,W/2,117);g.restore()} // 튜토리얼 안내
  if(live&&PRA){g.save();g.textAlign='right';g.font=`700 13px ${FB}`;g.fillStyle='rgba(125,255,176,.9)';g.fillText(`연습 ${RATE}배 · ${PRN}회차`,W-14,92);g.restore()
   if(now<PRA.a&&PRA.a>0){g.save();g.globalAlpha=.9;g.fillStyle='#fff7e6';g.font=`40px ${FT}`;g.fillText(PRN>1?`${PRN}회차`:'연습 시작',W/2,mid);g.restore()}}
  if(live&&now<0&&SEG0<0){g.save();g.globalAlpha=.8*clamp(-now/.4);g.fillStyle='#fff7e6';g.font=`36px ${FT}`;g.fillText('READY',W/2,mid);g.restore()} // 노래 나오기 전
@@ -2038,7 +2056,7 @@ function show(id){for(const o of['menu','paused','result','calib','turn'])$(o).c
 function start(loopN,atMs){
  if(!ac)initAudio();PRN=typeof loopN==='number'?loopN:1;
  ac.resume&&ac.resume().catch(()=>{});
- if(mode==='custom'&&my&&!(my.charts&&my.charts[rawKey(my)])){$('anal').textContent='아직 채보 만드는 중이야. 잠깐만!';return}
+ if(!TUT&&mode==='custom'&&my&&!(my.charts&&my.charts[rawKey(my)])){$('anal').textContent='아직 채보 만드는 중이야. 잠깐만!';return}
  stopSrc();
  cur=BT?cl(BT.chart):chartNow();curHash=chartHash(cur);curKey=chartKey(cur);MUL=AUTO?1:mulNow();
  PRA=PR.on&&!BT?{a:PR.a,b:PR.b,r:PR.r,loop:PR.loop}:null;RATE=PRA?PRA.r:1;SEG0=0;
@@ -2066,9 +2084,10 @@ function resume(){ // 3초 세고 다시 시작
   Promise.resolve(ac.resume&&ac.resume()).then(go,go)}; // 소리가 진짜 다시 나기 시작한 다음에 플레이 재개
  tick()}
 function stopSrc(){if(src){try{src.stop()}catch(e){}src.disconnect();src=null}}
-function toMenu(){stopSrc();state='menu';dailyEnd();cur=preview;if(ac&&ac.state==='suspended')ac.resume();show('menu');renderRecents()}
+function toMenu(){if(TUT){TUT=null;$('tutpop').classList.add('hide')}stopSrc();state='menu';dailyEnd();cur=preview;if(ac&&ac.state==='suspended')ac.resume();show('menu');renderRecents()}
 function finish(){
  state='result';frozen=songTime();stopSrc();
+ if(TUT){tutResult();return} // 튜토리얼 레슨: 기록 안 남기고 다음 단계 카드
  stats.gr=stats.gr||0;stats.b=stats.b||0;const tot=stats.p+stats.gr+stats.g+stats.b+stats.m,acc=accOf(stats);
  const rk=tot&&stats.p===tot?'AP':tot&&!stats.m&&!stats.b?'FC':rankOf(score,MAXS); // 올퍼펙트 UNIVERSE, GOOD 이상 풀콤 GALAXY
  const cd=cur.diff||diff,au=AUTO||!!PRA;let nb=!au&&!!cur.demo&&score>(bestD[cd]||0);if(nb)bestD[cd]=score;if(!au&&cur.demo&&tot&&(RO[rk]||0)>(RO[rankD[cd]]||0))rankD[cd]=rk;if(!au&&cur.demo)save()
@@ -2092,6 +2111,7 @@ function finish(){
 addEventListener('keydown',e=>{
  if(!$('aspop').classList.contains('hide')){if(e.code==='Escape')closeAs();return}
  if(!$('tappop').classList.contains('hide')){if(e.code==='Escape')closeTap();else if(!e.repeat&&!/^(Tab|Shift|Control|Alt|Meta)/.test(e.code)&&document.activeElement.tagName!=='INPUT'){e.preventDefault();tpTap()}return}
+ if(!$('tutpop').classList.contains('hide')){if(e.code==='Escape')tutQuit();return} // 튜토리얼 카드
  if(CN.on){if(e.code==='Escape')closeCn();return}
  if(ED.on){if(e.code==='Escape'){closeEd();return}if(e.code in KEYMAP&&document.activeElement.tagName!=='INPUT'){e.preventDefault();if(!e.repeat)edDown(KEYMAP[e.code])}return}
  if(e.code==='Escape'&&typeof ibFor!=='undefined'&&ibFor){ibClose();return}
@@ -2808,7 +2828,7 @@ async function importPack(f){
    방장이 방을 만들면 6자리 코드가 나오고, 친구가 그 코드로 들어옴. 방장이 시작을 누르면 다들 3초 뒤 같은 채보로 시작.
    치는 동안 내 점수가 2초마다 올라가서, 화면 왼쪽 위에 다른 사람 점수가 실시간으로 보임 */
 const cl=o=>typeof structuredClone==='function'?structuredClone(o):JSON.parse(JSON.stringify(o));
-const chartNow=()=>mode==='custom'&&my?genChart(my):buildChart(CHART);
+const chartNow=()=>TUT?tutChart():mode==='custom'&&my?genChart(my):buildChart(CHART);
 function chartHash(ch){let h=2166136261;const s=ch.notes.filter(n=>!n.echo).map(n=>Math.round(n.t*1000)+':'+n.lanes.join('')+(n.bounce?'f':'')+(n.dur>0?'h'+Math.round(n.dur*100):'')).join(',');for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(36)}
 let RB=null;const RBA='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const rbRef=(...p)=>FBS.F.doc(FBS.db,'rooms',...p);
@@ -3987,6 +4007,56 @@ $('cnname').oninput=()=>{CN.def.name=$('cnname').value};$('cncol').oninput=()=>{
 $('cnload').onclick=()=>{const id=$('cnlib').value;if(!CNLIB[id])return;cnSet(id,CNLIB[id]);cnMsgT(`"${CN.def.name}" 불러왔어`)};
 $('cndel').onclick=()=>{const id=$('cnlib').value;if(!CNLIB[id])return;if(typeof confirm==='function'&&!confirm(`"${CNLIB[id].name}" 노트를 보관함에서 지울까? (이미 찍은 채보에는 남아 있어)`))return;delete CNLIB[id];cnSaveLib();if(CN.id===id&&!ED.cn[id])CN.id=null;cnLibPaint();edNtPaint()};
 
+// --- 📖 튜토리얼: 노래 없이 연습 비트(데모 엔진)로 하나씩 해봄. 레슨마다 끝나면 몇 개 쳤는지 보고 다음으로 ---
+const TUTL=[
+ {e:'👆',t:'탭',d:'노트가 하얀 판정선에 닿는 순간 그 레인을 눌러. 일찍 누르거나 늦게 누르면 판정이 내려가',pc:'PC는 D F J K 키',cap:'판정선에 닿을 때 눌러',bars:['........','1...2...','3...4...','1...2...','3...4...','1.2.3.4.','4.3.2.1.','........'],need:.6},
+ {e:'✌️',t:'동시치기',d:'노트 두 개가 같은 줄에 오면 두 손가락으로 같이 눌러',pc:'PC는 키 두 개를 같이',cap:'두 개 같이 눌러',bars:['........','[12]...[34]...','[14]...[23]...','1...[23]...','4...[12]...','[13]...[24]...','........'],need:.5},
+ {e:'✋',t:'롱노트',d:'꼬리가 긴 노트는 누른 채로 꼬리가 끝날 때까지 손을 떼지 마',pc:'PC는 키를 꾹',cap:'꼬리 끝까지 꾹',bars:['........','1---....','4---....','2---3---','1-..4-..','........'],need:.5},
+ {e:'⬆️',t:'플릭',d:'겹꺾쇠(︽)가 달린 노트는 치고 나서 손가락을 위로 쓸어올려',pc:'PC는 같은 키를 한 번 더 빠르게, 또는 스페이스',cap:'치고 위로 쓸어올려',bars:['........','1^......','4^......','2^..3^..','1^..4^..','........'],need:.4},
+ {e:'🔀',t:'레인 셔플',d:'노트가 내려오다가 다른 레인으로 미끄러져 들어가. 주황 점선을 지난 뒤 어느 레인에 있는지 보고 쳐',pc:'',cap:'미끄러진 다음 레인을 봐',bars:['........','1...2...','3...4...','1...2...','3...4...','1.2.3.4.','........'],ev:[{bar:2,type:'shuffle',kind:'mirror'},{bar:5,type:'shuffle',kind:'reset'}],need:.5},
+ {e:'🔁',t:'메아리',d:'메아리 구간에선 친 노트가 2박 뒤에 점선 노트로 한 번 더 와. 그것도 쳐야 돼',pc:'',cap:'점선 노트도 쳐',bars:['........','1.......','4.......','2.......','3.......','........','........'],ev:[{bar:1,type:'echoOn'},{bar:5,type:'echoOff'}],need:.5},
+ {e:'🙃',t:'중력 반전',d:'판이 뒤집혀서 노트가 아래에서 위로 올라와. 판정선도 위로 가니까 위쪽을 봐',pc:'',cap:'이번엔 아래에서 올라와',bars:['........','....1.2.','3...4...','1.2.3.4.','4...1...','........'],ev:[{bar:1,type:'flip'},{bar:5,type:'unflip'}],need:.5},
+ {e:'🤝',t:'레인 합체',d:'레인이 왼쪽·오른쪽 2개로 합쳐져. 왼쪽 노트는 왼쪽 두 레인 중 아무 데나, 오른쪽 노트는 오른쪽 두 레인 중 아무 데나 눌러',pc:'PC는 D·F = 왼쪽, J·K = 오른쪽',cap:'왼쪽·오른쪽 아무 레인이나',bars:['........','..L...R.','L...R...','L.R.L.R.','B.......','........'],ev:[{bar:1,type:'merge'},{bar:5,type:'split'}],need:.5}
+];
+const touchy=()=>{try{return !!(matchMedia&&matchMedia('(pointer:coarse)').matches)}catch(e){return true}};
+function tutChart(){const L=TUTL[TUT.i],po=OPT,pr=RADIAL;OPT={...ALLON,sk:{...ALLON.sk}};RADIAL=false;
+ try{const ch=buildChart({title:L.t,bpm:100,bars:L.bars,events:L.ev||[]},'hard');ch.tut=1;return ch}finally{OPT=po;RADIAL=pr}}
+function tutSet(o){
+ $('tutstep').textContent=o.step||'';$('tutt').textContent=o.t||'';$('tutd').innerHTML=o.d||'';$('tutr').textContent=o.r||'';$('tutr').classList.toggle('hide',!o.r);
+ $('tutgo').textContent=o.go;$('tutalt').textContent=o.alt||'';$('tutalt').classList.toggle('hide',!o.alt);TUT.go=o.onGo;TUT.alt=o.onAlt;
+ $('tutdots').innerHTML=TUTL.map((_,i)=>`<i class="${i<TUT.i||(i===TUT.i&&o.passed)?'ok':i===TUT.i?'now':''}"></i>`).join('');$('tutdots').classList.toggle('hide',!!o.nodots);
+ $('tutpop').classList.remove('hide');setTimeout(()=>{try{$('tutgo').focus()}catch(e){}},50);
+}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+function tutLesson(){
+ const L=TUTL[TUT.i],hint=L.pc&&!touchy()?`<br><small>⌨️ ${esc(L.pc)}</small>`:'';
+ tutSet({step:`${TUT.i+1} / ${TUTL.length}`,t:`${L.e} ${L.t}`,d:esc(L.d)+hint,go:'▶ 해보기',alt:'건너뛰기',onGo:tutPlay,onAlt:tutNext});
+}
+function openTut(){
+ if(RB){$('anal').textContent='실시간 대결 방에 있을 땐 튜토리얼을 못 해. 방에서 먼저 나와줘';return}
+ if(ED.on)closeEd(true);TUT={i:0};try{localStorage.setItem('sb_tut','1')}catch(e){}tutLesson();
+}
+function tutOffer(){
+ let seen=null;try{seen=localStorage.getItem('sb_tut')}catch(e){}
+ if(seen||TUT||state!=='menu'||document.querySelector&&document.querySelector('.pop:not(.hide)'))return;
+ TUT={i:0,offer:1};tutSet({nodots:1,step:'',t:'👋 처음이지?',d:'SHIFTBEAT는 4키 리듬게임인데 판이 가만히 안 있어. 노래 없이 연습 비트로 하나씩 해보는 튜토리얼이 있어. 8단계고 2~3분이면 끝나',go:'📖 튜토리얼 해보기',alt:'괜찮아, 바로 할래',onGo:()=>{TUT=null;openTut()},onAlt:tutQuit});
+ try{localStorage.setItem('sb_tut','1')}catch(e){}
+}
+function tutPlay(){$('tutpop').classList.add('hide');AUTO=false;PR.on=false;TUT.cap=`${TUT.i+1}/${TUTL.length} ${TUTL[TUT.i].e} ${TUTL[TUT.i].cap}`;start()}
+function tutNext(){TUT.i++;if(TUT.i<TUTL.length)tutLesson();else tutDone()}
+function tutResult(){ // finish()에서 부름: 레슨 하나 끝
+ show(null);$('hud').classList.add('hide');
+ const hit=stats.p+(stats.gr||0)+stats.g+(stats.b||0),tot=hit+stats.m,L=TUTL[TUT.i],ok=!tot||hit/tot>=L.need,last=TUT.i===TUTL.length-1;
+ if(ok)tutSet({passed:1,step:`${TUT.i+1} / ${TUTL.length}`,t:`${L.e} ${L.t}`,d:'',r:`👍 ${tot}개 중 ${hit}개 쳤어!`,go:last?'🎉 끝내기':`다음: ${TUTL[TUT.i+1].e} ${TUTL[TUT.i+1].t}`,alt:'한 번 더',onGo:tutNext,onAlt:tutPlay});
+ else tutSet({step:`${TUT.i+1} / ${TUTL.length}`,t:`${L.e} ${L.t}`,d:esc(L.d),r:`😅 ${tot}개 중 ${hit}개. 조금만 더!`,go:'한 번 더',alt:'그냥 넘어가기',onGo:tutPlay,onAlt:tutNext});
+}
+function tutDone(){
+ TUT.i=TUTL.length;stopSrc();state='menu';cur=preview;show('menu');
+ tutSet({nodots:1,step:'',t:'🎉 튜토리얼 끝!',d:'<ul class="tutl"><li>🎵 <b>솔로 플레이</b> → <b>＋ 곡 추가</b>로 내 노래를 넣으면 채보가 자동으로 만들어져</li><li>🎚️ 난이도는 쉬움부터 그랜드마스터까지. 모디파이어(기믹)를 끄면 쉬워지고, 켜면 점수 배율이 올라</li><li>🌌 올퍼펙트면 UNIVERSE, 풀콤보면 GALAXY 등급</li><li>⚔️ <b>멀티 플레이</b>로 친구랑 대결, ✏️ <b>채보 직접 만들기</b>로 내 채보 제작</li><li>⚙️ 노트 속도·싱크는 <b>설정</b>에서</li></ul>',go:'🎵 내 노래 넣으러 가기',alt:'메뉴로',onGo:()=>{tutQuit();try{$('solobtn').click()}catch(e){}},onAlt:tutQuit});
+}
+function tutQuit(){const was=TUT&&!TUT.offer&&(state==='result'||state==='play'||state==='pause'||state==='cnt');TUT=null;$('tutpop').classList.add('hide');if(was)toMenu()}
+$('tutgo').onclick=()=>{if(TUT&&TUT.go)TUT.go()};$('tutalt').onclick=()=>{if(TUT&&TUT.alt)TUT.alt()};$('tutclose').onclick=tutQuit;$('tutbtn').onclick=openTut;
+
 // 곡 옆 ⚙️(BPM·배경 영상)이랑 공유 버튼 팝업
 function openSs(){$('ssmsg').textContent='';$('sspop').classList.remove('hide');setTimeout(()=>$('ssclose').focus(),50)}
 function closeSs(){if($('sspop').classList.contains('hide'))return;$('sspop').classList.add('hide');if(state==='menu')$('ssbtn').focus()}
@@ -4000,7 +4070,7 @@ $('bpmedit').addEventListener('click',()=>$('sspop').classList.add('hide'),true)
 // 솔로 / 멀티 / 채보 만들기 흐름: 같은 곡 선택·플레이 설정 화면을 같이 씀
 let FLOW='solo';
 // 버전: GitHub 페이지가 옛날 파일을 캐시해서 보여주면 새 버전으로 자동 새로고침
-const BUILD='r51';
+const BUILD='r52';
 try{$('verv').textContent=BUILD}catch(e){}
 if(typeof location!=='undefined'&&/github\.io$/.test(location.hostname)&&window.fetch)fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();if(!/^r\d+$/.test(v)||v===BUILD)return;let tried='';try{tried=sessionStorage.getItem('sb_upd')||''}catch(e){}if(tried===v)return;try{sessionStorage.setItem('sb_upd',v)}catch(e){}location.replace(location.pathname+'?v='+v)}).catch(()=>{});
 function paintFlow(){
@@ -4117,6 +4187,7 @@ function boot(d){
  if(mode==='demo'){preview=buildChart(CHART);if(state==='menu')cur=preview} // 저장된 난이도·원형 모드로 미리보기 다시 만들기
  AUTO=false;PR.on=false; // 오토·연습은 버튼 누를 때만 그 판에 켜짐
  paintSettings();
+ setTimeout(()=>{try{tutOffer()}catch(e){}},900); // 처음 온 사람한테 튜토리얼 권하기
 }
 window.claude?.hot?.snapshot?.(()=>({speed,off,diff}));
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
