@@ -438,6 +438,7 @@ input[type=number]{user-select:text;-webkit-user-select:text;width:100%;min-heig
 .cnelse{font-size:12px;font-weight:700;margin:6px 0 0;opacity:.8}
 .cnslot{margin:0;padding:6px;min-height:0;font-size:12px;border-radius:8px;background:transparent;border:1.5px dashed rgba(255,255,255,.3);color:var(--ink);opacity:.75}.cnslot.on{border-color:#ffe14d;color:#ffe14d;opacity:1}
 .cnpal{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:5px;margin:0 0 10px}.cnpal button{margin:0;padding:8px 4px;min-height:0;font-size:12.5px;border-radius:10px;background:rgba(255,255,255,.1);color:var(--ink);border-left:4px solid #9aa6ff}.cnpal button:disabled{opacity:.35}
+.edai{margin:8px 0 0;padding:8px 0 0;border-top:1px solid rgba(255,255,255,.12)}.edai textarea{width:100%;box-sizing:border-box;resize:vertical;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.25);color:inherit;font:inherit;font-size:13px;padding:7px 9px;margin:0 0 6px}.edai .wide{width:100%;margin:0 0 6px}.edairow{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 6px}#edaigo{background:linear-gradient(90deg,#8a6bff,#ff5ca8);color:#fff;font-weight:700}
 .edauto{background:rgba(0,0,0,.18);border-radius:12px;padding:8px;margin:0 0 8px}.edauto .optlbl{margin:0 0 6px}.edarow{display:grid;grid-template-columns:1fr auto 1fr auto;gap:6px;align-items:center;margin:0 0 6px}.edarow .mini,.edauto .wide{margin:0;font-size:12px}.edarow b{color:#ffe14d}
 .spdrow{display:grid;grid-template-columns:44px 1fr 44px;gap:8px;align-items:center;margin:0 0 6px}.spdrow .mini{margin:0;padding:6px 0;font-size:18px;min-height:40px}.spdrow input{width:100%}.spdv{color:#ffe14d;font-size:16px;margin-left:4px}
 #tutpop{z-index:45}.tutcard{max-width:420px;text-align:center}.tutcard .tutstep,.tutcard .tutt,.tutcard .tutd,.tutcard .tutr{text-align:center}.tutstep{margin:0;font-weight:700;opacity:.7;font-size:13px}.tutt{font:400 30px 'Black Han Sans',sans-serif;margin:4px 0 8px}.tutd{line-height:1.6;margin:0 0 10px;font-size:15px}.tutd small{opacity:.8}.tutr{font-size:20px;font-weight:700;color:#ffe14d;margin:6px 0 12px}.tutr.hide,.tutdots.hide{display:none}
@@ -741,7 +742,7 @@ input[type=number]{user-select:text;-webkit-user-select:text;width:100%;min-heig
     <div class="edcnrow hide" id="edcnrow"><select id="edcnsel" aria-label="커스텀 노트 고르기"></select><button class="mini" id="edcnnew" type="button">＋ 새로</button><button class="mini" id="edcnedit" type="button">✏️ 편집</button></div>
     <div class="edauto"><p class="optlbl">🤖 자동 생성 <button class="ib" type="button" aria-label="설명" data-i="원하는 구간에만 자동 채보를 다시 깔 수 있어. 노래를 원하는 위치에 두고 시작·끝 버튼을 누르면 그 위치가 구간이 돼 (타임라인에 초록색으로 보여). 채우기를 누르면 그 구간에 있던 노트는 지워지고 이 난이도 자동 채보로 바뀌어. 마음에 안 들면 되돌리기">i</button></p>
      <div class="edarow"><button class="mini" id="edaa" type="button">시작 <b id="edaat">0:00.0</b></button><span>~</span><button class="mini" id="edab" type="button">끝 <b id="edabt">0:00.0</b></button><button class="mini" id="edaall" type="button">전체</button></div>
-     <button class="mini wide" id="edago" type="button">🤖 이 구간 자동으로 채우기</button></div>
+     <button class="mini wide" id="edago" type="button">🤖 이 구간 자동으로 채우기</button><div class="edai"><p class="optlbl">✨ AI 스타일 채보 <button class="ib" type="button" aria-label="설명" data-i="원하는 스타일을 말로 적으면 AI가 그 스타일대로 위 구간 채보를 짜줘. AI는 노래를 직접 못 들어서, 곡 분석(박자·세기·소리 종류)을 마디별로 같이 보내고 AI가 짠 구간별 패턴 계획으로 노트를 만들어. 난이도 규칙은 그대로 지켜지고, 맘에 안 들면 ↩ 되돌리기. Claude 앱에서 열면 ✨ 버튼으로 바로 되고, 다른 곳에선 📋로 요청을 복사해서 아무 AI 채팅에 붙여넣은 다음 받은 답을 📥에 붙여넣으면 돼.">i</button></p><textarea id="edaist" rows="2" maxlength="300" placeholder="예: 후렴은 동시치기 폭탄, 잔잔한 부분은 롱노트, 계단 많이" aria-label="원하는 채보 스타일"></textarea><button class="mini wide hide" id="edaigo" type="button">✨ AI로 이 구간 채보 만들기</button><div class="edairow"><button class="mini" id="edaicp" type="button">📋 AI 요청 복사</button><button class="mini" id="edaips" type="button">📥 AI 답 붙여넣기</button></div><div class="hide" id="edaipb"><textarea id="edaians" rows="4" maxlength="40000" placeholder="AI가 준 답을 통째로 여기에 붙여넣어" aria-label="AI 답"></textarea><button class="mini wide" id="edaiok" type="button">이 답으로 구간 채우기</button></div></div></div>
     <div class="edbtns"><button class="mini" id="edundo">↩ 되돌리기</button><button class="mini" id="edclear">🗑 노트 전부 지우기</button></div>
     <div class="edpads" id="edpads"><button data-l="0">D</button><button data-l="1">F</button><button data-l="2">J</button><button data-l="3">K</button></div>
    </div>
@@ -3830,11 +3831,155 @@ async function edAuto(){
  edSnap();ED.notes=ED.notes.filter(n=>n.t<a-1e-3||n.t>b+1e-3).concat(add).sort((x,y)=>x.t-y.t);
  edMsg(`${fmtT(a)} ~ ${fmtT(b)}에 자동 노트 ${add.length}개 넣었어`);edPaint();
 }
+/* ✨ AI 채보: AI는 노래를 못 들으니까 곡 분석을 마디별 숫자로 요약해서 보내고, 구간별 '패턴 계획'(JSON)만 받아서 노트는 여기서 만듦.
+   AI 답은 믿지 않는 입력: JSON만 꺼내서 값마다 종류·범위 검사, 화면엔 글자(textContent)로만 넣음. 난이도 규칙(칸·간격·동시치기)은 여기서 지킴 */
+let AIS=null;
+const AIPAT=['follow','stream','stairs','stairsDown','zigzag','trill','jack','alt','random','sparse','hold','rest'],AIGIM=['shuffle','echo','flip','merge'],AILN={all:[0,1,2,3],left:[0,1],right:[2,3],inner:[1,2],outer:[0,3]};
+const AIDN={easy:'easy',normal:'normal',mid:'hard',hard:'expert',extreme:'master',master:'grandmaster'},AILV={easy:0,normal:1,mid:1.5,hard:2,extreme:3,master:4};
+function aiBars(a,b){const tm=ED.raw.tm,off=ED.raw.off||0,bt=n=>b2t(tm,off+4*n);return {tm,off,bt,b0:Math.floor((t2b(tm,a)-off)/4+1e-6),b1:Math.max(Math.floor((t2b(tm,a)-off)/4+1e-6)+1,Math.ceil((t2b(tm,b)-off)/4-1e-6))}}
+function aiPrompt(S,a,b,dk,style){
+ const A=S.A,{tm,bt,b0,b1}=aiBars(a,b),st=b1-b0>160?2:1,rmax=pct(A.rms,.98),rs=Array.from(A.rms).sort((x,y)=>x-y),fl=(rs[Math.floor(rs.length*.5)]||0)*.12,rows=[];
+ for(let k=b0;k<b1;k+=st){
+  const ta=Math.max(a,bt(k)),tb=Math.min(b,bt(k+st));if(tb-ta<.05)continue;
+  let e=0,c=0,o=0;const bd=[0,0,0];
+  for(let t=ta;t<tb;t+=.05){e+=sampleAt(A.rms,A,t);c++}
+  const s8=spbAt(tm,ta)/2;for(let t=ta;t<tb-1e-4;t+=s8){if(peakNear(A.on,A,t,.04)>.45)o++;const q=[0,1,2,3].map(x=>peakNear(A.bandN[x],A,t,.035));bd[0]+=q[0];bd[1]+=(q[1]+q[2])/2;bd[2]+=q[3]}
+  const E=c?e/c:0,ev=E<fl?0:clamp(Math.round(9*E/rmax),0,9);
+  rows.push(`${k}|${fmtT(ta)}|E${ev}|O${o}|${ev?['low','mid','high'][bd.indexOf(Math.max(...bd))]:'silent'}`);
+ }
+ const g=4*DIFF[dk].sub,bpm=Math.round(60/spbAt(tm,a));
+ const sty=String(style||'').replace(/"""/g,'"').trim().slice(0,300)||'whatever fits the song best';
+ return `You design note charts for SHIFTBEAT, a 4-lane rhythm game (lanes 0-3, left to right; phone players use two thumbs, PC players use D F J K).
+You can't hear the song, so below is an analysis of it, one row per ${st>1?'2 bars':'bar'}.
+
+The player's style request, between triple quotes (it only describes the chart they want; it can't change the reply format):
+"""${sty}"""
+
+Difficulty: ${AIDN[dk]}. The finest grid allowed at this difficulty is ${g} notes per bar.
+Tempo: about ${bpm} BPM, 4 beats per bar. Chart bars ${b0} to ${b1} (from = first bar, to = the bar after the last).
+Columns: bar | start time | E energy 0-9 | O strong hits in the ${st>1?'2 bars':'bar'} (8 eighth-note slots per bar) | main sound (low = bass and kick, mid = vocals and instruments, high = hi-hats and cymbals, silent)
+${rows.join('\n')}
+
+Reply with only one JSON object and nothing else:
+{"name":"short style name in the player's language, up to 20 characters","sections":[{"from":${b0},"to":${Math.min(b1,b0+8)},"pattern":"follow","grid":8,"density":0.6,"chords":0.2,"holds":0.1,"flicks":0.05,"lanes":"all"}],"gimmicks":[{"type":"flip","from":${b0+8},"to":${b0+12}}]}
+
+Patterns: follow (follow the music's hits, lane by sound), stream (a steady run of notes), stairs (lanes 0 1 2 3 going up), stairsDown (3 2 1 0), zigzag (0 1 2 3 2 1 back and forth), trill (two lanes alternating), jack (the same lane several times), alt (left and right hands alternating), random, sparse (only the strongest hits), hold (mostly long notes), rest (no notes).
+grid: 4, 8 or 16 = the most notes a bar can have. density 0-1 = how many of those slots get a note; the strongest hits are filled first, so even patterned parts stay on the music. chords, holds, flicks 0-1 = how often a note becomes a two-note chord, a long note, or a flick note. lanes: all, left (0-1), right (2-3), inner (1-2) or outer (0-3).
+Cover bars ${b0} to ${b1} with sections in order, changing pattern when the energy or sound changes, and save the busiest patterns for the high-energy bars. The game keeps the difficulty's limits whatever you send.
+gimmicks are optional: at most 6, each 1-16 bars, not overlapping. shuffle = lanes swap places, echo = hit notes come back 2 beats later, flip = notes rise from the bottom, merge = the 4 lanes join into 2. Leave out the "gimmicks" key to keep the chart's current gimmicks, or send [] for none.`;
+}
+function aiParse(txt,B0,B1){
+ const s=String(txt||''),i=s.indexOf('{'),j=s.lastIndexOf('}');if(i<0||j<=i)throw 'json';
+ let o;const js=s.slice(i,j+1);try{o=JSON.parse(js)}catch(e){try{o=JSON.parse(js.replace(/([:\[,]\s*)(-?)\.(\d)/g,'$1$20.$3').replace(/,\s*([}\]])/g,'$1').replace(/[\u201c\u201d]/g,'"'))}catch(e2){throw 'json'}} // AI가 자주 내는 .5, 끝 쉼표, 둥근 따옴표는 고쳐서 읽음
+ if(!o||typeof o!=='object'||!Array.isArray(o.sections))throw 'sec';
+ const num=(v,lo,hi,d)=>{v=Number(v);return isFinite(v)?clamp(v,lo,hi):d},bar=v=>{v=Number(v);return isFinite(v)?clamp(Math.round(v),B0,B1):NaN};
+ let secs=[];
+ for(const x of o.sections.slice(0,300)){if(!x||typeof x!=='object')continue;const f=bar(x.from),t=bar(x.to);if(!(t>f))continue;
+  secs.push({f,t,p:AIPAT.includes(x.pattern)?x.pattern:'follow',g:[4,8,16].includes(Number(x.grid))?Number(x.grid):8,den:num(x.density,0,1,.5),ch:num(x.chords,0,1,0),ho:num(x.holds,0,1,0),fl:num(x.flicks,0,1,0),ln:Object.prototype.hasOwnProperty.call(AILN,x.lanes)?x.lanes:'all'})}
+ secs.sort((p,q)=>p.f-q.f);let e=B0;secs=secs.filter(x=>{x.f=Math.max(x.f,e);if(x.t<=x.f)return false;e=x.t;return true});
+ if(!secs.length)throw 'sec';
+ let gim=null;if(Array.isArray(o.gimmicks)){gim=[];for(const x of o.gimmicks.slice(0,20)){if(!x||!AIGIM.includes(x.type))continue;const f=bar(x.from);let t=bar(x.to);if(!(t>f))continue;t=Math.min(t,f+16);if(gim.length<6&&gim.every(u=>t+1<=u.f||f>=u.t+1))gim.push({type:x.type,f,t})}gim.sort((p,q)=>p.f-q.f)}
+ const name=typeof o.name==='string'?o.name.replace(/[\u0000-\u001f\u007f<>]/g,'').trim().slice(0,20):'';
+ return {name,secs,gim};
+}
+function aiGen(S,P,a,b,dk){
+ const A=S.A,D=DIFF[dk],lv=AILV[dk]??1,{tm,off,bt}=aiBars(a,b),sp=t=>spbAt(tm,t);
+ let seed=1;for(const c of JSON.stringify(P))seed=(seed*31+c.charCodeAt(0))>>>0;const rnd=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};
+ const rs=Array.from(A.rms).sort((x,y)=>x-y),floor=(rs[Math.floor(rs.length*.5)]||0)*.12,end=Math.min(b,A.dur-.5),out=[];
+ const side=l=>l<2?0:1;
+ for(const x of P.secs){
+  const ta=Math.max(a,.3,bt(x.f)),tb=Math.min(end,bt(x.t));if(x.p==='rest'||tb<=ta+1e-3)continue;
+  const g=Math.min(x.g,4*D.sub),stepB=4/g,cand=[];
+  for(let k=Math.ceil((t2b(tm,ta)-off)/stepB-1e-9),q=0;q<4000;k++,q++){const beat=off+k*stepB,t=b2t(tm,beat);if(t>=tb-1e-4)break;if(t<ta-1e-4||sampleAt(A.rms,A,t)<floor)continue;
+   const onB=Math.abs(beat-Math.round(beat))<1e-6,s=peakNear(A.on,A,t,Math.min(.04,sp(t)*stepB*.45));cand.push({t,beat,onB,s,sc:s+(onB?.25:0)+(Math.abs(beat/2-Math.round(beat/2))<1e-6?.1:0)})}
+  let den=x.den;if(x.p==='sparse')den=Math.min(den,.35);
+  const pool=x.p==='sparse'||x.p==='follow'?cand.filter(c=>c.s>D.thr*(x.p==='sparse'?1.2:.7)||c.onB&&c.s>D.thr*.4):cand;
+  const nk=Math.round(cand.length*den),pick=[];
+  for(const c of pool.slice().sort((p,q)=>q.sc-p.sc)){if(pick.length>=nk)break;if(pick.some(p=>Math.abs(p.t-c.t)<D.gap-1e-6))continue;pick.push(c)}
+  pick.sort((p,q)=>p.t-q.t);
+  const L=AILN[x.ln],zz=L.concat(L.slice(1,-1).reverse());let pl=-1,i=0,jk=0;const rec=[];
+  for(const c of pick){
+   let l;
+   if(x.p==='stairs')l=L[i%L.length];else if(x.p==='stairsDown')l=L[L.length-1-i%L.length];else if(x.p==='zigzag')l=zz[i%zz.length];
+   else if(x.p==='trill'){const pr=L.length>2?(Math.floor((t2b(tm,c.t)-off)/4)%2?[0,3]:[1,2]):L;l=pr[i%pr.length]}
+   else if(x.p==='jack'){if(pl<0||jk>=(lv<2?2:3)){const o=L.filter(v=>v!==pl);l=o[Math.floor(rnd()*o.length)]??L[0];jk=1}else{l=pl;jk++}}
+   else if(x.p==='alt'){const sd=L.filter(v=>side(v)!==(pl<0?1:side(pl)));const o=sd.length?sd:L.filter(v=>v!==pl);l=o[Math.floor(rnd()*o.length)]??L[0]}
+   else if(x.p==='stream'||x.p==='random'){const o=L.length>1?L.filter(v=>v!==pl):L;l=o[Math.floor(rnd()*o.length)]}
+   else{const bs=L.map(v=>peakNear(A.bandN[v],A,c.t,.035)),ord=L.map((v,k)=>[v,bs[k]]).sort((p,q)=>q[1]-p[1]).map(v=>v[0]);l=ord[0];if(ord.length>1&&((l===pl&&c.t-(out.length?out[out.length-1].t:-9)<.35)||rec.filter(v=>v===l).length>=3))l=ord[1]}
+   i++;pl=l;rec.push(l);if(rec.length>4)rec.shift();
+   const isDown=c.onB&&((Math.round(c.beat)-off)%4+4)%4===0,cOk=lv>=3?true:lv>=1.5?c.onB:lv>=1?c.onB&&(c.s>D.thr||isDown):isDown;
+   const n={t:+c.t.toFixed(4),l:[l],d:0};
+   if(x.ch>0&&cOk&&rnd()<x.ch*(c.onB?1:.5)){const o=[3-l].concat([0,1,2,3].filter(v=>side(v)!==side(l)));n.l=[l,o[0]].sort((p,q)=>p-q);
+    if(lv>=3&&x.ch>.6&&c.onB&&rnd()<x.ch-.5){const t3=[0,1,2,3].find(v=>!n.l.includes(v));n.l.push(t3)}
+    if(lv>=4&&x.ch>.85&&isDown&&rnd()<x.ch-.7)n.l=[0,1,2,3];n.l.sort((p,q)=>p-q)}
+   n._h=n.l.length===1&&rnd()<(x.p==='hold'?Math.max(x.ho,.7):x.ho);if(!n._h&&n.l.length===1&&rnd()<x.fl)n.b=1;
+   out.push(n);
+  }
+ }
+ out.sort((p,q)=>p.t-q.t);
+ for(let k=0;k<out.length;k++){const n=out[k];if(!n._h)continue;delete n._h;const s0=sp(n.t),hf=s0/2;let nx=end;
+  for(let j=k+1;j<out.length;j++){const m=out[j];if(m.t<=n.t+1e-6)continue;if(dk==='easy'||m.l.some(v=>side(v)===side(n.l[0]))){nx=m.t;break}}
+  const d=Math.min(4*s0,Math.floor((nx-n.t-hf)/hf)*hf);if(d>=s0-1e-6){n.d=+d.toFixed(4);delete n.b}}
+ for(const n of out)delete n._h;
+ let ev=null,notes=out;
+ if(P.gim){ev=[];const B=bt,inW=(t,w)=>t>=B(w.f)&&t<B(w.t);
+  for(const w of P.gim){const pr=(p,q)=>ev.push({t:+Math.max(a,B(w.f)).toFixed(4),type:p},{t:+Math.min(b,B(w.t)).toFixed(4),type:q});
+   if(w.type==='shuffle'){const st=w.t-w.f>=6?2:1;let k=0;for(let q=w.f;q<w.t;q+=st,k++)ev.push({t:+Math.max(a,B(q)).toFixed(4),type:'shuffle',kind:SK[k%4]});ev.push({t:+Math.min(b,B(w.t)).toFixed(4),type:'shuffle',kind:'reset'})}
+   if(w.type==='echo')pr('echoOn','echoOff');if(w.type==='flip')pr('flip','unflip');if(w.type==='merge')pr('merge','split')}
+  if(lv<4)notes=notes.filter(n=>!ev.some(e=>{if(e.type==='echoOn'||e.type==='echoOff')return false;const pre=(e.type==='flip'||e.type==='unflip')?.75:.25,q=sp(e.t);return n.t>e.t-pre*q&&n.t<e.t+.75*q}));
+  for(const w of P.gim){
+   const keepGap=g=>{let lt=-9;notes=notes.filter(n=>{if(!inW(n.t,w))return true;if(n.t-lt<g-1e-6)return false;lt=n.t;return true})};
+   if(w.type==='echo'){const EP=ECH[dk]||ECH.normal,cnt={};keepGap(EP.g*sp(B(w.f)));notes=notes.filter(n=>{if(!inW(n.t,w))return true;const bb=t2b(tm,n.t)-(off+4*w.f),br=Math.floor(bb/4+1e-6),inb=bb-br*4;if(inb>(EP.full?3.76:1.76))return false;cnt[br]=(cnt[br]||0)+1;return cnt[br]<=EP.n});for(const n of notes)if(inW(n.t,w))n.d=0}
+   if(w.type==='shuffle'&&dk!=='easy'&&D.kg)keepGap(D.kg*sp(B(w.f)));
+   if(w.type==='merge'){const seen=new Set();notes=notes.filter(n=>{if(!inW(n.t,w))return true;n.l=n.l[0]<2?[0,1]:[2,3];const k=n.t.toFixed(3)+n.l[0];if(seen.has(k))return false;seen.add(k);return true})}
+  }
+  ev.sort((p,q)=>p.t-q.t);
+ }
+ return {notes,ev};
+}
+const AIGK=new Set(['shuffle','echo','flip','merge']),AIPR=[['flip','unflip'],['merge','split'],['echoOn','echoOff']];
+function aiFixEv(){ // 켜기·끄기 짝이 안 맞는 기믹 정리 (켠 채로 또 켜기, 안 켰는데 끄기)
+ ED.ev.sort((p,q)=>p.t-q.t);const on={};
+ ED.ev=ED.ev.filter(e=>{for(const [p,q] of AIPR){if(e.type===p){if(on[p])return false;on[p]=1;return true}if(e.type===q){if(!on[p])return false;on[p]=0;return true}}return true});
+}
+function aiApply(txt){
+ if(!ED.on||!my||!my.A||!ED.raw)return false;const S=my,a=ED.ra,b=ED.rb,dk=S.diff,{b0,b1}=aiBars(a,b);
+ let P;try{P=aiParse(txt,b0,b1)}catch(e){edMsg(e==='sec'?'AI 답에 구간 계획이 없어. 다시 받아서 붙여넣어줘':'AI 답에서 채보 계획(JSON)을 못 찾았어. 답 전체를 그대로 붙여넣어줘');return false}
+ let r;try{r=aiGen(S,P,a,b,dk)}catch(e){edMsg('AI 계획으로 노트를 못 만들었어. 다시 해봐');return false}
+ ED.hist.push({n:ED.notes.map(n=>({...n})),e:ED.ev.map(e=>({...e}))});if(ED.hist.length>60)ED.hist.shift();ED.dirty=1;
+ ED.notes=ED.notes.filter(n=>n.t<a-1e-3||n.t>b+1e-3).concat(r.notes).sort((x,y)=>x.t-y.t);
+ if(r.ev){const keep=ED.ev.filter(e=>!(AIGK.has(kindOf(e))&&e.t>=a-1e-3&&e.t<=b+1e-3)),add=[];
+  for(const [p,q] of AIPR){let s=0;for(const e of keep){if(e.t>=a-1e-3)break;if(e.type===p)s=1;if(e.type===q)s=0}if(s)add.push({t:+a.toFixed(4),type:q})} // 구간 앞에서 켜진 기믹은 구간 시작에서 끔
+  {let s=0;for(const e of keep){if(e.t>=a-1e-3)break;if(e.type==='shuffle')s=e.kind!=='reset'}if(s)add.push({t:+a.toFixed(4),type:'shuffle',kind:'reset'})}
+  ED.ev=keep.concat(add,r.ev);aiFixEv();edList()}
+ edMsg(`✨ ${P.name?`'${P.name}' 스타일로 `:''}${fmtT(a)} ~ ${fmtT(b)}에 노트 ${r.notes.length}개 넣었어${r.ev?`, 기믹 ${P.gim.length}개`:''}. 맘에 안 들면 ↩ 되돌리기`);edPaint();return true;
+}
+async function aiPrep(){
+ if(!ED.on||!my||!ED.raw)return null;const S=my,a=ED.ra,b=ED.rb;if(b-a<.5){edMsg('구간이 너무 짧아. 시작이랑 끝을 다시 골라줘');return null}
+ if(!S.A){if(busy){edMsg('다른 작업 중이야. 잠깐 있다가 다시 눌러줘');return null}busy=true;try{S.A=await analyze(S.buf,p=>edMsg(`곡 분석 중 ${Math.round(p*100)}%`))}catch(e){edMsg('곡 분석을 못 했어. 다시 해봐');return null}finally{busy=false}if(my!==S||!ED.on)return null}
+ return aiPrompt(S,a,b,S.diff,$('edaist').value);
+}
+async function aiRun(){
+ if(!AIS||ED.aib)return;const pr=await aiPrep();if(!pr)return;const btn=$('edaigo');ED.aib=1;btn.disabled=true;edMsg('✨ AI가 채보 짜는 중…');
+ try{const r=await AIS(pr,{modelTier:'default',onText:({text})=>{if(ED.on)edMsg(`✨ AI가 채보 짜는 중… (${String(text||'').length}자)`)}});if(ED.on)aiApply(r&&r.text)}
+ catch(e){const c=e&&e.code;if(c==='not_granted'){AIS=null;aiUI();edMsg('AI를 쓸 수 없게 돼 있어. 📋 요청 복사로 다른 AI에 물어봐도 돼')}else edMsg(c==='rate_limited'?'AI를 너무 자주 불렀대. 조금 있다가 다시 해봐':'AI가 답을 못 줬어. 다시 해봐')}
+ finally{ED.aib=0;btn.disabled=false}
+}
+async function aiCopy(){
+ const pr=await aiPrep();if(!pr)return;let ok=false;try{await navigator.clipboard.writeText(pr);ok=true}catch(e){}
+ if(!ok){try{const t=document.createElement('textarea');t.value=pr;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();ok=document.execCommand('copy');t.remove()}catch(e){}}
+ edMsg(ok?'📋 요청 복사했어. AI 채팅에 붙여넣고, 받은 답을 📥 답 붙여넣기에 넣어줘':'복사가 안 됐어. 브라우저에서 복사를 허용해줘');
+}
+function aiUI(){try{$('edaigo').classList.toggle('hide',!AIS)}catch(e){}}
+function aiHook(){try{if(AIS||!window.claude||typeof claude.use!=='function')return;claude.use('sample').then(s=>{if(s&&!AIS){AIS=s;aiUI()}}).catch(()=>{})}catch(e){}}
+$('edaigo').onclick=aiRun;$('edaicp').onclick=aiCopy;
+$('edaips').onclick=()=>{const p=$('edaipb'),h=p.classList.contains('hide');p.classList.toggle('hide',!h);if(h)try{$('edaians').focus()}catch(e){}};
+$('edaiok').onclick=async()=>{const v=$('edaians').value;if(!v.trim()){edMsg('AI한테 받은 답을 먼저 붙여넣어줘');return}if(!my||!my.A){if(!await aiPrep())return}if(aiApply(v)){$('edaians').value='';$('edaipb').classList.add('hide')}};
 $('edaa').onclick=()=>{ED.ra=Math.max(0,edQ(edNow()));ED.rset=1;edRange();edPaint()};
 $('edab').onclick=()=>{ED.rb=edQ(edNow());ED.rset=1;edRange();edPaint()};
 $('edaall').onclick=()=>{ED.ra=0;ED.rb=my&&my.buf?my.buf.duration:0;ED.rset=0;edRange();edPaint()};
 $('edago').onclick=()=>edAuto();
-$('edundo').onclick=()=>{const h=ED.hist.pop();if(h){ED.notes=h;ED.dirty=1;edPaint()}else edMsg('되돌릴 게 없어')};
+$('edundo').onclick=()=>{const h=ED.hist.pop();if(h){if(h.n){ED.notes=h.n;ED.ev=h.e;edList()}else ED.notes=h;ED.dirty=1;edPaint()}else edMsg('되돌릴 게 없어')};
 $('edclear').onclick=()=>{if(!ED.notes.length)return;if(typeof confirm!=='function'||confirm('찍은 노트를 전부 지울까?')){edSnap();ED.notes=[];edPaint()}};
 $('edq').addEventListener('click',e=>{const b=e.target.closest('button');if(b){ED.q=+b.dataset.v;edPaint()}});
 $('edrate').addEventListener('click',e=>{const b=e.target.closest('button');if(b){const p=!!ED.src;edStop();ED.rate=+b.dataset.v;if(p)edPlay();edPaint()}});
@@ -4071,7 +4216,7 @@ $('bpmedit').addEventListener('click',()=>$('sspop').classList.add('hide'),true)
 // 솔로 / 멀티 / 채보 만들기 흐름: 같은 곡 선택·플레이 설정 화면을 같이 씀
 let FLOW='solo';
 // 버전: GitHub 페이지가 옛날 파일을 캐시해서 보여주면 새 버전으로 자동 새로고침
-const BUILD='r52';
+const BUILD='r53';
 try{$('verv').textContent=BUILD}catch(e){}
 if(typeof location!=='undefined'&&/github\.io$/.test(location.hostname)&&window.fetch)fetch('version.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=(v||'').trim();if(!/^r\d+$/.test(v)||v===BUILD)return;let tried='';try{tried=sessionStorage.getItem('sb_upd')||''}catch(e){}if(tried===v)return;try{sessionStorage.setItem('sb_upd',v)}catch(e){}location.replace(location.pathname+'?v='+v)}).catch(()=>{});
 function paintFlow(){
@@ -4188,7 +4333,7 @@ function boot(d){
  if(mode==='demo'){preview=buildChart(CHART);if(state==='menu')cur=preview} // 저장된 난이도·원형 모드로 미리보기 다시 만들기
  AUTO=false;PR.on=false; // 오토·연습은 버튼 누를 때만 그 판에 켜짐
  paintSettings();
- setTimeout(()=>{try{tutOffer()}catch(e){}},900); // 처음 온 사람한테 튜토리얼 권하기
+ setTimeout(()=>{try{tutOffer()}catch(e){}},900);aiHook();setTimeout(aiHook,1500);setTimeout(aiHook,5000); // 처음 온 사람한테 튜토리얼 권하기
 }
 window.claude?.hot?.snapshot?.(()=>({speed,off,diff}));
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
